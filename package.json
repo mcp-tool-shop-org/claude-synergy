@@ -27,27 +27,27 @@
     "prepublishOnly": "tsup src/cli.ts src/mcp-server.ts --format esm --target node22 --shims --clean --external playwright"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.0.4",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "better-sqlite3": "^13.2.0",
-    "cheerio": "^1.0.0",
-    "commander": "^15.0.0",
-    "fast-xml-parser": "^5.11.1",
+    "cheerio": "^1.2.0",
+    "commander": "^15.1.0",
+    "fast-xml-parser": "^5.12.1",
     "gray-matter": "^4.0.3",
     "sqlite-vec": "^0.1.9",
-    "turndown": "^7.2.0",
-    "yaml": "^2.6.0"
+    "turndown": "^7.2.5",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
     "@types/better-sqlite3": "^9.6.0",
-    "@types/node": "^26.6.3",
-    "@types/turndown": "^5.0.5",
-    "@vitest/coverage-v8": "^2.1.0",
+    "@types/node": "^26.6.11",
+    "@types/turndown": "^5.0.6",
+    "@vitest/coverage-v8": "^2.1.9",
     "cross-env": "^10.1.0",
-    "playwright": "^1.60.0",
-    "tsup": "^8.3.5",
-    "tsx": "^4.19.2",
+    "playwright": "^1.65.1",
+    "tsup": "^8.5.1",
+    "tsx": "^4.23.15",
     "typescript": "^7.0.2",
-    "vitest": "^2.1.0"
+    "vitest": "^2.1.9"
   },
   "engines": {
     "node": ">=22.12.0"
