@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.1] - 2026-12-01
+
+- fix(deps): resolve 50 advisories incl. critical cross-spawn and proxy-addr (#80)
+
 ## [2.2.0] - 2026-11-26
 
 **Which releases matter to your workspace, and one version line per package.** `hk relevance <dir>` and the MCP `workspace_relevance` tool read a project's top-level lockfiles and report which mirrored releases are ahead of what it uses, with "no action" as the default. Products that bundle several packages (the Anthropic TypeScript and C# SDKs, the Anthropic CLI, the MCP TypeScript and Rust SDKs, Continue and Cursor) now keep each package's releases apart, so `latest`, `diff`, `compare_versions` and the rest no longer mix one package's versions into another's. Upgrade notes: the store migrates to schema v5 automatically; on a multi-package product, `get_release` and `compare_versions` now need `package`; and on the first sync after upgrading, the 18 Vertex SDK releases 0.17.0–0.20.2 (`ertex-sdk-*` renamed to `vertex-sdk-*`) are re-ingested once and lose any relevance tags placed on them.
