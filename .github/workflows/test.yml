@@ -39,7 +39,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Dependency audit
-        run: pnpm audit --audit-level=high || true
+        run: pnpm audit --audit-level=high
 
       # typescript was a devDependency nothing invoked: the build is tsup and
       # the tests are vitest, both esbuild, which strips types without checking
