@@ -1,18 +1,14 @@
 # claude-synergy: how it works
 
-Mapped at 2026-11-26 from commit a3a42b7 by Atlas 1.26.0.
+Mapped at 2026-12-05 from commit 92abd93 by Atlas 1.28.0.
 
 ## What this is
 
-10 parts, mostly Markdown (2470 files) and JSON data (317); code in TypeScript (96), JavaScript (10), HTML (3), CSS (2), Python (2), Astro (1) and shell (1). Work enters through 7 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.
+10 parts, mostly Markdown (3064 files); code in TypeScript (96), JavaScript (10), HTML (3), CSS (2), Python (2), Astro (1) and shell (1). Work enters through 7 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.
 
-## What changed since 2026-11-26 (99831f6)
+## What changed since 2026-11-26 (a3a42b7)
 
-- pnpm-lock.yaml is now read by test/unit/relevance.test.ts and test/unit/workspace.test.ts.
-- products/ is now also read by src/relevance.ts.
-- products.yaml is now also read by test/integration/mcp-server.test.ts.
-- And 1 more new writer or reader of a place.
-- 5 files added and 24 changed content, across 4 parts.
+Nothing structural changed since 2026-11-26; 613 files added, 18 removed and 48 changed content.
 
 ## What comes in
 
@@ -97,21 +93,21 @@ No two parts export a helper that looks alike in the files this map could read; 
 
 ## Hand-authored
 
-People write .github/, docs/, products/, site/ and synergies/; 1 write with a path built at run time may land here.
+People write .github/, products/, site/ and synergies/. The data in docs/ is written by no code this map names; 1 write with a path built at run time may land here.
 
 ## Where to start
 
-src/mcp-server.ts → src/db.ts → src/ingest.ts → src/extract.ts → src/errors.ts
+src/mcp-server.ts → src/db.ts → src/ingest.ts → src/products-config.ts → src/errors.ts
 
 Read those in order to follow one run of claude-synergy-mcp end to end. This path follows claude-synergy-mcp (a command people run) from its entry, since Tests runs only tests and checks.
 
-Beside the path, src/ingest.ts also calls src/screen.ts.
+Beside the path, src/ingest.ts also calls src/screen.ts and src/extract.ts.
 
 ## What this map cannot see
 
 - 1 file uses syntax the parser cannot read (test/unit/db.binding.test.ts), so what it imports is not known.
 - 1 write and 5 reads use paths built at run time and are not named here.
-- 9 writes and 64 reads go to a path their caller passes, not to this repository.
+- 9 writes and 67 reads go to a path their caller passes, not to this repository.
 - 8 reads go to the directory the command is run in (pnpm-lock.yaml, products.yaml, schema-vec.sql and 1 more place), not to this repository.
 - 1 read goes to the directory the command is run in (data/) or a path its caller passes, not to this repository.
 - Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
