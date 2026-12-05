@@ -6,12 +6,10 @@ export default defineConfig({
     exclude: ['test/smoke/**', 'node_modules/**'],
     testTimeout: 30_000,
     hookTimeout: 30_000,
+    // Vitest 4 removed `poolOptions`; forks run in parallel by default
+    // (the old `poolOptions.forks.singleFork: false`), controlled now by the
+    // top-level `fileParallelism` default of true.
     pool: 'forks',
-    poolOptions: {
-      forks: {
-        singleFork: false,
-      },
-    },
     // cheerio is a hybrid CJS/ESM package that Vite's SSR transformer chokes on
     // (especially under coverage instrumentation). Externalize so Node loads it directly.
     server: {

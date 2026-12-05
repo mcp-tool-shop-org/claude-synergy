@@ -20,9 +20,19 @@ jobs:
       CLAUDE_SYNERGY_DB: data/claude-synergy.db
       CLAUDE_SYNERGY_NO_AUTO_SYNC: '1'
     # main is protected (required check "test"), so the bot never pushes to it.
-    # It force-updates one rolling branch, opens or refreshes a PR, dispatches
-    # the test workflow on that branch (a GITHUB_TOKEN push or PR triggers no
-    # workflows, but a dispatch does), and lets auto-merge land it when green.
+    # It force-updates one rolling branch, opens or refreshes a PR, and arms
+    # squash auto-merge. A GITHUB_TOKEN push or PR triggers no workflows; the
+    # workflow_dispatch below runs test.yml so its result is visible, but note
+    # that a workflow_dispatch "test" run does NOT satisfy the branch-protection
+    # required "test" context for the PR — only a pull_request/push "test" run
+    # does. Under the repo Actions setting approval_policy=first_time_contributors
+    # the bot's pull_request "test" run is held at action_required and never
+    # executes, so with GITHUB_TOKEN alone the required check is never produced
+    # and auto-merge cannot land the PR. To make it merge autonomously set the
+    # repo Actions setting "approval_policy" to "all" (Settings > Actions >
+    # General), or push/open the PR with a PAT or GitHub App token whose
+    # pull_request run runs normally. If the PR stays open past
+    # STALE_SYNC_PR_DAYS the final step alarms (exit 1) by design.
     permissions:
       contents: write
       pull-requests: write
