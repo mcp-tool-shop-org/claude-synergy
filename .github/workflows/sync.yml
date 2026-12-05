@@ -2,7 +2,7 @@ name: Daily sync
 
 on:
   schedule:
-    - cron: '0 12 * * *'  # daily at noon UTC
+    - cron: '0 12 * * 1'  # weekly on Monday at noon UTC
   workflow_dispatch:
 
 permissions:
@@ -20,23 +20,19 @@ jobs:
       CLAUDE_SYNERGY_DB: data/claude-synergy.db
       CLAUDE_SYNERGY_NO_AUTO_SYNC: '1'
     # main is protected (required check "test"), so the bot never pushes to it.
-    # It force-updates one rolling branch, opens or refreshes a PR, and arms
-    # squash auto-merge. A GITHUB_TOKEN push or PR triggers no workflows; the
-    # workflow_dispatch below runs test.yml so its result is visible, but note
-    # that a workflow_dispatch "test" run does NOT satisfy the branch-protection
-    # required "test" context for the PR — only a pull_request/push "test" run
-    # does. Under the repo Actions setting approval_policy=first_time_contributors
-    # the bot's pull_request "test" run is held at action_required and never
-    # executes, so with GITHUB_TOKEN alone the required check is never produced
-    # and auto-merge cannot land the PR. To make it merge autonomously set the
-    # repo Actions setting "approval_policy" to "all" (Settings > Actions >
-    # General), or push/open the PR with a PAT or GitHub App token whose
-    # pull_request run runs normally. If the PR stays open past
-    # STALE_SYNC_PR_DAYS the final step alarms (exit 1) by design.
+    # It force-updates one rolling branch, sync/daily, and files a single
+    # tracking issue that a maintainer turns into a PR and merges. The bot does
+    # NOT open the PR itself: GITHUB_TOKEN cannot create a pull request under
+    # this org's Actions policy, and even a bot-opened PR's pull_request "test"
+    # run would be held at action_required (approval_policy) and so could never
+    # produce the branch-protection required "test" context — auto-merge could
+    # never land it. Pushing the branch and opening an issue both work with the
+    # default token, so the run succeeds and the sync is never silently lost.
+    # If the rolling branch stays unmerged past STALE_SYNC_PR_DAYS the final
+    # step escalates the issue and alarms (exit 1) by design.
     permissions:
       contents: write
-      pull-requests: write
-      actions: write
+      issues: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -123,7 +119,17 @@ jobs:
           node dist/cli.js --no-stamp products > PRODUCTS.txt
           node dist/cli.js --no-stamp latest --limit 50 > LATEST.txt
 
-      - name: Open or refresh the sync pull request
+      # Push the rolling branch and file one tracking issue for a maintainer to
+      # turn into a PR and merge. GITHUB_TOKEN cannot open a PR under this org's
+      # Actions policy, so the bot does not try to; a push and an issue both
+      # work with the default token, so the run succeeds instead of failing on
+      # `gh pr create`. The issue is identified by a hidden marker in its body
+      # so the same issue is reused and refreshed on each run. A separate open
+      # marked issue means a maintainer has not yet merged an earlier sync; the
+      # staleness check escalates and alarms (exit 1) once it is older than
+      # STALE_SYNC_PR_DAYS, which is the signal that the required `test` check or
+      # the merge is stuck and needs a human.
+      - name: Open or refresh the sync tracking issue
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           STALE_SYNC_PR_DAYS: '3'
@@ -133,66 +139,66 @@ jobs:
           git add -A data/ products/ URGENT_FINDINGS.md SOURCES.md PRODUCTS.txt LATEST.txt
           if git diff --staged --quiet; then echo "No changes to sync."; exit 0; fi
           day=$(date -u +%F)
-          git commit -q -m "Daily sync $day"
+          git commit -q -m "Sync $day"
           git push --force origin HEAD:refs/heads/sync/daily
 
+          marker='<!-- claude-synergy:sync-tracking -->'
+          compare_url="${{ github.server_url }}/${{ github.repository }}/compare/main...sync/daily"
+          run_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+          # Locate the existing open tracking issue by its hidden marker, if any.
+          issue_json=$(gh api --paginate "repos/${{ github.repository }}/issues?state=open&per_page=100" \
+            -q "[.[] | select(has(\"pull_request\") | not) | select(.body != null and (.body | contains(\"$marker\")))][0] | {number, createdAt: .created_at} // empty")
+
+          if [ -n "$issue_json" ]; then
+            num=$(printf '%s' "$issue_json" | jq -r '.number')
+            created_at=$(printf '%s' "$issue_json" | jq -r '.createdAt')
+          else
+            num=""
+            created_at="$day"
+          fi
+
+          decision=$(node scripts/check-stale-sync-pr.mjs --created-at "$created_at" --today "$day" --max-days "$STALE_SYNC_PR_DAYS")
+          stale=$(printf '%s' "$decision" | jq -r '.stale')
+          age_days=$(printf '%s' "$decision" | jq -r '.ageDays')
+          created_date=$(printf '%s' "$decision" | jq -r '.createdDate')
+          title=$(printf '%s' "$decision" | jq -r '.title')
+
           {
-            echo "Automated daily sync, $day (run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})."
+            echo "$marker"
+            echo "Automated sync, $day (run $run_url)."
+            echo
+            echo "Review and merge the \`sync/daily\` branch into \`main\`: $compare_url"
             echo
             echo '```'
             grep -E '^(Sync complete|ingested|embedded)' "$RUNNER_TEMP/sync.log" || true
             git diff --shortstat HEAD~1 HEAD
             echo '```'
-            echo
-            echo "Merges itself when the required \`test\` check passes. If it is still open, \`test\` failed: read that run before tomorrow's sync replaces this branch."
           } > "$RUNNER_TEMP/body.md"
 
-          pr_info=$(gh pr list --head sync/daily --base main --state open --json number,createdAt -q '.[0]')
-          if [ -z "$pr_info" ] || [ "$pr_info" = "null" ]; then
-            gh pr create --base main --head sync/daily --title "Daily sync $day" --body-file "$RUNNER_TEMP/body.md"
-            gh workflow run test.yml --ref sync/daily
-            gh pr merge sync/daily --auto --squash
+          if [ -z "$num" ]; then
+            gh issue create --title "$title" --body-file "$RUNNER_TEMP/body.md"
             exit 0
           fi
-
-          num=$(printf '%s' "$pr_info" | jq -r '.number')
-          created_at=$(printf '%s' "$pr_info" | jq -r '.createdAt')
-          decision=$(node scripts/check-stale-sync-pr.mjs --created-at "$created_at" --today "$day" --max-days "$STALE_SYNC_PR_DAYS")
-          stale=$(printf '%s' "$decision" | jq -r '.stale')
-          age_days=$(printf '%s' "$decision" | jq -r '.ageDays')
-          created_date=$(printf '%s' "$decision" | jq -r '.createdDate')
-          pr_title=$(printf '%s' "$decision" | jq -r '.title')
-          marker=$(printf '%s' "$decision" | jq -r '.commentMarker')
 
           if [ "$stale" != "true" ]; then
-            gh pr edit "$num" --title "$pr_title" --body-file "$RUNNER_TEMP/body.md"
-            gh workflow run test.yml --ref sync/daily
-            gh pr merge sync/daily --auto --squash
+            gh issue edit "$num" --title "$title" --body-file "$RUNNER_TEMP/body.md"
             exit 0
           fi
 
-          failed_run=$(gh run list --workflow test.yml --branch sync/daily --status failure --limit 1 --json databaseId,url -q 'if length > 0 then "run #\(.[0].databaseId) (\(.[0].url))" else "" end' || true)
-          if [ -z "$failed_run" ]; then
-            failed_run=$(gh run list --workflow test.yml --branch sync/daily --limit 5 --json databaseId,url,conclusion -q '[.[] | select(.conclusion != "success" and .conclusion != null)][0] | if . then "run #\(.databaseId) (\(.url), conclusion=\(.conclusion))" else "no completed failed test.yml run found on sync/daily" end' || echo "no completed failed test.yml run found on sync/daily")
-          fi
+          # The rolling branch has gone unmerged longer than STALE_SYNC_PR_DAYS.
+          # Flag the issue, refresh it, and fail the run so the stall is visible.
+          {
+            cat "$RUNNER_TEMP/body.md"
+            echo
+            printf 'Open since %s (%s days > STALE_SYNC_PR_DAYS=%s) and still unmerged: review `sync/daily` before the next sync replaces it.\n' \
+              "$created_date" "$age_days" "$STALE_SYNC_PR_DAYS"
+          } > "$RUNNER_TEMP/stale-body.md"
 
-          gh pr edit "$num" --title "$pr_title" --body-file "$RUNNER_TEMP/body.md"
-          if ! gh label create sync-stale --color d93f0b --description "Daily sync PR stuck open past STALE_SYNC_PR_DAYS" --force; then
-            echo "::warning::Could not create or update sync-stale label (pull-requests: write may not grant repo label creation)." >&2
+          if ! gh label create sync-stale --color d93f0b --description "Sync tracking issue stuck open past STALE_SYNC_PR_DAYS" --force; then
+            echo "::warning::Could not create or update sync-stale label (issues: write may not grant repo label creation)." >&2
           fi
-          if ! gh api "repos/${{ github.repository }}/issues/$num/labels" --method POST -f "labels[]=sync-stale" >/dev/null; then
-            echo "::warning::Could not attach sync-stale label to PR #$num." >&2
-          fi
-          stale_body=$(printf '%s\nDaily sync PR #%s has been open since %s (%s days > STALE_SYNC_PR_DAYS=%s). Latest failed `test` run on `sync/daily`: %s. Refreshed `sync/daily` for %s.' \
-            "$marker" "$num" "$created_date" "$age_days" "$STALE_SYNC_PR_DAYS" "$failed_run" "$day")
-          existing_comment_id=$(gh api --paginate "repos/${{ github.repository }}/issues/$num/comments" \
-            -q "[.[] | select(.body | contains(\"$marker\"))][0].id // empty" || true)
-          if [ -n "$existing_comment_id" ]; then
-            gh api "repos/${{ github.repository }}/issues/comments/$existing_comment_id" --method PATCH -f body="$stale_body" >/dev/null
-          else
-            gh api "repos/${{ github.repository }}/issues/$num/comments" --method POST -f body="$stale_body" >/dev/null
-          fi
-          gh workflow run test.yml --ref sync/daily
-          gh pr merge sync/daily --auto --squash || true
-          echo "::error::Daily sync PR #$num has been open since $created_date ($age_days days > STALE_SYNC_PR_DAYS=$STALE_SYNC_PR_DAYS). Latest failed test run: $failed_run" >&2
+          gh issue edit "$num" --title "$title" --body-file "$RUNNER_TEMP/stale-body.md" --add-label sync-stale || \
+            echo "::warning::Could not attach sync-stale label to issue #$num." >&2
+          echo "::error::Sync tracking issue #$num has been open since $created_date ($age_days days > STALE_SYNC_PR_DAYS=$STALE_SYNC_PR_DAYS) and sync/daily is still unmerged." >&2
           exit 1
