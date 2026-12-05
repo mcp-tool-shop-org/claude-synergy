@@ -2,7 +2,7 @@
 
 **Source:** smithery
 **Entries:** 200
-**Fetched:** 2026-11-26
+**Fetched:** 2026-12-05
 
 | Name | Description | Popularity | Created | Homepage |
 |------|-------------|------------|---------|----------|
@@ -19,7 +19,6 @@
 | ko-financial-data | Real SEC, 13F, insider, congress & macro data your AI agent can cite. 24 tools — institutional 13F holdings (85M+ rows), insider & congress trades, spot-Bitcoin | 40620 | 2026-06-29 | [link](https://ko.io) |
 | ko-financial-data | Real SEC, 13F, insider, congress & macro data your AI agent can cite. 24 tools — institutional 13F holdings (85M+ rows), insider & congress trades, spot-Bitcoin | 40620 | 2026-06-29 | [link](https://ko.io) |
 | Polymarket Data by PolymarketScan | Real-time Polymarket analytics for AI agents. Query live prediction market data including whale trades, market odds, trader profiles, and leaderboards. | 39483 | 2026-04-13 | [link](https://PolymarketScan.org/API) |
-| sap-mcp | Use the SAP MCP Wizard or install the library from the npm registry to automatically create and configure a Solana/SAP wallet via https://mcp.sap.oobeprotocol.a | 34350 | 2026-07-13 | [link](https://mcp.sap.oobeprotocol.ai/) |
 | emblem-mcp | # EmblemAI MCP | 25084 | 2026-05-11 | [link](https://emblemvault.ai) |
 | UnClick | AI agent tool marketplace. 60+ tools for social, e-commerce, accounting, messaging, media, and more. Search and call tools for Slack, Reddit, Discord, Shopify,  | 24706 | 2026-04-09 | [link](https://unclick.world) |
 | UnClick | AI agent tool marketplace. 60+ tools for social, e-commerce, accounting, messaging, media, and more. Search and call tools for Slack, Reddit, Discord, Shopify,  | 24706 | 2026-04-09 | [link](https://unclick.world) |
@@ -142,6 +141,7 @@
 | URL Safety Validator MCP | URL safety checker for AI agents. Detects phishing and malware before your agent visits any link. | 5626 | 2026-04-22 | [link](https://kordagencies.com) |
 | Context7 | Fetch up-to-date, version-specific documentation and code examples directly into your prompts. Enhance your coding experience by eliminating outdated informatio | 5563 | 2025-04-12 | [link](https://github.com/upstash/context7#readme) |
 | Clinical Trials Data Server | Provide structured access to ClinicalTrials.gov data for searching, retrieving, and analyzing clinical trial information. Enable multi-parameter searches, detai | 5541 | 2025-08-04 | [link](https://github.com/yourusername/clintrials-mcp#readme) |
+| openfda-mcp-server | Query FDA data on drugs, food, devices, and recalls via openFDA. STDIO or Streamable HTTP. | 5433 | 2026-07-10 | [link](https://openfda.caseyjhand.com/mcp) |
 | openfda-mcp-server | Query FDA data on drugs, food, devices, and recalls via openFDA. STDIO or Streamable HTTP. | 5433 | 2026-07-10 | [link](https://openfda.caseyjhand.com/mcp) |
 | DomainKits MCP - the domain name intelligence | # DomainKits MCP | 5388 | 2026-05-11 | [link](https://domainkits.com/) |
 | kdata-gate | Korean market data for AI agents and e-commerce sellers sourcing from Korea — K-beauty/K-food/K-pop product search, Naver search trends, Korean stocks with Engl | 5352 | 2026-06-12 | [link](https://kdata-gate.vercel.app) |
