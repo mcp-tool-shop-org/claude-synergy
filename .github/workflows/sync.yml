@@ -140,7 +140,8 @@ jobs:
           if git diff --staged --quiet; then echo "No changes to sync."; exit 0; fi
           day=$(date -u +%F)
           git commit -q -m "Sync $day"
-          git push --force origin HEAD:refs/heads/sync/daily
+          git switch -c sync/daily
+          git push --force origin sync/daily
 
           marker='<!-- claude-synergy:sync-tracking -->'
           compare_url="${{ github.server_url }}/${{ github.repository }}/compare/main...sync/daily"

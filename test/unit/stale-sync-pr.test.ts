@@ -126,9 +126,11 @@ describe('.github/workflows/sync.yml validation', () => {
     );
     expect(trackingStep).toBeDefined();
     expect(trackingStep?.env?.STALE_SYNC_PR_DAYS).toBe('3');
-    // Pushes the rolling branch and opens/refreshes an issue; never tries to
-    // open a PR with the default token (the call the org policy rejects).
-    expect(trackingStep?.run).toContain('git push --force origin HEAD:refs/heads/sync/daily');
+    // Pushes the rolling branch (after explicitly switching off the checked-out
+    // default branch) and opens/refreshes an issue; never tries to open a PR
+    // with the default token (the call the org policy rejects).
+    expect(trackingStep?.run).toContain('git switch -c sync/daily');
+    expect(trackingStep?.run).toContain('git push --force origin sync/daily');
     expect(trackingStep?.run).toContain('gh issue create');
     expect(trackingStep?.run).toContain('gh issue edit');
     expect(trackingStep?.run).not.toContain('gh pr create');
