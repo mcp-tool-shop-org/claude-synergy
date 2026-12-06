@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.2] - 2026-12-06
+
+- fix(mcp): add behavior-accurate 4-hint ToolAnnotations across all 14 tools (#87)
+- docs: add M8ven Live Score badge to README (#86)
+- ci: Pin Atlas 1.28.0 (#83), add release concurrency, scope CI paths, and build site on PRs
+
 ## [2.2.1] - 2026-12-01
 
 - fix(deps): resolve 50 advisories incl. critical cross-spawn and proxy-addr (#80)
