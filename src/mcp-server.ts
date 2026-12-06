@@ -174,10 +174,49 @@ const server = new Server(
   { capabilities: { tools: {} } }
 );
 
+// ── MCP tool annotations (behavior-audited hints) ───────────────────────────
+// All four boolean hints are declared explicitly on EVERY registered tool so
+// `tools/list` always emits a complete annotation set. Classification is
+// audited against each handler + its transitive helpers, not guessed:
+//   • Every query tool below only READS: it runs SELECTs against the local
+//     SQLite corpus (and list_synergies / read_synergy additionally read
+//     synergy markdown off disk). None of them spawn a subprocess, write or
+//     delete files, mutate corpus data, or reach the open internet — so
+//     readOnly=true, non-destructive, idempotent, closed-world.
+//   • sync_now is the sole mutator: it fetches changelogs from the open
+//     internet (git via execFile + HTTP), overwrites release files on disk,
+//     and re-ingests / re-embeds into the DB — so readOnly=false,
+//     destructive-capable, non-idempotent (re-fetches advance markers and add
+//     newly-published releases), open-world.
+// The shared first-use auto-sync is orthogonal server lazy-init (gated on an
+// empty corpus, disable-able via CLAUDE_SYNERGY_NO_AUTO_SYNC), not part of any
+// individual read tool's declared contract.
+interface ToolHints {
+  readOnlyHint: boolean;
+  destructiveHint: boolean;
+  idempotentHint: boolean;
+  openWorldHint: boolean;
+}
+
+const READ_ONLY_HINTS: ToolHints = {
+  readOnlyHint: true,
+  destructiveHint: false,
+  idempotentHint: true,
+  openWorldHint: false,
+};
+
+const SYNC_NOW_HINTS: ToolHints = {
+  readOnlyHint: false,
+  destructiveHint: true,
+  idempotentHint: false,
+  openWorldHint: true,
+};
+
 server.setRequestHandler(ListToolsRequestSchema, async () => ({
   tools: [
     {
       name: 'search',
+      annotations: READ_ONLY_HINTS,
       description:
         'Search the Anthropic product changelog corpus. Use mode=hybrid (default, requires embeddings) for semantic/conceptual queries; mode=fts for exact keyword/phrase matching. Returns ranked changelog bullets with product+version+date metadata.',
       inputSchema: {
@@ -198,6 +237,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: 'lookup_entity',
+      annotations: READ_ONLY_HINTS,
       description:
         'Find every release that mentions a specific entity: env var, slash command, CLI option, model ID, beta header, hook event, CVE, GHSA. Returns chronological history of mentions across products.',
       inputSchema: {
@@ -215,6 +255,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: 'latest_releases',
+      annotations: READ_ONLY_HINTS,
       description: 'Get recent releases across all products (or one). For multi-package products, pass package or omit package for per-package grouped output. Use this to orient on what shipped recently before recommending features.',
       inputSchema: {
         type: 'object',
@@ -228,6 +269,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: 'get_release',
+      annotations: READ_ONLY_HINTS,
       description: 'Full content of one specific release (all change bullets + metadata). For multi-package products, package is required.',
       inputSchema: {
         type: 'object',
@@ -241,11 +283,13 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: 'list_products',
+      annotations: READ_ONLY_HINTS,
       description: 'Enumerate products in the database with release counts and date of latest release. Use this for orientation.',
       inputSchema: { type: 'object', properties: {} },
     },
     {
       name: 'top_entities',
+      annotations: READ_ONLY_HINTS,
       description: 'Most-mentioned entities of a given type (e.g. top env vars, top slash commands). Useful for "what env vars exist in Claude Code".',
       inputSchema: {
         type: 'object',
@@ -261,6 +305,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: 'list_synergies',
+      annotations: READ_ONLY_HINTS,
       description: 'List curated cross-product workflows (Claude Design ↔ Code bundle, MCP server portability, etc). Each synergy describes a composition pattern with evidence.',
       inputSchema: {
         type: 'object',
@@ -271,6 +316,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: 'read_synergy',
+      annotations: READ_ONLY_HINTS,
       description: 'Read one synergy file in full. Use after list_synergies to drill into a specific pattern.',
       inputSchema: {
         type: 'object',
@@ -280,6 +326,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: 'get_changes_since',
+      annotations: READ_ONLY_HINTS,
       description:
         'Get all changes in a date window, grouped by product+version. The LLM-orientation tool: "what shipped in the last 7 days" without needing a search term. Use this before recommending features to know the current ground truth.',
       inputSchema: {
@@ -297,6 +344,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: 'search_breaking_changes',
+      annotations: READ_ONLY_HINTS,
       description:
         'Browse breaking changes in a date window. No search term required — returns all changes with kind=breaking, most recent first. Use this for upgrade-planning and migration workflows.',
       inputSchema: {
@@ -312,6 +360,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: 'compare_versions',
+      annotations: READ_ONLY_HINTS,
       description:
         'Cumulative diff between two versions of a product, grouped by intermediate release. Use for upgrade planning ("I am on python 0.88.0, what changed through 0.94.0?"). For multi-package products, package is required.',
       inputSchema: {
@@ -327,6 +376,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: 'sync_status',
+      annotations: READ_ONLY_HINTS,
       description:
         'Per-product sync freshness. Returns one row per product with last-fetched timestamp, hours since last fetch, and ingested release count. Use BEFORE trusting latest_releases / search results to know if the corpus is stale, and BEFORE calling sync_now to know what needs refreshing.',
       inputSchema: {
@@ -340,6 +390,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: 'sync_now',
+      annotations: SYNC_NOW_HINTS,
       description:
         'Refresh the corpus by running fetch → ingest → embed (mirrors `hk sync`). Pass dry_run=true to enumerate what would be fetched without writes. By default runs the full pipeline so new releases are immediately queryable via search/lookup_entity. Concurrency: rejected with InvalidParams if another sync_now is already in flight. Does NOT commit to git — caller decides.',
       inputSchema: {
@@ -355,6 +406,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: 'workspace_relevance',
+      annotations: READ_ONLY_HINTS,
       description:
         'Check which mirrored products matter to a local workspace directory by reading top-level lockfiles. Read-only and deterministic: returns "no action" when up to date or unused, and lists newer releases (breaking changes first) when behind.',
       inputSchema: {

@@ -5,10 +5,20 @@ import { fileURLToPath } from 'node:url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const MCP_SERVER = resolve(__dirname, '..', '..', 'src', 'mcp-server.ts');
 
+/** MCP ToolAnnotations hints (all four declared explicitly by this server). */
+export interface ToolAnnotations {
+  title?: string;
+  readOnlyHint?: boolean;
+  destructiveHint?: boolean;
+  idempotentHint?: boolean;
+  openWorldHint?: boolean;
+}
+
 export interface Tool {
   name: string;
   description: string;
   inputSchema: { type: string; properties?: Record<string, unknown>; required?: string[] };
+  annotations?: ToolAnnotations;
 }
 
 export interface CallToolResult {
