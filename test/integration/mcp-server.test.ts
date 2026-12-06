@@ -89,6 +89,90 @@ describe('MCP server integration', () => {
     25_000
   );
 
+  it(
+    'declares all four explicit boolean annotation hints on 100% of registered tools (runtime tools/list)',
+    async () => {
+      await withMcpServer({ dbPath: temp.path, synergiesDir }, async (client: McpClient) => {
+        await client.initialize();
+        await client.notifyInitialized();
+
+        const tools = await client.listTools();
+        expect(tools.length).toBe(14);
+
+        // The four MCP ToolAnnotations booleans must appear on EVERY tool.
+        const HINT_KEYS = [
+          'readOnlyHint',
+          'destructiveHint',
+          'idempotentHint',
+          'openWorldHint',
+        ] as const;
+
+        // Behaviour-audited classification (kept in lockstep with
+        // READ_ONLY_HINTS / SYNC_NOW_HINTS in src/mcp-server.ts): every query
+        // tool is a pure read; sync_now is the sole mutator — it fetches the
+        // open internet and writes release files + the DB.
+        const WRITERS = new Set(['sync_now']);
+        const READ_ONLY = {
+          readOnlyHint: true,
+          destructiveHint: false,
+          idempotentHint: true,
+          openWorldHint: false,
+        } as const;
+        const MUTATING = {
+          readOnlyHint: false,
+          destructiveHint: true,
+          idempotentHint: false,
+          openWorldHint: true,
+        } as const;
+
+        // No tool may be left un-annotated or partially annotated.
+        for (const tool of tools) {
+          const ann = tool.annotations;
+          expect(ann, `${tool.name} must declare annotations`).toBeDefined();
+          for (const key of HINT_KEYS) {
+            expect(
+              typeof ann?.[key],
+              `${tool.name}.${key} must be an explicit boolean`
+            ).toBe('boolean');
+          }
+
+          const expected = WRITERS.has(tool.name) ? MUTATING : READ_ONLY;
+          for (const key of HINT_KEYS) {
+            expect(ann?.[key], `${tool.name}.${key} value`).toBe(expected[key]);
+          }
+        }
+
+        // Exactly one declared mutator; everyone else is read-only. Guards
+        // against a future tool silently defaulting to a read-only hint.
+        const readOnlyNames = tools
+          .filter((t) => t.annotations?.readOnlyHint === true)
+          .map((t) => t.name)
+          .sort();
+        const writerNames = tools
+          .filter((t) => t.annotations?.readOnlyHint === false)
+          .map((t) => t.name)
+          .sort();
+        expect(writerNames).toEqual(['sync_now']);
+        expect(readOnlyNames).toEqual([
+          'compare_versions',
+          'get_changes_since',
+          'get_release',
+          'latest_releases',
+          'list_products',
+          'list_synergies',
+          'lookup_entity',
+          'read_synergy',
+          'search',
+          'search_breaking_changes',
+          'sync_status',
+          'top_entities',
+          'workspace_relevance',
+        ]);
+      });
+    },
+    25_000
+  );
+
   // --- Per-tool validation (split from the former monolithic "calls each tool" block) ---
 
   describe('search tools', () => {
