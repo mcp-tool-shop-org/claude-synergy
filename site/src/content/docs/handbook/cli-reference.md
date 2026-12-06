@@ -1,11 +1,11 @@
 ---
 title: CLI Reference
-description: Complete reference for all 17 hk commands — flags, options, and examples.
+description: Complete reference for all 18 hk commands — flags, options, and examples.
 sidebar:
   order: 2
 ---
 
-The `hk` CLI provides 17 commands organized into five groups: **setup**, **search**, **windowed browsing**, **sync**, and **analysis**.
+The `hk` CLI provides 18 commands organized into five groups: **setup**, **search**, **windowed browsing**, **sync**, and **analysis**.
 
 ## Global flags
 
@@ -14,6 +14,7 @@ The `hk` CLI provides 17 commands organized into five groups: **setup**, **searc
 | `--json` | Output results as JSON (all query commands) |
 | `--verbose` | Show verbose output (also: `HK_LOG_LEVEL=verbose`) |
 | `--debug` | Show debug output including query parameters (also: `HK_LOG_LEVEL=debug`) |
+| `--no-stamp` | Omit the trailing `data as of:` line from text output |
 | `--version` | Print version |
 | `--help` | Show help |
 
@@ -24,7 +25,7 @@ The `hk` CLI provides 17 commands organized into five groups: **setup**, **searc
 Create the database file with the current schema.
 
 ```bash
-hk init                     # default: data/claude-synergy.db
+hk init                     # default: ./data/claude-synergy.db if it exists, else ~/.claude-synergy/data/claude-synergy.db
 hk init --db /path/to/db    # custom path
 ```
 
@@ -52,6 +53,7 @@ hk query --kind breaking --limit 50 "deprecated"
 | Flag | Description |
 |------|-------------|
 | `-p, --product <name>` | Limit to one product |
+| `--package <name>` | Limit to one package within a multi-package product (grouped per package when omitted on a multi-package product) |
 | `-s, --since <date>` | YYYY-MM-DD lower bound (or relative: `7d`, `2w`, `3m`) |
 | `-u, --until <date>` | YYYY-MM-DD upper bound (or relative) — **new in v1.1** |
 | `-k, --kind <kind>` | Filter: added, fixed, breaking, deprecated, etc. |
@@ -105,6 +107,8 @@ hk hybrid --until 2026-04-01 "deprecated"
 
 | Flag | Description |
 |------|-------------|
+| `-p, --product <name>` | Limit to one product |
+| `--package <name>` | Limit to one package within a multi-package product |
 | `-e, --embed <provider>` | Embedding provider: `ollama` (default), `voyage`, `openai` |
 | `-r, --rerank <provider>` | Rerank: `none` (default), `ollama-judge`, `voyage`, `cohere` |
 | `-u, --until <date>` | YYYY-MM-DD upper bound (or relative) — **new in v1.1** |
@@ -131,6 +135,7 @@ hk diff --json --since 7d | jq '.[].changes[] | select(.kind == "added")'
 | Flag | Description |
 |------|-------------|
 | Positional `product` | Optional product slug (e.g. `claude-code`) |
+| `--package <name>` | Limit to one package within a multi-package product |
 | `-s, --since <date>` | YYYY-MM-DD or relative (default: `7d`) |
 | `-u, --until <date>` | YYYY-MM-DD or relative upper bound |
 | `-k, --kind <kind>` | Filter by kind: added, fixed, breaking, deprecated, etc. |
@@ -152,6 +157,7 @@ hk breaking --json --limit 50 | jq '.[]'
 | Flag | Description |
 |------|-------------|
 | `-p, --product <name>` | Limit to one product |
+| `--package <name>` | Limit to one package within a multi-package product |
 | `-s, --since <date>` | YYYY-MM-DD or relative lower bound |
 | `-u, --until <date>` | YYYY-MM-DD or relative upper bound |
 | `-l, --limit <n>` | Max results (default: 50) |
@@ -238,17 +244,20 @@ Parse `products/*/releases/*.md` and load into DB (idempotent).
 ```bash
 hk ingest
 hk ingest --products /path/to/products
+hk ingest --reextract   # re-extract entities for existing rows, no fetch
+hk ingest --rescreen    # apply the current screening rules to stored rows
 ```
 
 ## Analysis commands
 
 ### `hk latest`
 
-Recent releases across all products.
+Recent releases across all products, or grouped per package when filtering a multi-package product without `--package`.
 
 ```bash
 hk latest
 hk latest --product anthropic-sdk-typescript --limit 5
+hk latest --product anthropic-sdk-typescript --package @anthropic-ai/sdk --limit 5
 hk latest --since 2026-05-01     # only releases on or after 2026-05-01
 hk latest --since 7d --limit 100 # last week, broad
 ```
@@ -256,6 +265,7 @@ hk latest --since 7d --limit 100 # last week, broad
 | Flag | Description |
 |------|-------------|
 | `-p, --product <name>` | Limit to one product |
+| `--package <name>` | Limit to one package within a multi-package product (grouped per package when omitted on a multi-package product) |
 | `-s, --since <date>` | YYYY-MM-DD or relative lower bound — **new in v1.1** |
 | `-l, --limit <n>` | Max results (default: 20) |
 
@@ -279,6 +289,25 @@ hk top model_id --limit 10
 
 Entity types: `env_var`, `slash_command`, `cli_option`, `model_id`, `beta_header`, `cve`, `ghsa`, `hook_event`, `setting_key`.
 
+### `hk relevance <dir>`
+
+Check which mirrored products matter to a workspace directory based on its top-level lockfiles.
+
+```bash
+hk relevance /path/to/project
+hk relevance . --all
+hk relevance . --json
+```
+
+| Flag | Description |
+|------|-------------|
+| `-a, --all` | Include the list of unused product names in addition to the count |
+| `--json` | Emit one JSON object (including `data_as_of`) |
+| `-d, --db <path>` | Override DB path |
+| `--no-stamp` | Omit trailing `data as of:` line in text mode |
+
+**How matching works:** `hk relevance` and `workspace_relevance` read only exact, known lockfile names at the top level of `<dir>` (`package-lock.json`, `pnpm-lock.yaml`, `uv.lock`, `poetry.lock`, `requirements.txt`, `Cargo.lock`, `go.mod`) without recursing, globbing, or running subprocesses. "No action" is the default answer for unused or up-to-date products; only older installed versions get a release list, ordered newest-first with breaking changes listed first. The command is read-only (nothing is written to the database) and makes zero model calls.
+
 ## Exit codes
 
 | Code | Meaning |
@@ -299,5 +328,8 @@ Entity types: `env_var`, `slash_command`, `cli_option`, `model_id`, `beta_header
 | `OPENAI_EMBED_MODEL` | OpenAI embedding model override (default: `text-embedding-3-small`) |
 | `OPENAI_BASE_URL` | Override OpenAI API base URL (default: `https://api.openai.com/v1`) — useful for OpenAI-compatible gateways |
 | `ANTHROPIC_API_KEY` | Claude Haiku context generation |
+| `CLAUDE_SYNERGY_DB` | Database path (overrides the default store) |
+| `CLAUDE_SYNERGY_PRODUCTS_ROOT` | Products directory (default: `products/` beside the database) |
+| `CLAUDE_SYNERGY_NO_AUTO_SYNC` | Set to `1` to stop the one-time sync on first use of an empty store |
 | `HK_LOG_LEVEL` | Log verbosity: `silent`, `normal`, `verbose`, `debug` |
 | `HK_DEBUG` | Legacy: equivalent to `HK_LOG_LEVEL=debug` |

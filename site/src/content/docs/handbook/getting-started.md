@@ -7,7 +7,8 @@ sidebar:
 
 ## Prerequisites
 
-- **Node.js 22+** — required for the SQLite native bindings
+- **Node.js 22.12 or newer** — required by the SQLite native bindings and the CLI parser
+- **Windows, macOS or Linux (glibc or musl), x64 or arm64** — the SQLite driver ships prebuilt for these only; 32-bit ARM is not supported
 - **pnpm** (recommended) or npm — for dependency management
 - **Git** — for cloning and contributing
 
@@ -40,11 +41,13 @@ npm link   # makes 'hk' available globally
 Initialize the database and pull all changelogs:
 
 ```bash
-hk init          # creates data/claude-synergy.db with schema
+hk init          # creates the store: ./data/claude-synergy.db if it exists, else ~/.claude-synergy/data/claude-synergy.db
 hk sync          # fetch -> ingest -> embed (all 44 products)
 ```
 
 The first sync takes 2-3 minutes — it pulls ~1,200 release files from GitHub, RSS feeds, and HTML changelogs.
+
+You can also skip both commands: the first query or MCP tool call against an empty store runs fetch and ingest once on its own (no embedding), and every answer ends with a `data as of:` line. Set `CLAUDE_SYNERGY_NO_AUTO_SYNC=1` to turn that off, or `CLAUDE_SYNERGY_DB` to choose the store path.
 
 ### What happens during sync
 
@@ -125,6 +128,6 @@ The provider's vector dimension is stamped into `schema_meta.embedding_dim` on f
 
 ## Next steps
 
-- [CLI Reference](./cli-reference/) — all 17 commands
+- [CLI Reference](./cli-reference/) — all 18 commands
 - [MCP Server](./mcp-server/) — wire into your agent harness
 - [Architecture](./architecture/) — understand the data model

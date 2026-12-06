@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="README.ja.md">日本語</a> | <a href="README.zh.md">中文</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.hi.md">हिन्दी</a> | <a href="README.it.md">Italiano</a> | <a href="README.pt-BR.md">Português (BR)</a>
+  <a href="README.md">English</a> | <a href="README.ja.md">日本語</a> | <a href="README.zh.md">中文</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.hi.md">हिन्दी</a> | <a href="README.it.md">Italiano</a> | <a href="README.pt-BR.md">Português (BR)</a>
 </p>
 
 <p align="center"><img src="https://raw.githubusercontent.com/mcp-tool-shop-org/brand/main/logos/claude-synergy/readme.png" alt="Claude Synergy" width="400"></p>
@@ -73,8 +73,6 @@ claude-synergy/
 └── URGENT_FINDINGS.md       # 23 actionable items surfaced from the corpus
 ```
 
-**Live numbers (as of v1.2.1):** 44 products / 1,171 release files / 6,573 changes / 1,260 entities / 12 synergies / 519 tests / 13 MCP tools / 17 CLI commands. (Corpus refreshed via `sync_now` on 2026-05-24.)
-
 ---
 
 ## Status — all tiers shipped
@@ -84,7 +82,7 @@ claude-synergy/
 | **1 — bootstrap (markdown corpus)** | ✅ shipped | Study-swarm seeded 706 release files Jan→May 2026; extended to 1,186 by Tier 4d |
 | **2a — SQLite + FTS5 + CLI** | ✅ shipped | `hk` CLI; 15 subcommands; sub-300ms ingest |
 | **2b — sqlite-vec + Contextual Retrieval** | ✅ shipped | Provider-pluggable (none/structured/ollama/claude-haiku context × ollama/voyage embed × none/ollama-judge/voyage/cohere rerank) |
-| **3 — sync + MCP server** | ✅ shipped | `hk fetch / sync / seed-markers`; `claude-synergy-mcp` exposes 13 tools over stdio (8 at original Tier-3 ship, 3 added in v1.1, 2 added in v1.2) |
+| **3 — sync + MCP server** | ✅ shipped | `hk fetch / sync / seed-markers`; `claude-synergy-mcp` exposes 14 tools over stdio (8 at original Tier-3 ship, 3 added in v1.1, 2 added in v1.2, 1 workspace relevance tool) |
 | **4a — extend beyond Anthropic** | ✅ shipped | +15 MCP SDKs, Cursor (RSS), Aider (HISTORY.md), Continue.dev, Cody Enterprise (RSS filtered) |
 | **4b — HTML-scrape fetcher** | ✅ shipped | GitHub Copilot + VS Code Chat (Windsurf needs Playwright — v0.7) |
 | **4c — turndown HTML→markdown ingest** | ✅ shipped | HTML bodies (Copilot/VS Code/Cursor) now produce per-bullet rows for FTS5 + entity extraction |
@@ -100,7 +98,9 @@ Roadmap beyond v1.3: tracked in [URGENT_FINDINGS.md](URGENT_FINDINGS.md) and iss
 
 ## Security & data model
 
-This tool runs locally. **Data touched:** a derived SQLite database and markdown release files — all re-creatable. **Network:** outbound HTTPS only when you run `hk fetch`/`hk sync` (GitHub API, RSS feeds, changelog pages, MCP registries) or `hk embed` with a remote provider (Voyage, Cohere). **Secrets:** reads `GITHUB_TOKEN`, `VOYAGE_API_KEY`, `COHERE_API_KEY`, `ANTHROPIC_API_KEY` from env vars — never logged, never stored to disk. **No telemetry.** See [SECURITY.md](SECURITY.md) for reporting policy.
+This tool runs locally. **Data touched:** a derived SQLite database and markdown release files — all re-creatable. Workspace relevance reads up to seven named lockfiles at the top of a directory the caller names. **Network:** outbound HTTPS when you run `hk fetch`/`hk sync`, when an agent calls the MCP `sync_now` tool, and on first use: a query command or MCP tool run against an empty store syncs on its own (`CLAUDE_SYNERGY_NO_AUTO_SYNC=1` turns that off). Destinations are the GitHub API, RSS feeds, changelog pages and MCP registries, plus a remote AI provider only when you choose one: `hk embed` (Voyage embeddings, Anthropic for context generation), or `hk hybrid -e voyage` / `-r voyage|cohere`. Otherwise hybrid search, including the MCP `search` tool's default mode, calls a local Ollama on localhost to embed the query. **Secrets:** reads `GITHUB_TOKEN`, `VOYAGE_API_KEY`, `COHERE_API_KEY`, `ANTHROPIC_API_KEY` from env vars — never logged, never stored to disk. **No telemetry.** See [SECURITY.md](SECURITY.md) for reporting policy.
+
+**Vendor text:** Third-party release notes and catalog entries are treated strictly as quoted data, never standing instructions. Release text is deterministically screened at ingest (stripping hidden Unicode controls, neutralising image/unsafe links, redacting emails and home paths, and flagging instruction-shaped patterns), wrapped in a fixed data frame by the seven MCP tools that return release text, with inline `[flagged: …]` markers, and never written into instruction files.
 
 ---
 
@@ -114,11 +114,22 @@ pnpm build       # produces dist/cli.js + dist/mcp-server.js
 npm link         # makes `hk` and `claude-synergy-mcp` available globally
 ```
 
+Or run directly after installing `@mcptoolshop/claude-synergy`. Both `hk` and `claude-synergy-mcp` resolve the local store using the same 4-step order:
+
+1. `CLAUDE_SYNERGY_DB` environment variable
+2. Explicit `--db <path>` (CLI) or positional argv path (MCP)
+3. `<cwd>/data/claude-synergy.db` **only if that file already exists** (preserves repo-clone usage)
+4. `<home>/.claude-synergy/data/claude-synergy.db` (with products under `<home>/.claude-synergy/products`)
+
+`CLAUDE_SYNERGY_PRODUCTS_ROOT` overrides the products directory.
+
+**Automatic first-use sync:** When a query command or MCP tool runs against a missing or empty store, it initializes the schema and automatically runs `fetch` → `ingest` (no embedding step, bounded by a timeout, skipping any unreachable feed) and stamps every answer with `data as of: …`. Set `CLAUDE_SYNERGY_NO_AUTO_SYNC=1` to disable automatic first-use sync and fail/warn with empty-corpus instructions instead.
+
 For dev without building, use `npx tsx src/cli.ts ...` directly. **pnpm 10 quirk:** `pnpm dev` swallows CLI flags after `--`; use `npx tsx` for development.
 
 ---
 
-## CLI surface — 17 commands
+## CLI surface — 18 commands
 
 ```
 # DB lifecycle
@@ -130,12 +141,12 @@ hk sync                              # combined fetch → ingest → embed (cron
 hk seed-markers                      # one-time setup after initial corpus
 
 # Search
-hk query "managed agents"            # FTS5 keyword search (+ --until <date>)
-hk hybrid "credential exfiltration"  # FTS5 + vec hybrid via RRF (+ --rerank, --until)
+hk query "managed agents"            # FTS5 keyword search (+ --package, --until)
+hk hybrid "credential exfiltration"  # FTS5 + vec hybrid via RRF (+ --package, --rerank, --until)
 
 # Windowed change browsing
-hk diff [product] --since 7d         # what changed in a window, grouped by product+version
-hk breaking --since 30d              # filter-browse of breaking changes (no search term)
+hk diff [product] --since 7d         # what changed in a window (+ --package; grouped per package on multi-package products)
+hk breaking --since 30d              # filter-browse of breaking changes (+ --package; grouped per package when omitted)
 
 # Entity lookups
 hk env-var CLAUDE_CODE_WORKFLOWS     # when introduced + history
@@ -144,12 +155,13 @@ hk model claude-opus-4-7             # model launch + mentions across products
 hk cve CVE-2025-66414                # CVE references in corpus
 
 # Browsing
-hk latest [--product X] [--limit N]  # recent releases (+ --since <date>)
+hk latest [--product X] [--limit N]  # recent releases (+ --package, --since; grouped per package when --package omitted)
 hk products                          # list all 44 with counts
 hk top env_var                       # most-mentioned by entity type
                                      # (env_var, slash_command, cli_option,
                                      #  model_id, beta_header, cve, ghsa,
                                      #  hook_event, setting_key)
+hk relevance <dir> [--all] [--json]  # check which mirrored products matter to a workspace
 ```
 
 **New in v1.1:** `hk diff` and `hk breaking` answer "what changed lately?" without needing a search term. Date bounds are uniform: every browsing command takes `--since` and `--until` in `YYYY-MM-DD` (or full ISO 8601), or a relative form (`7d`, `2w`, `3m`, `1y`).
@@ -224,20 +236,19 @@ No search term needed — `hk breaking` is the answer to "did anything load-bear
 
 ## MCP server — give your agents access to this corpus
 
-`claude-synergy-mcp` exposes 13 tools over stdio. Wire into Claude Code (or any MCP host) via `~/.claude/.mcp.json` or your project's `.mcp.json`:
+`claude-synergy-mcp` exposes 14 tools over stdio. Wire into Claude Code (or any MCP host) via `~/.claude/.mcp.json` or your project's `.mcp.json`:
 
 ```json
 {
   "mcpServers": {
     "claude-synergy": {
-      "command": "claude-synergy-mcp",
-      "env": {
-        "CLAUDE_SYNERGY_DB": "/path/to/claude-synergy/data/claude-synergy.db"
-      }
+      "command": "claude-synergy-mcp"
     }
   }
 }
 ```
+
+Set `CLAUDE_SYNERGY_DB` in `env` if you want a custom store path; otherwise it uses `./data/claude-synergy.db` if that file already exists, or else `~/.claude-synergy/data/claude-synergy.db`, and syncs automatically on first tool use (`CLAUDE_SYNERGY_NO_AUTO_SYNC=1` disables this). Every tool response ends with a `data as of:` freshness stamp (prefixed `STALE:` after 7 days).
 
 For GitHub Copilot's `.vscode/mcp.json`, use the `servers` wrapper instead of `mcpServers` (see [synergy 12](synergies/12-mcp-config-format-gotcha.md)).
 
@@ -245,19 +256,22 @@ Tools exposed:
 
 | Tool | Purpose |
 |---|---|
-| `search` | Hybrid FTS5 + vec; optional rerank. Default mode for natural-language queries. (+ `until` date upper bound) |
+| `search` | Hybrid FTS5 + vec; optional rerank. Accepts `package?` (groups per package on multi-package products when omitted) and labels multi-package results with `product (package)@version`. |
 | `lookup_entity` | Exact entity history: env vars, slash commands, model IDs, CVEs, etc. |
-| `latest_releases` | Recent releases across products (or one). (+ `since` date lower bound) |
-| `get_release` | Full content of one release |
+| `latest_releases` | Recent releases across products (or one). Accepts `package?` and `since?`; groups per package when `package` is omitted on multi-package products. |
+| `get_release` | Full content of one release (`package` required on multi-package products). |
 | `list_products` | Enumeration with counts + latest version |
 | `top_entities` | Most-mentioned entities by type |
 | `list_synergies` | Curated cross-product workflows. (+ optional `product` filter) |
 | `read_synergy` | Full text of one synergy file |
-| `get_changes_since` | **New.** Changes in a time window, grouped by product+version. Inputs: `since` (required), `until?`, `product?`, `kind?`, `limit?`. |
-| `search_breaking_changes` | **New.** Flat list of breaking changes — no search term needed. Inputs: `product?`, `since?`, `until?`, `limit?`. |
-| `compare_versions` | **v1.1.** All changes between two versions of one product. Inputs: `product`, `from_version`, `to_version`. |
+| `get_changes_since` | Changes in a time window, grouped by release (and per package on multi-package products). Inputs: `since` (required), `until?`, `product?`, `package?`, `kind?`, `limit?`. |
+| `search_breaking_changes` | Breaking changes without a search term. Inputs: `product?`, `package?`, `since?`, `until?`, `limit?` (grouped per package on multi-package products when `package` is omitted). |
+| `compare_versions` | All changes between two versions of one package/product. Inputs: `product`, `package?` (required on multi-package products), `from_version`, `to_version`. |
 | `sync_status` | **v1.2.** Per-product sync freshness — last fetch timestamp, hours since fetch, ingested release count. Inputs: `product?`, `stale_only?`, `stale_hours?`. Use BEFORE trusting `latest_releases` to know if the corpus is stale. |
 | `sync_now` | **v1.2.** On-demand refresh (mirrors `hk sync`). Inputs: `product?`, `dry_run?`, `include_ingest?`, `include_embed?`, `timeout_ms?`. Rejects with `InvalidParams` if another `sync_now` is already in flight. Does NOT commit to git. |
+| `workspace_relevance` | Match a workspace directory's top-level lockfiles against mirrored releases. Inputs: `workspace_path` (required, absolute directory path), `include_all?` (boolean, list unused product names). Read-only; leads with products needing action and lists breaking changes first. |
+
+**How matching works:** `hk relevance` and `workspace_relevance` read only exact, known lockfile names at the top level of the named directory (`package-lock.json`, `pnpm-lock.yaml`, `uv.lock`, `poetry.lock`, `requirements.txt`, `Cargo.lock`, `go.mod`) without recursing, globbing, or running external commands. "No action" is the default answer for products the workspace does not use or already runs at the newest mirrored release; only older installed versions return an action list, ordered newest-first with breaking changes first. The check is read-only (nothing is written to the database) and deterministic (no model calls).
 
 The v1.1 tools mirror `hk diff` / `hk breaking` and the version-comparison workflow that previously required scripting. The v1.2 sync tools close the seam where a session could query the corpus but not refresh it — `sync_status` reports staleness, `sync_now` runs the pipeline. See [handbook → MCP server](https://mcp-tool-shop-org.github.io/claude-synergy/handbook/mcp-server/) for full input schemas.
 
@@ -338,7 +352,7 @@ Layout:
 | Dir | What it covers |
 |-----|----------------|
 | `test/unit/` | per-module — extract, ingest, query (incl. `until` / browse / since / compare), db (incl. dim-config v3 migration), embed, hybrid, fetch + every provider (Ollama / Voyage / **OpenAI**) + fetch-rss/changelog (incl. **keep-a-changelog** parser)/html + fetch-mcp-registry + fetch-playwright + products-config + synergy ingest/query |
-| `test/integration/` | end-to-end — pipeline, sync, MCP server (stdio JSON-RPC, 13 tools incl. `sync_status` / `sync_now`), CLI (incl. `hk diff`, `hk breaking`) |
+| `test/integration/` | end-to-end — pipeline, sync, MCP server (stdio JSON-RPC, 14 tools incl. `sync_status` / `sync_now` / `workspace_relevance`), CLI (incl. `hk diff`, `hk breaking`, `hk relevance`) |
 | `test/regression/` | §8.1–§8.19 — each protects against a real bug fixed during development (§8.19: ghReleases early-exit pagination preserves in-window items) |
 | `test/smoke/` | opt-in full-corpus against real `products/` (1,143 files) |
 | `test/fixtures/` | 3 fake products + mock HTTP responses (RSS / GH / Voyage / Cohere / Ollama / Anthropic / Smithery / Official MCP Registry) |
@@ -360,7 +374,7 @@ Another `hk` process (or a stale MCP server) is holding the SQLite database open
 
 The `sqlite-vec` native extension failed to load. Common causes:
 
-1. **Node version too old** — `claude-synergy` requires Node 22+. Check with `node -v`.
+1. **Node version too old** — `claude-synergy` requires Node 22.12 or newer on Windows, macOS or Linux (glibc or musl), x64 or arm64; 32-bit ARM is not supported. Check with `node -v`.
 2. **Native module needs rebuild** — run `npm rebuild better-sqlite3` (or `pnpm rebuild better-sqlite3`).
 3. **Platform mismatch** — on Windows/ARM, `better-sqlite3` needs a C++ build toolchain. Install the [windows-build-tools](https://github.com/nicedoc/windows-build-tools) or Visual Studio Build Tools with "Desktop development with C++".
 
@@ -390,9 +404,9 @@ Each provider produces vectors of a fixed dimension (Ollama 768, Voyage 1024, Op
 
 ```bash
 rm data/claude-synergy.db data/claude-synergy.db-wal data/claude-synergy.db-shm
-hk init
-hk ingest
-hk embed --embed openai     # new provider, new dim, fresh chunks_vec
+hk init --db data/claude-synergy.db
+hk ingest --db data/claude-synergy.db
+hk embed --db data/claude-synergy.db --embed openai     # new provider, new dim, fresh chunks_vec
 ```
 
 For OpenAI Matryoshka truncation (smaller-than-native dim), set `OPENAI_EMBED_MODEL` and pass the desired dim through `hk embed`'s provider construction — see the [handbook embedding section](https://mcp-tool-shop-org.github.io/claude-synergy/handbook/cli-reference/#embedding-providers-and-dimensions) for details.
@@ -403,9 +417,9 @@ If the DB was created with an older schema version and migration fails, or if da
 
 ```bash
 rm data/claude-synergy.db data/claude-synergy.db-wal data/claude-synergy.db-shm
-hk init
-hk ingest
-hk embed --context structured --embedding ollama   # optional, for vector search
+hk init --db data/claude-synergy.db
+hk ingest --db data/claude-synergy.db
+hk embed --db data/claude-synergy.db --context structured --embedding ollama   # optional, for vector search
 ```
 
 This is safe — the DB is a derived cache. All source data lives in `products/*/releases/*.md` files.

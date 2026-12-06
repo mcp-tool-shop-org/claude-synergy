@@ -1,6 +1,6 @@
 {
   "name": "@mcptoolshop/claude-synergy",
-  "version": "1.2.2",
+  "version": "2.2.1",
   "description": "Local mirror of Anthropic product changelogs + curated cross-product synergies. So the LLM agent inside the harness knows what the harness can do.",
   "type": "module",
   "exports": {
@@ -16,10 +16,10 @@
     "typecheck": "tsc --noEmit",
     "dev": "tsx src/cli.ts",
     "mcp": "tsx src/mcp-server.ts",
-    "init": "tsx src/cli.ts init",
-    "ingest": "tsx src/cli.ts ingest",
-    "query": "tsx src/cli.ts query",
-    "latest": "tsx src/cli.ts latest",
+    "init": "tsx src/cli.ts init --db data/claude-synergy.db",
+    "ingest": "tsx src/cli.ts ingest --db data/claude-synergy.db",
+    "query": "tsx src/cli.ts query --db data/claude-synergy.db",
+    "latest": "tsx src/cli.ts latest --db data/claude-synergy.db",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
@@ -27,36 +27,39 @@
     "prepublishOnly": "tsup src/cli.ts src/mcp-server.ts --format esm --target node22 --shims --clean --external playwright"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.0.4",
-    "better-sqlite3": "^13.0.3",
-    "cheerio": "^1.0.0",
-    "commander": "^15.0.0",
-    "fast-xml-parser": "^5.11.1",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "better-sqlite3": "^13.2.0",
+    "cheerio": "^1.2.0",
+    "commander": "^15.1.0",
+    "fast-xml-parser": "^5.12.1",
     "gray-matter": "^4.0.3",
     "sqlite-vec": "^0.1.9",
-    "turndown": "^7.2.0",
-    "yaml": "^2.6.0"
+    "turndown": "^7.2.5",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "@types/better-sqlite3": "^7.6.11",
-    "@types/node": "^22.10.0",
-    "@types/turndown": "^5.0.5",
-    "@vitest/coverage-v8": "^2.1.0",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.11",
+    "@types/turndown": "^5.0.6",
+    "@vitest/coverage-v8": "^4.1.12",
     "cross-env": "^10.1.0",
-    "playwright": "^1.60.0",
-    "tsup": "^8.3.5",
-    "tsx": "^4.19.2",
+    "playwright": "^1.65.1",
+    "tsup": "^8.5.1",
+    "tsx": "^4.23.15",
     "typescript": "^7.0.2",
-    "vitest": "^2.1.0"
+    "vitest": "^4.1.12"
   },
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=22.12.0"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
       "better-sqlite3",
       "esbuild"
-    ]
+    ],
+    "overrides": {
+      "vite": ">=6.4.4"
+    }
   },
   "files": [
     "dist",
@@ -64,6 +67,7 @@
     "schema-vec.sql",
     "synergies",
     "products.yaml",
+    "model-families.yaml",
     "LICENSE",
     "README.md",
     "CHANGELOG.md",

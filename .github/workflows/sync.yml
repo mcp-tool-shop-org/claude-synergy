@@ -2,20 +2,41 @@ name: Daily sync
 
 on:
   schedule:
-    - cron: '0 12 * * *'  # daily at noon UTC
+    - cron: '0 12 * * 1'  # weekly on Monday at noon UTC
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 60
+    env:
+      CLAUDE_SYNERGY_DB: data/claude-synergy.db
+      CLAUDE_SYNERGY_NO_AUTO_SYNC: '1'
+    # main is protected (required check "test"), so the bot never pushes to it.
+    # It force-updates one rolling branch, sync/daily, and files a single
+    # tracking issue that a maintainer turns into a PR and merges. The bot does
+    # NOT open the PR itself: GITHUB_TOKEN cannot create a pull request under
+    # this org's Actions policy, and even a bot-opened PR's pull_request "test"
+    # run would be held at action_required (approval_policy) and so could never
+    # produce the branch-protection required "test" context — auto-merge could
+    # never land it. Pushing the branch and opening an issue both work with the
+    # default token, so the run succeeds and the sync is never silently lost.
+    # If the rolling branch stays unmerged past STALE_SYNC_PR_DAYS the final
+    # step escalates the issue and alarms (exit 1) by design.
+    permissions:
+      contents: write
+      issues: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '22'
 
@@ -30,40 +51,155 @@ jobs:
           retry_wait_seconds: 15
           command: pnpm install --frozen-lockfile
 
-      - name: Install Ollama (free LLM provider)
+      - name: Install Playwright Chromium (windsurf source)
         uses: nick-fields/retry@ad984534de44a9489a53aefd81eb77f87c70dc60 # v4.0.0
         with:
-          timeout_minutes: 8
+          timeout_minutes: 5
+          max_attempts: 3
+          retry_wait_seconds: 15
+          command: pnpm exec playwright install --with-deps chromium
+
+      - name: Install Ollama (local models only)
+        uses: nick-fields/retry@ad984534de44a9489a53aefd81eb77f87c70dc60 # v4.0.0
+        with:
+          timeout_minutes: 5
+          max_attempts: 2
+          retry_wait_seconds: 10
+          command: curl -fsSL https://ollama.ai/install.sh | sh
+
+      # The daemon must outlive its step. Starting it inside the retry wrapper's
+      # child process (the old way) killed it when that step exited, so the
+      # embed stage later got "fetch failed" on localhost:11434.
+      - name: Start Ollama daemon
+        run: |
+          if ! curl -sf http://127.0.0.1:11434/api/tags >/dev/null; then
+            nohup ollama serve > "$RUNNER_TEMP/ollama.log" 2>&1 &
+          fi
+          for i in $(seq 1 60); do
+            curl -sf http://127.0.0.1:11434/api/tags >/dev/null && echo "ollama ready after ${i}s" && exit 0
+            sleep 1
+          done
+          echo "ollama did not become ready"; cat "$RUNNER_TEMP/ollama.log" || true
+          exit 1
+
+      # Sync embeds with the structured context provider, so only the embedding
+      # model is needed (no chat model).
+      - name: Pull embedding model
+        uses: nick-fields/retry@ad984534de44a9489a53aefd81eb77f87c70dc60 # v4.0.0
+        with:
+          timeout_minutes: 5
           max_attempts: 3
           retry_wait_seconds: 10
-          command: |
-            curl -fsSL https://ollama.ai/install.sh | sh
-            ollama serve &
-            sleep 5
-            ollama pull llama3.2:3b
-            ollama pull nomic-embed-text
+          command: ollama pull nomic-embed-text
 
       - name: Build CLI
         run: pnpm build
 
+      # data/*.db is gitignored, so without this every run re-embedded all
+      # ~17k chunks from scratch (~28 min on CPU). Restoring the previous DB
+      # makes embed incremental; the first (cold) run still needs the long budget.
+      - name: Restore sync database cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: data/claude-synergy.db
+          key: sync-db-${{ github.run_id }}
+          restore-keys: sync-db-
+
+      # One attempt: a retry would re-run a 20+ minute embed inside the same job budget.
       - name: Sync (fetch + ingest + embed)
-        uses: nick-fields/retry@ad984534de44a9489a53aefd81eb77f87c70dc60 # v4.0.0
+        timeout-minutes: 50
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          timeout_minutes: 10
-          max_attempts: 3
-          retry_wait_seconds: 30
-          command: node dist/cli.js sync
+        run: |
+          set -o pipefail
+          node dist/cli.js sync 2>&1 | tee "$RUNNER_TEMP/sync.log"
 
       - name: Refresh top-level summaries
         run: |
-          node dist/cli.js products > PRODUCTS.txt
-          node dist/cli.js latest --limit 50 > LATEST.txt
+          node dist/cli.js --no-stamp products > PRODUCTS.txt
+          node dist/cli.js --no-stamp latest --limit 50 > LATEST.txt
 
-      - name: Commit changes if any
+      # Push the rolling branch and file one tracking issue for a maintainer to
+      # turn into a PR and merge. GITHUB_TOKEN cannot open a PR under this org's
+      # Actions policy, so the bot does not try to; a push and an issue both
+      # work with the default token, so the run succeeds instead of failing on
+      # `gh pr create`. The issue is identified by a hidden marker in its body
+      # so the same issue is reused and refreshed on each run. A separate open
+      # marked issue means a maintainer has not yet merged an earlier sync; the
+      # staleness check escalates and alarms (exit 1) once it is older than
+      # STALE_SYNC_PR_DAYS, which is the signal that the required `test` check or
+      # the merge is stuck and needs a human.
+      - name: Open or refresh the sync tracking issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STALE_SYNC_PR_DAYS: '3'
         run: |
           git config user.name "claude-synergy-bot"
           git config user.email "bot@mcp-tool-shop.dev"
           git add -A data/ products/ URGENT_FINDINGS.md SOURCES.md PRODUCTS.txt LATEST.txt
-          git diff --staged --quiet || (git commit -m "Daily sync $(date -I)" && git push)
+          if git diff --staged --quiet; then echo "No changes to sync."; exit 0; fi
+          day=$(date -u +%F)
+          git commit -q -m "Sync $day"
+          git switch -c sync/daily
+          git push --force origin sync/daily
+
+          marker='<!-- claude-synergy:sync-tracking -->'
+          compare_url="${{ github.server_url }}/${{ github.repository }}/compare/main...sync/daily"
+          run_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+          # Locate the existing open tracking issue by its hidden marker, if any.
+          issue_json=$(gh api --paginate "repos/${{ github.repository }}/issues?state=open&per_page=100" \
+            -q "[.[] | select(has(\"pull_request\") | not) | select(.body != null and (.body | contains(\"$marker\")))][0] | {number, createdAt: .created_at} // empty")
+
+          if [ -n "$issue_json" ]; then
+            num=$(printf '%s' "$issue_json" | jq -r '.number')
+            created_at=$(printf '%s' "$issue_json" | jq -r '.createdAt')
+          else
+            num=""
+            created_at="$day"
+          fi
+
+          decision=$(node scripts/check-stale-sync-pr.mjs --created-at "$created_at" --today "$day" --max-days "$STALE_SYNC_PR_DAYS")
+          stale=$(printf '%s' "$decision" | jq -r '.stale')
+          age_days=$(printf '%s' "$decision" | jq -r '.ageDays')
+          created_date=$(printf '%s' "$decision" | jq -r '.createdDate')
+          title=$(printf '%s' "$decision" | jq -r '.title')
+
+          {
+            echo "$marker"
+            echo "Automated sync, $day (run $run_url)."
+            echo
+            echo "Review and merge the \`sync/daily\` branch into \`main\`: $compare_url"
+            echo
+            echo '```'
+            grep -E '^(Sync complete|ingested|embedded)' "$RUNNER_TEMP/sync.log" || true
+            git diff --shortstat HEAD~1 HEAD
+            echo '```'
+          } > "$RUNNER_TEMP/body.md"
+
+          if [ -z "$num" ]; then
+            gh issue create --title "$title" --body-file "$RUNNER_TEMP/body.md"
+            exit 0
+          fi
+
+          if [ "$stale" != "true" ]; then
+            gh issue edit "$num" --title "$title" --body-file "$RUNNER_TEMP/body.md"
+            exit 0
+          fi
+
+          # The rolling branch has gone unmerged longer than STALE_SYNC_PR_DAYS.
+          # Flag the issue, refresh it, and fail the run so the stall is visible.
+          {
+            cat "$RUNNER_TEMP/body.md"
+            echo
+            printf 'Open since %s (%s days > STALE_SYNC_PR_DAYS=%s) and still unmerged: review `sync/daily` before the next sync replaces it.\n' \
+              "$created_date" "$age_days" "$STALE_SYNC_PR_DAYS"
+          } > "$RUNNER_TEMP/stale-body.md"
+
+          if ! gh label create sync-stale --color d93f0b --description "Sync tracking issue stuck open past STALE_SYNC_PR_DAYS" --force; then
+            echo "::warning::Could not create or update sync-stale label (issues: write may not grant repo label creation)." >&2
+          fi
+          gh issue edit "$num" --title "$title" --body-file "$RUNNER_TEMP/stale-body.md" --add-label sync-stale || \
+            echo "::warning::Could not attach sync-stale label to issue #$num." >&2
+          echo "::error::Sync tracking issue #$num has been open since $created_date ($age_days days > STALE_SYNC_PR_DAYS=$STALE_SYNC_PR_DAYS) and sync/daily is still unmerged." >&2
+          exit 1

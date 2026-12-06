@@ -30,6 +30,8 @@
 #
 #   OPTIONAL:
 #     notes           string   Free-text notes (e.g., platform requirements).
+#     packages        list     Package identities matched against workspace lockfiles and release stems:
+#                              each entry is { ecosystem?: npm|pypi|crates|go|nuget, name: <pkg>, release_prefix: <prefix> }.
 #     fetch           object   Fetcher configuration. Omit if the product's
 #                              corpus is seeded manually (no automated fetch).
 #
@@ -51,7 +53,9 @@
 #
 #     type: html-scrape
 #       parser         string   REQUIRED. Parser name. One of:
-#                               "github-copilot-blog", "vscode-updates".
+#                               "github-copilot-blog", "vscode-updates",
+#                               "claude-api-release-notes",
+#                               "anthropic-apps-release-notes".
 #
 #     type: playwright
 #       (no additional fields — currently hardcoded to Windsurf's CSR changelog)
@@ -73,28 +77,34 @@ products:
     tier: 1
     source_url: https://github.com/anthropics/claude-code
     fetch_strategy: gh-releases
+    packages:
+      - ecosystem: npm
+        name: "@anthropic-ai/claude-code"
+        release_prefix: ""
     fetch:
       type: gh-releases
       repo: anthropics/claude-code
 
-  # ── Tier 3 / manual-seed (no automated fetcher yet) ──────────────────────
-  # Renamed from `webfetch` to `manual` in v1.2.1 — the original label suggested
-  # an automated WebFetch-based fetcher that was never implemented. These two
-  # corpora are still seeded by hand (the initial study-swarm pulled them via
-  # WebFetch one-shot, but `sync_now` does not refresh them). `sync_status`
-  # renders the strategy as "manual" instead of "never" so callers can
-  # distinguish "needs implementation" from "stale gh-releases."
+  # ── Tier 3 / HTML-scraped Anthropic release notes ────────────────────────
+  # Server-rendered release-notes pages for Claude API / Platform and
+  # Anthropic Apps (Help Center), scraped via cheerio in src/fetch-html.ts.
   - name: claude-api
     display_name: Claude API / Platform
     tier: 3
     source_url: https://platform.claude.com/docs/en/release-notes/overview
-    fetch_strategy: manual
+    fetch_strategy: html-scrape
+    fetch:
+      type: html-scrape
+      parser: claude-api-release-notes
 
   - name: anthropic-apps
     display_name: Anthropic Apps (Design / Cowork / Chat / Mobile)
     tier: 3
     source_url: https://support.claude.com/en/articles/12138966-release-notes
-    fetch_strategy: manual
+    fetch_strategy: html-scrape
+    fetch:
+      type: html-scrape
+      parser: anthropic-apps-release-notes
 
   # ── Tier 1 / GitHub Releases — Anthropic SDKs ────────────────────────────
   - name: claude-agent-sdk-python
@@ -102,6 +112,10 @@ products:
     tier: 1
     source_url: https://github.com/anthropics/claude-agent-sdk-python
     fetch_strategy: gh-releases
+    packages:
+      - ecosystem: pypi
+        name: claude-agent-sdk
+        release_prefix: ""
     fetch:
       type: gh-releases
       repo: anthropics/claude-agent-sdk-python
@@ -111,6 +125,10 @@ products:
     tier: 1
     source_url: https://github.com/anthropics/claude-agent-sdk-typescript
     fetch_strategy: gh-releases
+    packages:
+      - ecosystem: npm
+        name: "@anthropic-ai/claude-agent-sdk"
+        release_prefix: ""
     fetch:
       type: gh-releases
       repo: anthropics/claude-agent-sdk-typescript
@@ -120,6 +138,16 @@ products:
     tier: 1
     source_url: https://github.com/anthropics/anthropic-cli
     fetch_strategy: gh-releases
+    packages:
+      - ecosystem: go
+        name: github.com/anthropics/anthropic-cli
+        release_prefix: ""
+      - ecosystem: go
+        name: github.com/anthropics/anthropic-cli/v2
+        release_prefix: ""
+      - ecosystem: go
+        name: github.com/anthropics/anthropic-cli/sandboxes
+        release_prefix: "sandboxes-v"
     fetch:
       type: gh-releases
       repo: anthropics/anthropic-cli
@@ -129,6 +157,10 @@ products:
     tier: 1
     source_url: https://github.com/anthropics/anthropic-sdk-python
     fetch_strategy: gh-releases
+    packages:
+      - ecosystem: pypi
+        name: anthropic
+        release_prefix: ""
     fetch:
       type: gh-releases
       repo: anthropics/anthropic-sdk-python
@@ -138,6 +170,25 @@ products:
     tier: 1
     source_url: https://github.com/anthropics/anthropic-sdk-typescript
     fetch_strategy: gh-releases
+    packages:
+      - ecosystem: npm
+        name: "@anthropic-ai/sdk"
+        release_prefix: "sdk-"
+      - ecosystem: npm
+        name: "@anthropic-ai/bedrock-sdk"
+        release_prefix: "bedrock-sdk-"
+      - ecosystem: npm
+        name: "@anthropic-ai/vertex-sdk"
+        release_prefix: "vertex-sdk-"
+      - ecosystem: npm
+        name: "@anthropic-ai/aws-sdk"
+        release_prefix: "aws-sdk-"
+      - ecosystem: npm
+        name: "@anthropic-ai/foundry-sdk"
+        release_prefix: "foundry-sdk-"
+      - ecosystem: npm
+        name: "@anthropic-ai/google-cloud-sdk"
+        release_prefix: "google-cloud-sdk-"
     fetch:
       type: gh-releases
       repo: anthropics/anthropic-sdk-typescript
@@ -148,6 +199,13 @@ products:
     tier: 1
     source_url: https://github.com/anthropics/anthropic-sdk-go
     fetch_strategy: gh-releases
+    packages:
+      - ecosystem: go
+        name: github.com/anthropics/anthropic-sdk-go
+        release_prefix: ""
+      - ecosystem: go
+        name: github.com/anthropics/anthropic-sdk-go/v2
+        release_prefix: ""
     fetch:
       type: gh-releases
       repo: anthropics/anthropic-sdk-go
@@ -175,6 +233,25 @@ products:
     tier: 1
     source_url: https://github.com/anthropics/anthropic-sdk-csharp
     fetch_strategy: gh-releases
+    packages:
+      - ecosystem: nuget
+        name: "Anthropic"
+        release_prefix: "Anthropic-"
+      - ecosystem: nuget
+        name: "Anthropic.Bedrock"
+        release_prefix: "Bedrock-"
+      - ecosystem: nuget
+        name: "Anthropic.Vertex"
+        release_prefix: "Vertex-"
+      - ecosystem: nuget
+        name: "Anthropic.Foundry"
+        release_prefix: "Foundry-"
+      - ecosystem: nuget
+        name: "Anthropic.Aws"
+        release_prefix: "Aws-"
+      - ecosystem: nuget
+        name: "Anthropic.GoogleCloud"
+        release_prefix: "GoogleCloud-"
     fetch:
       type: gh-releases
       repo: anthropics/anthropic-sdk-csharp
@@ -238,6 +315,10 @@ products:
     tier: 1
     source_url: https://github.com/modelcontextprotocol/python-sdk
     fetch_strategy: gh-releases
+    packages:
+      - ecosystem: pypi
+        name: mcp
+        release_prefix: ""
     fetch:
       type: gh-releases
       repo: modelcontextprotocol/python-sdk
@@ -247,6 +328,37 @@ products:
     tier: 1
     source_url: https://github.com/modelcontextprotocol/typescript-sdk
     fetch_strategy: gh-releases
+    packages:
+      - ecosystem: npm
+        name: "@modelcontextprotocol/sdk"
+        release_prefix: ""
+      - ecosystem: npm
+        name: "@modelcontextprotocol/client"
+        release_prefix: "modelcontextprotocol-client-"
+      - ecosystem: npm
+        name: "@modelcontextprotocol/server"
+        release_prefix: "modelcontextprotocol-server-"
+      - ecosystem: npm
+        name: "@modelcontextprotocol/server-legacy"
+        release_prefix: "modelcontextprotocol-server-legacy-"
+      - ecosystem: npm
+        name: "@modelcontextprotocol/core"
+        release_prefix: "modelcontextprotocol-core-"
+      - ecosystem: npm
+        name: "@modelcontextprotocol/codemod"
+        release_prefix: "modelcontextprotocol-codemod-"
+      - ecosystem: npm
+        name: "@modelcontextprotocol/node"
+        release_prefix: "modelcontextprotocol-node-"
+      - ecosystem: npm
+        name: "@modelcontextprotocol/express"
+        release_prefix: "modelcontextprotocol-express-"
+      - ecosystem: npm
+        name: "@modelcontextprotocol/hono"
+        release_prefix: "modelcontextprotocol-hono-"
+      - ecosystem: npm
+        name: "@modelcontextprotocol/fastify"
+        release_prefix: "modelcontextprotocol-fastify-"
     fetch:
       type: gh-releases
       repo: modelcontextprotocol/typescript-sdk
@@ -257,6 +369,10 @@ products:
     tier: 1
     source_url: https://github.com/modelcontextprotocol/go-sdk
     fetch_strategy: gh-releases
+    packages:
+      - ecosystem: go
+        name: github.com/modelcontextprotocol/go-sdk
+        release_prefix: ""
     fetch:
       type: gh-releases
       repo: modelcontextprotocol/go-sdk
@@ -311,6 +427,13 @@ products:
     tier: 1
     source_url: https://github.com/modelcontextprotocol/rust-sdk
     fetch_strategy: gh-releases
+    packages:
+      - ecosystem: crates
+        name: rmcp
+        release_prefix: "rmcp-v"
+      - ecosystem: crates
+        name: rmcp-macros
+        release_prefix: "rmcp-macros-v"
     fetch:
       type: gh-releases
       repo: modelcontextprotocol/rust-sdk
@@ -338,6 +461,10 @@ products:
     tier: 1
     source_url: https://github.com/modelcontextprotocol/inspector
     fetch_strategy: gh-releases
+    packages:
+      - ecosystem: npm
+        name: "@modelcontextprotocol/inspector"
+        release_prefix: ""
     fetch:
       type: gh-releases
       repo: modelcontextprotocol/inspector
@@ -347,6 +474,10 @@ products:
     tier: 1
     source_url: https://github.com/modelcontextprotocol/registry
     fetch_strategy: gh-releases
+    packages:
+      - ecosystem: go
+        name: github.com/modelcontextprotocol/registry
+        release_prefix: ""
     fetch:
       type: gh-releases
       repo: modelcontextprotocol/registry
@@ -356,6 +487,10 @@ products:
     tier: 1
     source_url: https://github.com/modelcontextprotocol/mcpb
     fetch_strategy: gh-releases
+    packages:
+      - ecosystem: npm
+        name: "@anthropic-ai/mcpb"
+        release_prefix: ""
     fetch:
       type: gh-releases
       repo: modelcontextprotocol/mcpb
@@ -365,6 +500,10 @@ products:
     tier: 1
     source_url: https://github.com/modelcontextprotocol/conformance
     fetch_strategy: gh-releases
+    packages:
+      - ecosystem: npm
+        name: "@modelcontextprotocol/conformance"
+        release_prefix: ""
     fetch:
       type: gh-releases
       repo: modelcontextprotocol/conformance
@@ -375,6 +514,28 @@ products:
     tier: 1
     source_url: https://github.com/continuedev/continue
     fetch_strategy: gh-releases
+    packages:
+      - ecosystem: npm
+        name: "@continuedev/config-yaml"
+        release_prefix: "continuedev-config-yaml-"
+      - ecosystem: npm
+        name: "@continuedev/fetch"
+        release_prefix: "continuedev-fetch-"
+      - ecosystem: npm
+        name: "@continuedev/openai-adapters"
+        release_prefix: "continuedev-openai-adapters-"
+      - ecosystem: npm
+        name: "@continuedev/config-types"
+        release_prefix: "continuedev-config-types-"
+      - ecosystem: npm
+        name: "@continuedev/llm-info"
+        release_prefix: "continuedev-llm-info-"
+      - ecosystem: npm
+        name: "@continuedev/terminal-security"
+        release_prefix: "continuedev-terminal-security-"
+      - ecosystem: npm
+        name: "@continuedev/core"
+        release_prefix: "continuedev-core-"
     fetch:
       type: gh-releases
       repo: continuedev/continue
@@ -394,6 +555,11 @@ products:
     tier: 3
     source_url: https://cursor.com/changelog/rss.xml
     fetch_strategy: rss
+    packages:
+      - name: cursor
+        release_prefix: ""
+      - name: composer
+        release_prefix: "composer-"
     fetch:
       type: rss
       url: https://cursor.com/changelog/rss.xml
