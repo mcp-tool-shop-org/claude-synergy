@@ -41,13 +41,13 @@
     "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^26.6.11",
     "@types/turndown": "^5.0.6",
-    "@vitest/coverage-v8": "^2.1.9",
+    "@vitest/coverage-v8": "^4.1.12",
     "cross-env": "^10.1.0",
     "playwright": "^1.65.1",
     "tsup": "^8.5.1",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
-    "vitest": "^2.1.9"
+    "vitest": "^4.1.12"
   },
   "engines": {
     "node": ">=22.12.0"
@@ -56,7 +56,10 @@
     "onlyBuiltDependencies": [
       "better-sqlite3",
       "esbuild"
-    ]
+    ],
+    "overrides": {
+      "vite": ">=6.4.4"
+    }
   },
   "files": [
     "dist",

@@ -106,10 +106,13 @@ describe('.github/workflows/sync.yml validation', () => {
       CLAUDE_SYNERGY_DB: 'data/claude-synergy.db',
       CLAUDE_SYNERGY_NO_AUTO_SYNC: '1',
     });
+    // GITHUB_TOKEN cannot create a PR under the org Actions policy, so the job
+    // pushes the rolling branch and files a tracking issue instead: it needs
+    // contents:write to push and issues:write to open/refresh the issue, and
+    // nothing more (no pull-requests/actions write).
     expect(data.jobs.sync.permissions).toEqual({
       contents: 'write',
-      'pull-requests': 'write',
-      actions: 'write',
+      issues: 'write',
     });
 
     const summaryStep = (data.jobs.sync.steps as Array<Record<string, any>>).find(
@@ -118,16 +121,23 @@ describe('.github/workflows/sync.yml validation', () => {
     expect(summaryStep?.run).toContain('--no-stamp products > PRODUCTS.txt');
     expect(summaryStep?.run).toContain('--no-stamp latest --limit 50 > LATEST.txt');
 
-    const prStep = (data.jobs.sync.steps as Array<Record<string, any>>).find(
-      (s) => s.name === 'Open or refresh the sync pull request'
+    const trackingStep = (data.jobs.sync.steps as Array<Record<string, any>>).find(
+      (s) => s.name === 'Open or refresh the sync tracking issue'
     );
-    expect(prStep).toBeDefined();
-    expect(prStep?.env?.STALE_SYNC_PR_DAYS).toBe('3');
-    expect(prStep?.run).toContain('check-stale-sync-pr.mjs');
-    expect(prStep?.run).toContain('sync-stale');
-    expect(prStep?.run).toContain('.commentMarker');
-    expect(prStep?.run).not.toContain(STALE_SYNC_COMMENT_MARKER);
-    expect(prStep?.run).toContain('--method PATCH');
-    expect(prStep?.run).toContain('exit 1');
+    expect(trackingStep).toBeDefined();
+    expect(trackingStep?.env?.STALE_SYNC_PR_DAYS).toBe('3');
+    // Pushes the rolling branch (after explicitly switching off the checked-out
+    // default branch) and opens/refreshes an issue; never tries to open a PR
+    // with the default token (the call the org policy rejects).
+    expect(trackingStep?.run).toContain('git switch -c sync/daily');
+    expect(trackingStep?.run).toContain('git push --force origin sync/daily');
+    expect(trackingStep?.run).toContain('gh issue create');
+    expect(trackingStep?.run).toContain('gh issue edit');
+    expect(trackingStep?.run).not.toContain('gh pr create');
+    expect(trackingStep?.run).not.toContain('gh pr merge');
+    // The staleness decision still gates the alarm.
+    expect(trackingStep?.run).toContain('check-stale-sync-pr.mjs');
+    expect(trackingStep?.run).toContain('sync-stale');
+    expect(trackingStep?.run).toContain('exit 1');
   });
 });

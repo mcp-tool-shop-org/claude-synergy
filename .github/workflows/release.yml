@@ -9,6 +9,12 @@ permissions:
   contents: write       # for GitHub Release creation
   id-token: write       # for npm provenance via Sigstore OIDC
 
+# A release publishes to npm and cuts a GitHub Release; never cancel one
+# in flight, since a half-run publish cannot be safely superseded.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   release:
     name: Publish to npm + GitHub Release

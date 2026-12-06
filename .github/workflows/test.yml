@@ -3,6 +3,7 @@ name: Tests
 on:
   push:
     branches: [main]
+    paths-ignore: ['**.md', 'docs/**', 'LICENSE']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -30,7 +31,7 @@ jobs:
           node-version: '22'
 
       - name: Atlas check
-        run: npx --yes @dogfood-lab/atlas@1.26.0 check
+        run: npx --yes @dogfood-lab/atlas@1.28.0 check
 
       - name: Install pnpm
         run: npm install -g pnpm@10
@@ -39,7 +40,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Dependency audit
-        run: pnpm audit --audit-level=high || true
+        run: pnpm audit --audit-level=high
 
       # typescript was a devDependency nothing invoked: the build is tsup and
       # the tests are vitest, both esbuild, which strips types without checking

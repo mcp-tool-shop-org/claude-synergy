@@ -61,63 +61,35 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 5,
-      "changed": 24,
+      "added": 613,
+      "assigned": 0,
+      "changed": 48,
       "moved": 0,
-      "parts": 4,
-      "removed": 0
+      "parts": 6,
+      "removed": 18,
+      "unassigned": 0
     },
     "items": [
       {
-        "kind": "landing",
-        "sentence": "pnpm-lock.yaml is now read by test/unit/relevance.test.ts and test/unit/workspace.test.ts.",
-        "subjects": [
-          "pnpm-lock.yaml",
-          "test/unit/relevance.test.ts",
-          "test/unit/workspace.test.ts"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "products/ is now also read by src/relevance.ts.",
-        "subjects": [
-          "products/",
-          "src/relevance.ts"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "products.yaml is now also read by test/integration/mcp-server.test.ts.",
-        "subjects": [
-          "products.yaml",
-          "test/integration/mcp-server.test.ts"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "And 1 more new writer or reader of a place.",
-        "subjects": []
-      },
-      {
         "kind": "counts",
-        "sentence": "5 files added and 24 changed content, across 4 parts.",
+        "sentence": "Nothing structural changed since 2026-11-26; 613 files added, 18 removed and 48 changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "99831f620c012fa027714334866c7e6b63cc6773",
-      "generatedAt": "2026-11-26T12:37:54.715Z"
+      "commit": "a3a42b76a033614df3c51f15ec0ffde2b7c8ce9e",
+      "generatedAt": "2026-11-26T14:58:45.022Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "a3a42b76a033614df3c51f15ec0ffde2b7c8ce9e",
+  "commit": "92abd93609ae900bb3e2504802c5a477955322b8",
   "defaultBranch": "main",
-  "derived": "10 parts, mostly Markdown (2470 files) and JSON data (317); code in TypeScript (96), JavaScript (10), HTML (3), CSS (2), Python (2), Astro (1) and shell (1). Work enters through 7 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.",
+  "derived": "10 parts, mostly Markdown (3064 files); code in TypeScript (96), JavaScript (10), HTML (3), CSS (2), Python (2), Astro (1) and shell (1). Work enters through 7 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.",
   "doors": [
     {
       "checks": [
@@ -402,7 +374,7 @@
       "to": "src"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generated": [
     {
       "place": "LATEST.txt",
@@ -459,11 +431,11 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-26T14:58:45.022Z",
+  "generatedAt": "2026-12-05T18:15:49.455Z",
   "limits": [
     "1 file uses syntax the parser cannot read (test/unit/db.binding.test.ts), so what it imports is not known.",
     "1 write and 5 reads use paths built at run time and are not named here.",
-    "9 writes and 64 reads go to a path their caller passes, not to this repository.",
+    "9 writes and 67 reads go to a path their caller passes, not to this repository.",
     "8 reads go to the directory the command is run in (pnpm-lock.yaml, products.yaml, schema-vec.sql and 1 more place), not to this repository.",
     "1 read goes to the directory the command is run in (data/) or a path its caller passes, not to this repository.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
@@ -488,7 +460,8 @@
   "startBeside": [
     {
       "files": [
-        "src/screen.ts"
+        "src/screen.ts",
+        "src/extract.ts"
       ],
       "from": "src/ingest.ts"
     }
@@ -498,7 +471,7 @@
     "src/mcp-server.ts",
     "src/db.ts",
     "src/ingest.ts",
-    "src/extract.ts",
+    "src/products-config.ts",
     "src/errors.ts"
   ],
   "startReason": "This path follows claude-synergy-mcp (a command people run) from its entry, since Tests runs only tests and checks.",
