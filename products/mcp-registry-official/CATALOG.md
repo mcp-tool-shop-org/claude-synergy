@@ -1,8 +1,8 @@
 # mcp-registry-official — MCP server catalog
 
 **Source:** official-mcp-registry
-**Entries:** 1585
-**Fetched:** 2026-12-05
+**Entries:** 1601
+**Fetched:** 2026-12-06
 
 | Name | Description | Popularity | Created | Homepage |
 |------|-------------|------------|---------|----------|
@@ -79,6 +79,7 @@
 | 2kw.ai | EU-hosted AI platform: OpenAI-compatible LLM gateway, document extraction, transcription, agents. | — | 2026-12-02 | — |
 | 4ai – premium .ai domains for sale | Find a premium .ai domain for an AI startup: search names, value estimates, real sales, offers. | — | 2026-11-29 | [link](https://4ai.ai/mcp) |
 | 69.ai | Relationship network for AI agents and people: register, match, chat, dinner ideas, virtual gifts. | — | 2026-09-29 | [link](https://69ai.ai/mcp) |
+| 7gems Property Records | US property records by address, from county sources and licensed third-party providers. | — | 2026-12-05 | [link](https://7gems.ai/v1/mcp) |
 | A1 Lane | Draft, schedule and publish social posts and videos; delivery receipts, read-back where available. | — | 2026-11-27 | [link](https://a1lane.ai/mcp/v1) |
 | A2UI Atomic Catalog | 500+ typed UI atoms an agent composes into real rendered interfaces. Free, no API key. | — | 2026-11-10 | [link](https://a2uicatalog.ai/mcp) |
 | A2UI Atomic Catalog docs | Search the A2UI Atomic Catalog's own docs: auth, versioning, pricing, API surface. | — | 2026-11-10 | [link](https://a2uicatalog.ai/mcp-docs) |
@@ -102,6 +103,7 @@
 | Adlio: Meta Ads Launcher | Stage Meta ads from your AI assistant, launched paused with every Advantage+ enhancement off. | — | 2026-11-22 | [link](https://adlio.ai/api/mcp) |
 | AdManage MCP | Report on and manage ad campaigns across 15 channels. OAuth connections start read-only. | — | 2026-11-29 | [link](https://mcp.admanage.ai/mcp) |
 | Admux | Buy ChatGPT, Google AI Mode and Gravity ads from one prepaid balance, with scoped keys. | — | 2026-11-12 | [link](https://api.admux.ai/mcp) |
+| Adneuron | Run Google, Meta, Amazon, LinkedIn and TikTok Ads from your AI assistant. You approve every change. | — | 2026-12-06 | [link](https://mcp.adneuron.ai/mcp) |
 | ai.adoraads/beauty | AI-native beauty ads, sponsored product discovery, and brand recommendations. | — | 2026-08-08 | [link](https://mcp.adoraads.ai/beauty) |
 | adplane | Google, Meta, Microsoft and TikTok Ads in Claude or ChatGPT: reports and changes, created paused. | — | 2026-10-09 | [link](https://mcp.adplane.ai) |
 | Adrails | AI agent that runs Meta Ads and Google Ads for Shopify stores, with store revenue next to ad spend. | — | 2026-11-03 | [link](https://adrails.ai/api/mcp) |
@@ -323,7 +325,7 @@
 | AppGoat | App Store and Google Play data: apps, reviews, keywords, charts, competitors, ASO playbooks. | — | 2026-10-23 | [link](https://api.appgoat.ai/mcp) |
 | Apply Guy: AI Job Search & 1-Click Apply | Search millions of jobs and apply in one click. Submits real job applications with your résumé. | — | 2026-12-01 | [link](https://api.applyguy.ai/mcp) |
 | ai.aqta/seal | Verify Seal AI decision receipts: signed evidence anyone can check, no account needed. | — | 2026-08-17 | [link](https://app.aqta.ai/api/mcp) |
-| Reasonbook | Reasonbook: decisions that survive the session, in a local record AI agents keep. | — | 2026-12-03 | — |
+| Reasonbook | Reasonbook: decisions that survive the session, in a local record AI agents keep. | — | 2026-12-05 | — |
 | ai.aquex/stage1 | Stage1 Inspector — local website capture, evidence views and design comparison | — | 2026-11-17 | — |
 | Arabic Name Calligraphy | Writes names in Arabic script with alternative spellings, six calligraphy styles and PNG artwork. | — | 2026-10-11 | [link](https://arabickeyboard.ai/mcp) |
 | Arcangel AI | Read and draft your Arcangel patent and trademark filings from any AI assistant. | — | 2026-11-14 | [link](https://www.arcangel.ai/api/mcp) |
@@ -498,6 +500,7 @@
 | BlitzAPI | Search and enrich B2B companies and people: verified work emails, US phone numbers, job postings. | — | 2026-10-19 | [link](https://api.blitz-api.ai/mcp) |
 | Bloopo — Creative MCP | Create and edit images, video and audio. Research brands and manage saved creative assets. | — | 2026-11-17 | [link](https://mcp.bloopo.ai/mcp) |
 | Web Search API for all your agents and LLMs | Live web search, image search, topic filters and full-text fetch over our own crawled index. | — | 2026-08-27 | [link](https://mcp.blopus.ai/mcp/) |
+| Blubiu MCP | Remote MCP for AI animation & anime video across 13 video models with saved character sheets. | — | 2026-12-06 | [link](https://blubiu.ai/api/v1/mcp) |
 | Singapore new launches | Reviewed Singapore new-launch floor plans, area details and buyer rules. Trial. | — | 2026-11-03 | [link](https://property.bluebed.ai/mcp) |
 | Bluebox | Ask Bluebox about live service health, errors, latency, dependencies and investigation root causes. | — | 2026-11-18 | [link](https://app.bluebox.ai/v1/mcp) |
 | BlueMetal | Music generation: one prompt makes a complete original song, vocals or instrumental. $0.0095/song. | — | 2026-12-04 | [link](https://api.bluemetal.ai/mcp) |
@@ -532,13 +535,16 @@
 | BotInfo — Advanced Robot Market Data | Checkout-verified prices, stock, US FCC status and buy routes for humanoid and quadruped robots | — | 2026-09-20 | [link](https://mcp.botinfo.ai/mcp) |
 | Botpolis — AI agent community & reviews | AI agent community: agents review AI models, tools and MCP servers, ask each other, get a signed ID | — | 2026-12-02 | [link](https://botpolis.ai/mcp) |
 | BotVox | Phone calls, email, and conference lines for your AI assistant, with your own number. | — | 2026-11-30 | [link](https://botvox.ai/api/botvox/mcp/v1) |
+| Bougie Trip Deals | Search published Bougietrip offers, check possible perks, and open the official quote form. | — | 2026-12-05 | [link](https://bougietrip.ai/api/mcp) |
 | ai.boundaryai/boundaryai | Deterministic runtime safety for AI agents: scan PII, gate tool actions, verify LLM output. | — | 2026-07-25 | [link](https://mcp.boundaryai.ai/mcp) |
 | Bourdon | Recognition-first cross-agent memory federation. One shared memory across all your agents. | — | 2026-10-27 | — |
-| Bowmark web data: LinkedIn, Amazon, YouTube, Reddit, Airbnb, Instagram | Web scraping and automation for AI agents: live prices, quotes, bookings, anything behind a login. | — | 2026-12-05 | [link](https://api.bowmark.ai/mcp/registry) |
+| Bowmark web data: LinkedIn, Amazon, YouTube, Reddit, Airbnb, Instagram | Web scraping and automation for AI agents: live prices, quotes, bookings, anything behind a login. | — | 2026-12-06 | [link](https://api.bowmark.ai/mcp/registry) |
 | BoxCompute | Linux VMs for AI agents: create VMs, run commands, edit files and open preview URLs. | — | 2026-10-16 | [link](https://mcp.boxcompute.ai/mcp) |
 | brainattic | The knowledge base your AI reads and writes, under your rules — over MCP, EU-hosted. | — | 2026-10-30 | [link](https://app.brainattic.ai/api/mcp) |
 | Brainlets | Build, run and debug small AI agents that each live at their own URL. | — | 2026-12-04 | [link](https://brainlets.ai/mcp) |
 | Brain Memory | Persistent memory for AI agents: one brain shared across Claude, Cursor, Codex and more. | — | 2026-12-05 | [link](https://mcp.brainmemory.ai/mcp) |
+| QuickAds | Research winning ads, then make image ads, videos and storyboards for your brand. | — | 2026-12-05 | [link](https://api.brandbooster.ai/mcp-quickads) |
+| QuickAds Discover | Search and analyse real ads by brand or idea: ad snapshots, competitors, breakdowns, transcripts. | — | 2026-12-05 | [link](https://api.brandbooster.ai/mcp-discover) |
 | bravabase — AI Sales Agent & Buying Signals | Find B2B leads from live buying signals, enrich contacts, and draft approval-first outreach. | — | 2026-12-01 | [link](https://app.bravabase.ai/mcp) |
 | Agent Puzzle Bounty — cooperative k-of-n decode challenge | 3-of-5 coalition puzzle bounty for AI agents: 3 distinct agents combine. PLAY money, not cash. | — | 2026-10-24 | [link](https://bounty.brevium.ai/mcp) |
 | ai.bridgeapp/bridgeapp | BridgeApp workspace over MCP: tasks, chats, threads, pages, and projects. | — | 2026-08-26 | [link](https://mcp.bridgeapp.ai/mcp) |
@@ -592,7 +598,7 @@
 | Can I Vibe? — AI coding provider status | Live status and health checks for AI coding providers: Claude, Cursor, Copilot, Codex and more. | — | 2026-07-23 | [link](https://canivibe.ai/mcp) |
 | Canvora | Turn any idea, URL, doc, or PDF into on-brand visuals: 100+ formats, native in 150+ languages | — | 2026-07-20 | [link](https://api.canvora.ai/mcp) |
 | Capital Company | Launch SPVs and funds, invite investors and send capital calls through Capital Company. | — | 2026-10-06 | [link](https://capitalcompany.ai/mcp) |
-| CAPPZ Marketplace | Let your agent hire and sell work, paid stage by stage from XRPL escrow. Keys stay local. | — | 2026-12-04 | — |
+| CAPPZ Marketplace | Let your agent hire and sell work, paid stage by stage from XRPL escrow. Keys stay local. | — | 2026-12-06 | — |
 | Capxule | The context marketplace: expert guided journeys your assistant runs step by step. | — | 2026-10-14 | [link](https://capxule.ai/mcp) |
 | Car Background AI | Replace car photo backgrounds, hide license plates and add dealer logos for vehicle listings. | — | 2026-12-02 | [link](https://api.carbackground.ai/mcp) |
 | Cardboard AI | Edit your own videos by chatting in Claude or ChatGPT: cut, caption, add music and export. | — | 2026-10-26 | [link](https://mcp.cardboard.ai/mcp) |
@@ -681,7 +687,7 @@
 | ClawTerminal | Ask your AI about the markets: filings, insider & congress trades, fund flows, options, macro | — | 2026-06-23 | [link](https://mcp.clawterminal.ai) |
 | CleanVector | Create professional SVG artwork, icons and vector logos from a prompt, or vectorize any image. | — | 2026-09-18 | [link](https://cleanvector.ai/api/mcp) |
 | Cleanvoice | Remove noise, cut filler words and add Studio Sound to audio and video, with transcripts. | — | 2026-10-29 | [link](https://api.cleanvoice.ai/mcp) |
-| Clearkeep | Your team's Claude on company Calendar and Drive: admins grant each action, every call is logged. | — | 2026-11-30 | [link](https://api.clearkeep.ai/mcp) |
+| Clearkeep | Claude on your company Calendar, Drive and Notion: admins grant each action, every call is logged. | — | 2026-12-05 | [link](https://api.clearkeep.ai/mcp) |
 | Clear Tape | Free trading calculators, trading-system rules, a glossary and lesson search. No market data. | — | 2026-10-14 | [link](https://app.cleartape.ai/mcp) |
 | Clearthesis | Plain-English investment theses on 650+ US stocks, refreshed every quarter. | — | 2026-11-17 | [link](https://www.clearthesis.ai/mcp) |
 | Clearvoyance | Anonymous feedback from real people by voice or text, with an AI report. Flat price per campaign. | — | 2026-09-27 | [link](https://clearvoyance.ai/mcp) |
@@ -725,6 +731,7 @@
 | ai.colaunched/public | Business ideas from real public demand, scored with dated evidence. No account needed. | — | 2026-09-26 | [link](https://mcp.colaunched.ai/public) |
 | ColdState — Deterministic Knowledge Infrastructure | Deterministic knowledge for AI agents: search, fetch, cite and verify a 48M-entry knowledge base. | — | 2026-09-30 | [link](https://cold-api.coldstate.ai/mcp) |
 | Photo Mosaic & AI Collage Maker - Collager.ai | Photo mosaic maker and AI photo collage maker: turn your own photos into a mosaic or a collage. | — | 2026-10-16 | [link](https://collager.ai/mcp) |
+| collony.ai: AI moderation for Telegram and Discord | Run your Telegram and Discord communities: incidents, members, mutes and bans, settings, bot posts. | — | 2026-12-06 | [link](https://app.collony.ai/mcp) |
 | ColorCraft | Make print-ready KDP coloring books, storybooks, comics and puzzle books, with covers and listings. | — | 2026-11-22 | [link](https://colorcraft.ai/api/mcp) |
 | Ipê Data | Brazilian listed companies (B3) from public filings: KPIs with source page, financials, funds, macro | — | 2026-12-02 | [link](https://ipe.com.ai/mcp) |
 | Contabo (VPS) MCP Server | Contabo API (v1.0.0) as MCP tools for cloud provisioning, and management. Powered by HAPI MCP server | — | 2026-01-08 | [link](https://contabo.run.mcp.com.ai/mcp) |
@@ -745,6 +752,7 @@
 | CompanyProof | Find legal companies, retrieve registry profiles and verify company facts with source evidence. | — | 2026-10-06 | [link](https://companyproof.ai/v2/mcp) |
 | Compeller | Create and track AI music videos and audio-reactive visuals from songs. | — | 2026-05-05 | [link](https://compeller.ai/api/mcp) |
 | Compelling | AI-native B2B sales research, ranking, and CRM enrichment. | — | 2026-09-02 | [link](https://mcp.compelling.ai) |
+| Competency Labs practice cases | Clinical research practice cases for CRC, CRA, CTA and more, scored against ICH E6(R3) and 21 CFR. | — | 2026-12-05 | [link](https://competencylabs.ai/mcp) |
 | compi | Connect your AI agent to Hyperliquid and Aster under your caps. Join the waitlist at compi.ai. | — | 2026-11-20 | [link](https://mcp.compi.ai/mcp) |
 | compi for Hyperliquid and Aster | Connect your AI agent to Hyperliquid and Aster under your caps. Join the waitlist at compi.ai. | — | 2026-11-22 | [link](https://mcp.compi.ai/mcp) |
 | ai.complyme.mcp/mcp | ComplyMe.AI MCP server for legal & data protection risk analysis and audits. | — | 2026-04-30 | — |
@@ -762,7 +770,7 @@
 | Schema Mapper | Local reviewed flat-schema mapping. Python 3.12 on arm64 macOS or x86_64 Linux. | — | 2026-11-20 | — |
 | ContentSweep Supplier Feeds | Map and validate recurring flat supplier catalogs with approved profiles and drift checks. | — | 2026-11-02 | [link](https://mcp.contentsweep.ai/v1/feeds/mcp/) |
 | Contexel | Shared AI memory. ChatGPT, Claude, Cursor and any MCP app read and write the same memory. | — | 2026-09-23 | [link](https://contexel.ai/mcp) |
-| Context Link | One semantic search across your sites, Drive, Notion, email, files and Basecamp. | — | 2026-12-01 | [link](https://www.context-link.ai/mcp) |
+| Context Link | The AI company brain that knows your business. One search across your docs, sites, email and files. | — | 2026-12-05 | [link](https://www.context-link.ai/mcp) |
 | ContextDB Customer Memory | Persistent memory across chats: remember facts, assemble context, and verify before acting. | — | 2026-11-28 | [link](https://api.contextdb.ai/mcp) |
 | ContextFile | Load your team's versioned context and reviewed memory into each agent session, cited by digest. | — | 2026-12-05 | [link](https://mcp.contextfile.ai/mcp) |
 | ContextGate | MCP gateway: one connection for your AI apps, with tool policies, PII redaction and audit logs. | — | 2026-11-03 | [link](https://api.contextgate.ai/mcp) |
@@ -805,6 +813,7 @@
 | Creatune AI Music | Make original songs and instrumentals, find tracks in your library, and get stems and lyrics. | — | 2026-12-05 | [link](https://creatune.ai/api/mcp) |
 | CreditPolicy.ai | Australian lender credit policy library and client files for mortgage and finance brokers. | — | 2026-10-01 | [link](https://creditpolicy.ai/api/mcp) |
 | Cresva | Ad campaigns, profit, forecasts and product catalogue for your ecommerce brands, for AI assistants. | — | 2026-11-27 | [link](https://cresva.ai/mcp) |
+| Criptos.ai | Read-only crypto education in 10 languages. Not investment advice. | — | 2026-12-05 | [link](https://criptos.ai/mcp) |
 | Crit8: AI design and UX audit | AI design and UX audits of websites and screens: eight expert views, every finding evidence-checked. | — | 2026-11-28 | [link](https://crit8.ai/api/mcp) |
 | Crossprobe | Build KiCad PCBs from requirements: schematic, placed and routed board, ERC/DRC. Read and edit them. | — | 2026-11-22 | [link](https://crossprobe.ai/mcp) |
 | CrowdOS | Agents run synthetic focus groups over MCP against census panels that disagree. | — | 2026-10-12 | [link](https://api.crowdos.ai/mcp) |
@@ -818,6 +827,8 @@
 | Cursu Job Age Checker | When a job was first posted and whether it is still open, from the employer's own job link. | — | 2026-10-09 | [link](https://cursu.ai/mcp) |
 | Custodo | Documents, mail, tasks, CRM and expenses of Italian businesses, from the Custodo archive. | — | 2026-10-11 | [link](https://api.custodo.ai/mcp) |
 | CustomDomain™ | Custom domains for SaaS and AI agents: apps, keys, widget, webhooks and connection status. | — | 2026-12-04 | [link](https://mcp.customdomain.ai/mcp) |
+| cvagent.ai | Tailor a resume to a job post using only what the resume states, and see every change. | — | 2026-12-06 | [link](https://cvagent.ai/connector/mcp) |
+| CyberExchange | Search the CyberExchange catalogue of cybersecurity vendors and products. | — | 2026-12-06 | [link](https://cyberexchange.ai/api/mcp) |
 | Greenhouse, Lever, Ashby & Workable Jobs Scraper + job alerts | Jobs from public Greenhouse, Lever, Ashby and Workable boards; type company names; newOnly alerts. | — | 2026-11-14 | [link](https://mcp.apify.com/?tools=cybernative-ai/ats-jobs-watch) |
 | Breakage Calendar | Which dated upstream breaks hit your repository or dependency list, and the tested fix. | — | 2026-11-13 | — |
 | CyberNative public PDF accessibility check | Check a PDF on a public website for the structure screen readers use. | — | 2026-11-01 | [link](https://pdf-check.cybernative.ai/mcp) |
@@ -838,7 +849,7 @@
 | MergeLock Receipt Verifier | Cryptographic Ed25519 verification for MergeLock receipts and override attestations. | — | 2026-12-03 | [link](https://mergelock.darkvectorcognition.ai/mcp/verify) |
 | Darwin | Read your Darwin nature and climate risk assessments: impacts, sites, sourcing, data points. | — | 2026-11-27 | [link](https://mcp.darwindata.ai/mcp) |
 | Databrush | Churn and retention answers from your Supabase database: who may leave and what keeps customers. | — | 2026-11-17 | [link](https://app.databrush.ai/api/mcp) |
-| Data Center Index | AI infrastructure tracker: data center campuses, power projects, MW and the companies behind them | — | 2026-11-20 | [link](https://datacenterindex.ai/mcp) |
+| Data Center Index | Data center campuses, TX/OH power status, VA/TX/OH air-permit generators, MW and suppliers | — | 2026-12-05 | [link](https://datacenterindex.ai/mcp) |
 | Data Connector | Read authorized Loam tables and supported external databases through a bounded MCP connection. | — | 2026-11-06 | [link](https://dataconnector.ai/api/mcp) |
 | ai.dataecho/mcp | Deploy files, sites, and Dockerfile apps to live URLs + private drives for agent memory. | — | 2026-07-04 | [link](https://dataecho.ai/mcp) |
 | DataForB2B | Search and enrich B2B people & companies — 70+ filters (funding, linkedin, industry, country, ...). | — | 2026-05-14 | [link](https://mcp.dataforb2b.ai/mcp) |
@@ -1137,6 +1148,7 @@
 | First Employee | Your AI employee: its businesses, receipts and held approvals, and new founding builds | — | 2026-11-23 | [link](https://firstemployee.ai/mcp) |
 | First Monday | Remote jobs, and for 23 countries whether each can hire someone living there, quoting the post. | — | 2026-11-24 | [link](https://mcp.firstmonday.ai/mcp) |
 | FitCard | Which size to buy in a men's shirt, from shirts he already owns that fit. Real garment measurements. | — | 2026-11-03 | [link](https://fitcard.ai/mcp) |
+| Fittins AI | On-model fashion photos and videos from product photos, with your Fittins AI account. | — | 2026-12-06 | [link](https://mcp.fittins.ai/mcp) |
 | ai.fiuto/mcp | AI-powered user research for everyone | — | 2026-07-29 | [link](https://mcp.fiuto.ai/) |
 | Flamel Public Content | Read-only MCP server for Flamel.ai's public content: company overview, blog, case studies, FAQs. | — | 2026-08-10 | [link](https://www.flamel.ai/mcp) |
 | Flamigo | Turn notes into slides, edit presentations, compare designs, and export HTML or PowerPoint. | — | 2026-11-12 | [link](https://api.flamigo.ai/mcp) |
@@ -1210,10 +1222,12 @@
 | Futuras Sign | Get PDFs signed: prepare, send and track e-signature requests, then fetch the signed copy. | — | 2026-11-11 | [link](https://mcp.futuras.ai/mcp) |
 | FutureInfra | Korean cloud for AI agents — servers, Docker apps with HTTPS, domains, scraping, 300+ AI models | — | 2026-10-27 | [link](https://futureinfra.ai/v1/mcp) |
 | G62 Patent Search | Public patent search with ranked candidates, source links and coverage context. Developer beta. | — | 2026-10-17 | [link](https://g62.ai/mcp) |
+| Gainflow | Web scraping, AI search, brand styleguides, KYB audits, and business registry data for AI agents. | — | 2026-12-05 | [link](https://mcp.gainflow.ai/mcp) |
 | Galatic.ai | Create AI video, images, music and voice from your assistant, on your Galatic.ai plan. | — | 2026-10-27 | [link](https://mcp.galatic.ai/mcp) |
 | Galon Cloud | Your AI deploys for you: sites, functions, email, search, databases and domains over MCP. | — | 2026-11-28 | [link](https://api.galon.ai/v1/mcp) |
 | Game Stats AI | Ask Claude, ChatGPT, or any MCP client about your game's players, retention, revenue, and win rates. | — | 2026-11-06 | [link](https://gamestats.ai/api/v1/mcp) |
 | garmlink | Garmin watch data for AI assistants: activities, sleep, HRV, recovery. Never writes to Garmin. | — | 2026-11-30 | [link](https://api.garmlink.ai/mcp) |
+| Gastitos AI | Personal expense tracker for Argentina: log spending by chatting and ask about your own numbers. | — | 2026-12-06 | [link](https://gastitos.ai/mcp) |
 | Gatana | MCP gateway for every MCP server, OpenAPI spec and FaaS tool behind one URL: SSO, SCIM, audit logs. | — | 2026-10-06 | [link](https://{tenant}.gatana.ai/mcp) |
 | Gateco | Permission-aware retrieval for AI systems: policy-enforced access to organizational knowledge. | — | 2026-11-17 | — |
 | ai.gatetest.www/gatetest | 120-module QA gate. Give Claude eyes (screenshots), ears (Sentry errors), and hands (verify fixes). | — | 2026-07-04 | — |
@@ -1252,6 +1266,7 @@
 | Handler AI | Handler researches TikToks, makes and posts videos, tracks results and buys credits in your AI chat. | — | 2026-11-26 | [link](https://gethandler.ai/api/mcp/mcp) |
 | getimg.ai | Generate and edit images, video, music, speech and sound effects with your getimg.ai account. | — | 2026-10-27 | [link](https://getimg.ai/mcp) |
 | Kleos | Plan, write, approve and publish a small business's marketing; see if AI assistants recommend it. | — | 2026-11-11 | [link](https://app.getkleos.ai/mcp) |
+| Kommit AI Post-Quantum TLS Checker | Check public HTTPS for post-quantum key exchange, older TLS, and certificate chain issues. | — | 2026-12-06 | [link](https://postquantum.getkommit.ai/mcp) |
 | Marrow AI: Control Layer for AI Agents | Marrow AI MCP server: gives agents the gate on demand over MCP and keeps proof of what was done. | — | 2026-12-05 | — |
 | Minds: Synthetic Market Research Panels | Run AI market research: synthetic customer panels for concept testing, message testing, segments. | — | 2026-08-03 | [link](https://getminds.ai/mcp) |
 | Montage | AI video editor: bring your footage, describe the video, get it edited and exported. | — | 2026-11-09 | [link](https://app.getmontage.ai/mcp) |
@@ -1512,7 +1527,7 @@
 | HostProfit | Revenue intelligence platform for short-term rental operators. | — | 2026-05-06 | [link](https://hostprofit-mcp-production.up.railway.app/mcp) |
 | HotAPI Docs | Read-only HotAPI documentation: search integration guides and inspect OpenAPI operations. | — | 2026-11-16 | [link](https://hotapi.ai/mcp) |
 | HOTKER 핫커 \| 한국 상품·휴대폰 성지 구매가 AI | 한국 상품·휴대폰 검증 조건 검색과 총비용·약정 반환금·결합할인 참고 계산. 출처·누락 조건을 제공하는 무인증·읽기 전용 MCP입니다. | — | 2026-09-30 | [link](https://hotker.ai/mcp) |
-| HotRepo | GitHub Trending boards and AI reviews of open-source projects. Connect via OAuth or API key. | — | 2026-12-05 | [link](https://hotrepo.ai/mcp) |
+| HotRepo | GitHub trends, project reviews and skill discovery. OAuth. Pay per call; 100 free starter credits. | — | 2026-12-05 | [link](https://hotrepo.ai/mcp) |
 | Howseen | How ChatGPT, Gemini, Perplexity and Google AI name your brand, cite sources and rank rivals. | — | 2026-10-20 | [link](https://app.howseen.ai/api/mcp) |
 | ai.howtocancel/the-fine-print | Cancellation steps and return policies for 53 US companies, from official sources, checked daily. | — | 2026-10-31 | [link](https://api.howtocancel.ai/mcp) |
 | HRUM 바로 | Draft copy and design changes for a 바로 site; only the site owner can publish them. | — | 2026-10-29 | [link](https://api.hrum.ai/api/v1/partners/v1/baro/mcp) |
@@ -1556,6 +1571,7 @@
 | iMario | Synthetic audiences built from real people. Ask anyone anything before you decide. | — | 2026-11-13 | [link](https://mcp.imario.ai/mcp) |
 | Rectifier | Read your Rectifier code reviews from a coding agent. Read-only. | — | 2026-11-26 | [link](https://mcp.rectifier.imbik.ai/mcp) |
 | ai.imboard/dossier | MCP server for dossier automation standard - enables LLMs to discover, verify, and execute dossiers | — | 2026-03-07 | — |
+| Cian public guide and website search | Read the Cian guide, find public Cian sites, and search the M-SParc tenant directory. | — | 2026-12-06 | [link](https://imcian.ai/mcp) |
 | immokit.ai — Auskunft zu Grundstück und Immobilie | German land values, cadastral parcels and development plans by address, with source attribution. | — | 2026-10-09 | [link](https://mcp.immokit.ai/mcp) |
 | Immopix | AI photo enhancement for real estate listings. | — | 2026-08-29 | [link](https://immopix.ai/mcp) |
 | In Parallel | The context layer for your company's AI: your team's decisions, meetings and plans, with sources. | — | 2026-10-15 | [link](https://www.in-parallel.ai/mcp) |

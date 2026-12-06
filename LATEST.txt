@@ -1,4 +1,6 @@
 2026-12-15  vscode-copilot-chat@v1_120  (75 changes)
+2026-12-06  mcp-registry@1.8.22  (5 changes)
+2026-12-05  claude-code-action@1.0.296  (3 changes)
 2026-12-05  mcp-inspector@2.18.0  (33 changes)
 2026-12-04  claude-agent-sdk-python@0.2.190  (0 changes)
 2026-12-04  claude-agent-sdk-typescript@0.3.337  (8 changes)
@@ -46,5 +48,3 @@
 2026-12-01  anthropic-cli (github.com/anthropics/anthropic-cli)@2.15.0  (5 changes)
 2026-12-01  anthropic-sdk-csharp (Anthropic)@13.16.0  (2 changes)
 2026-12-01  anthropic-sdk-csharp (Anthropic.Bedrock)@1.1.0  (1 change)
-2026-12-01  anthropic-sdk-go@2.17.0  (8 changes)
-2026-12-01  anthropic-sdk-java@3.16.0  (3 changes)
