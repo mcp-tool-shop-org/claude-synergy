@@ -148,13 +148,20 @@ jobs:
           run_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
           # Locate the existing open tracking issue by its hidden marker, if any.
+          # Filter out null BEFORE projecting `{number, createdAt}` — otherwise
+          # `null | {number, createdAt}` emits `{"number":null,"createdAt":null}`,
+          # bypassing `// empty`.
           issue_json=$(gh api --paginate "repos/${{ github.repository }}/issues?state=open&per_page=100" \
-            -q "[.[] | select(has(\"pull_request\") | not) | select(.body != null and (.body | contains(\"$marker\")))][0] | {number, createdAt: .created_at} // empty")
+            -q "[.[] | select(has(\"pull_request\") | not) | select(.body != null and (.body | contains(\"$marker\")))][0] // empty | {number, createdAt: .created_at}" | head -n 1)
 
           if [ -n "$issue_json" ]; then
-            num=$(printf '%s' "$issue_json" | jq -r '.number')
-            created_at=$(printf '%s' "$issue_json" | jq -r '.createdAt')
+            num=$(printf '%s' "$issue_json" | jq -r '.number // empty')
+            created_at=$(printf '%s' "$issue_json" | jq -r '.createdAt // empty')
           else
+            num=""
+            created_at=""
+          fi
+          if [ -z "$num" ] || [ -z "$created_at" ]; then
             num=""
             created_at="$day"
           fi
