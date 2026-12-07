@@ -2,7 +2,7 @@
 
 **Source:** smithery
 **Entries:** 200
-**Fetched:** 2026-12-05
+**Fetched:** 2026-12-07
 
 | Name | Description | Popularity | Created | Homepage |
 |------|-------------|------------|---------|----------|
@@ -19,6 +19,7 @@
 | ko-financial-data | Real SEC, 13F, insider, congress & macro data your AI agent can cite. 24 tools — institutional 13F holdings (85M+ rows), insider & congress trades, spot-Bitcoin | 40620 | 2026-06-29 | [link](https://ko.io) |
 | ko-financial-data | Real SEC, 13F, insider, congress & macro data your AI agent can cite. 24 tools — institutional 13F holdings (85M+ rows), insider & congress trades, spot-Bitcoin | 40620 | 2026-06-29 | [link](https://ko.io) |
 | Polymarket Data by PolymarketScan | Real-time Polymarket analytics for AI agents. Query live prediction market data including whale trades, market odds, trader profiles, and leaderboards. | 39483 | 2026-04-13 | [link](https://PolymarketScan.org/API) |
+| sap-mcp | Use the SAP MCP Wizard or install the library from the npm registry to automatically create and configure a Solana/SAP wallet via https://mcp.sap.oobeprotocol.a | 34350 | 2026-07-13 | [link](https://mcp.sap.oobeprotocol.ai/) |
 | emblem-mcp | # EmblemAI MCP | 25084 | 2026-05-11 | [link](https://emblemvault.ai) |
 | UnClick | AI agent tool marketplace. 60+ tools for social, e-commerce, accounting, messaging, media, and more. Search and call tools for Slack, Reddit, Discord, Shopify,  | 24706 | 2026-04-09 | [link](https://unclick.world) |
 | UnClick | AI agent tool marketplace. 60+ tools for social, e-commerce, accounting, messaging, media, and more. Search and call tools for Slack, Reddit, Discord, Shopify,  | 24706 | 2026-04-09 | [link](https://unclick.world) |
@@ -142,7 +143,6 @@
 | Context7 | Fetch up-to-date, version-specific documentation and code examples directly into your prompts. Enhance your coding experience by eliminating outdated informatio | 5563 | 2025-04-12 | [link](https://github.com/upstash/context7#readme) |
 | Clinical Trials Data Server | Provide structured access to ClinicalTrials.gov data for searching, retrieving, and analyzing clinical trial information. Enable multi-parameter searches, detai | 5541 | 2025-08-04 | [link](https://github.com/yourusername/clintrials-mcp#readme) |
 | openfda-mcp-server | Query FDA data on drugs, food, devices, and recalls via openFDA. STDIO or Streamable HTTP. | 5433 | 2026-07-10 | [link](https://openfda.caseyjhand.com/mcp) |
-| openfda-mcp-server | Query FDA data on drugs, food, devices, and recalls via openFDA. STDIO or Streamable HTTP. | 5433 | 2026-07-10 | [link](https://openfda.caseyjhand.com/mcp) |
 | DomainKits MCP - the domain name intelligence | # DomainKits MCP | 5388 | 2026-05-11 | [link](https://domainkits.com/) |
 | kdata-gate | Korean market data for AI agents and e-commerce sellers sourcing from Korea — K-beauty/K-food/K-pop product search, Naver search trends, Korean stocks with Engl | 5352 | 2026-06-12 | [link](https://kdata-gate.vercel.app) |
 | Korean Law Search | Search and retrieve Korean statutes and administrative rules with precise filters. Access English translations and drill down to articles, paragraphs, and sub-i | 5297 | 2025-11-10 | [link](https://velog.io/@zvezda/LexLink-MCP-%EA%B0%9C%EB%B0%9C%EA%B8%B0) |
@@ -157,6 +157,7 @@
 | Geppetto-Robot-Directory | Geppetto is the platform where people, AI agents and physical robots find each other - 800+ robots across 30+ categories and 300+ brands. Tools: search_robots ( | 4913 | 2026-07-13 | [link](https://geppettorobotdirectory.com) |
 | e3d.ai | Blockchain analytics and AI agent platform for Ethereum. Query live token prices, on-chain stories, investment theses, and the E3D autonomous agent system — all | 4880 | 2026-05-26 | [link](https://e3d.ai) |
 | xpoz | Social media intelligence for AI agents: search and analyze Twitter/X, Instagram, Reddit, and TikTok through natural language. Billions of posts indexed, includ | 4846 | 2025-11-17 | [link](https://xpoz.ai) |
+| hsk-mcp | A remote Model Context Protocol (MCP) server that gives AI assistants structured access to the complete HSK Chinese vocabulary dataset. It exposes 13 tools and  | 4831 | 2026-04-13 | [link](https://github.com/kuibinlin/hsk-mcp-server) |
 | mcp-graphql-enhanced | Federated GraphQL-to-MCP bridge. Enables seamless execution of GraphQL queries with built-in introspection and schema evolution tracking. | 4795 | 2026-06-20 | [link](https://smithery.ai/servers/letoribo/mcp-graphql-enhanced) |
 | tls-radar | Run SSL/TLS scans, issue free Let's Encrypt certificates (private key stays local), and monitor certificate expiry from inside Claude Code or Cowork - through a | 4755 | 2026-06-17 | [link](https://tlsradar.com/cli) |
 | NEXUS Intelligence API | 58-endpoint utility hub - DNS lookup, web scraping, CVE scanning, AI translation, PII detection, domain health audit, company intelligence. Pay per call via x40 | 4735 | 2026-05-12 | [link](https://nexus-agent-xa12.onrender.com) |
@@ -197,7 +198,6 @@
 | ArXiv Scout | Search and retrieve academic papers directly from arXiv with advanced query capabilities. Extract full text from PDFs to generate summaries, literature reviews, | 3426 | 2026-02-26 | [link](https://github.com/shawnnygoh/arxiv-scout) |
 | iAeternum | Intelligence Aeternum — AI training dataset marketplace with 100,000+ museum artwork images with 4K token .json metadata. Search, preview, and purchase curated  | 3350 | 2026-02-23 | [link](https://iaeternum.ai/) |
 | The STALL | 293 AI-callable finance and data tools over MCP. No API keys required. US stocks, crypto, DeFi, macro, prediction markets, sanctions, on-chain intelligence. x40 | 3348 | 2026-06-05 | [link](https://smithery.ai/servers/thebrierfox/the-stall) |
-| Amalgix Document Intelligence | Cross-model evidence pipeline for financial filing and contract intelligence. Two core paid workflows — analyze_public_filing (SEC 10-K/10-Q/20-F, ticker/CIK lo | 3322 | 2026-05-18 | [link](https://amalgix.io) |
 | AI Answer Copier | AI Answer Copier is a Model Context Protocol (MCP) server that solves the "Final Mile" friction in educational content creation. It enables AI models to move be | 3292 | 2026-02-03 | [link](https://smithery.ai/servers/XJTLUmedia/x23) |
 | MAQAMI Travel | Search hotels (3M+ hotels) and flights worldwide, read hotel details, then prebook and book. Remote Streamable HTTP, no API key. | 3255 | 2026-07-02 | [link](https://maqami.co) |
 | Guardian | Deterministic recipe verification for AI agents. Catches hallucinated temperatures, missing techniques, wrong ingredients, and impossible cooking steps — then s | 3246 | 2026-02-27 | [link](https://github.com/kaimeilabs/guardian-api-docs) |
