@@ -10,6 +10,7 @@
   <a href="#license"><img src="https://img.shields.io/badge/license-MIT-blue" alt="license"></a>
   <a href="https://mcp-tool-shop-org.github.io/claude-synergy/"><img src="https://img.shields.io/badge/landing%20page-live-brightgreen" alt="landing page"></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/mcp-tool-shop-org/claude-synergy"><img src="https://api.scorecard.dev/projects/github.com/mcp-tool-shop-org/claude-synergy/badge" alt="OpenSSF Scorecard"></a>
+  <a href="https://www.bestpractices.dev/projects/17736"><img src="https://www.bestpractices.dev/projects/17736/badge" alt="OpenSSF Best Practices"></a>
 </p>
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/mcp-tool-shop-org/claude-synergy)](https://m8ven.ai/mcp/mcp-tool-shop-org/claude-synergy?s=readme)
