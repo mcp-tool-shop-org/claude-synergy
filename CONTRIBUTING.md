@@ -60,9 +60,10 @@ hk query "some keyword" --db data/claude-synergy.db       # verify releases appe
 ## Running tests
 
 ```bash
-pnpm test               # unit + integration + regression (~18s, 508 tests)
+pnpm typecheck          # strict TypeScript check (tsc --noEmit)
+pnpm test               # unit + integration + regression + property fuzz (~18s)
 pnpm test:watch         # interactive mode (re-runs on file change)
-pnpm test:coverage      # generates coverage/index.html (thresholds: 78/75/85/78)
+pnpm test:coverage      # generates coverage/index.html (thresholds: 77/75/85/77)
 pnpm test:smoke         # opt-in full-corpus smoke test (set RUN_SMOKE=1)
 ```
 
