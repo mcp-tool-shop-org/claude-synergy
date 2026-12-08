@@ -2,15 +2,17 @@
 
 ## Supported Versions
 
-| Version | Supported          |
-|---------|--------------------|
-| 1.0.x   | Yes                |
-| 0.7.x   | Security fixes only|
-| < 0.7   | No                 |
+| Version | Supported           |
+|---------|---------------------|
+| 2.x     | Yes                 |
+| 1.x     | Security fixes only |
+| < 1.0   | No                  |
 
 ## Reporting a Vulnerability
 
-Email: **64996768+mcp-tool-shop@users.noreply.github.com**
+**Preferred (private disclosure):** Open a private security advisory via [GitHub Private Vulnerability Reporting](https://github.com/mcp-tool-shop-org/claude-synergy/security/advisories/new).
+
+Fallback email: **64996768+mcp-tool-shop@users.noreply.github.com**
 
 Include:
 - Description of the vulnerability

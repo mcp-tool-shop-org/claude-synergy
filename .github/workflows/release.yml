@@ -1,53 +1,130 @@
+# Release — publish @mcptoolshop/claude-synergy to npm via OIDC Trusted
+# Publishing and stage a DRAFT GitHub Immutable-Release-safe GitHub Release
+# with packed tarball, SHA256SUMS.txt, and Sigstore SLSA provenance bundle.
+#
+# Immutable-release flow (org-wide Immutable Releases = All repositories):
+#   1. Tag push `vX.Y.Z` (or manual `workflow_dispatch` with an existing `vX.Y.Z`
+#      tag) triggers `publish-npm` with least-privilege OIDC permissions.
+#   2. Strict typecheck, audit, full test + property-fuzz suite, build, tarball
+#      pack, and Sigstore SLSA attestation run BEFORE any publish.
+#   3. Publish @mcptoolshop/claude-synergy via npm OIDC Trusted Publishing
+#      (exact Node 26.14.0 bundles npm >= 11.5 natively; zero long-lived
+#      NPM_TOKEN and zero unpinned runtime `npm install`).
+#   4. Downstream `create-draft-release` job (`contents: write` only) atomically
+#      creates a DRAFT GitHub Release (`gh release create --draft`) with all
+#      assets attached (`.tgz`, `SHA256SUMS.txt`, `.sigstore.json`). Never runs
+#      `gh release upload` on an already-published release.
+#   5. Maintainer reviews the npm package + draft assets and seals the
+#      immutable release with `gh release edit vX.Y.Z --draft=false`.
+
 name: Release
 
 on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing vX.Y.Z tag to release (e.g. v2.2.3)'
+        required: true
+        type: string
 
-permissions:
-  contents: write       # for GitHub Release creation
-  id-token: write       # for npm provenance via Sigstore OIDC
+permissions: {}
 
 # A release publishes to npm and cuts a GitHub Release; never cancel one
 # in flight, since a half-run publish cannot be safely superseded.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ inputs.tag || github.ref }}
   cancel-in-progress: false
 
 jobs:
-  release:
-    name: Publish to npm + GitHub Release
+  publish-npm:
+    name: Build, Attest & Publish to npm (OIDC)
+    # App release tags only (`v*`), never dataset/model artifact tags (e.g. cs-actions-v1).
+    if: >-
+      (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v'))
+      || (github.event_name == 'workflow_dispatch' && startsWith(inputs.tag, 'v'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write      # OIDC: npm Trusted Publishing + Sigstore provenance
+      attestations: write  # GitHub SLSA attest-build-provenance on packed tarball
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.tag || github.ref }}
           fetch-depth: 0
+          persist-credentials: false
 
+      - name: Install pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 10
+
+      # Exact Node 26.14.0 bundles npm >= 11.5 natively for OIDC Trusted
+      # Publishing, eliminating any unpinned runtime `npm install npm@latest`.
+      # Disable package-manager cache alongside `id-token: write`.
       - name: Setup Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: '22'
+          node-version: "26.14.0"
           registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
 
-      - name: Install pnpm
-        run: npm install -g pnpm@10
-
-      - name: Verify tag matches package.json version
+      - name: Strip _authToken from npmrc so OIDC can exchange
         run: |
-          PKG_VERSION=$(node -p "require('./package.json').version")
-          TAG_VERSION="${GITHUB_REF_NAME#v}"
-          echo "Tag: ${GITHUB_REF_NAME} → ${TAG_VERSION}"
-          echo "Package: ${PKG_VERSION}"
+          unset NODE_AUTH_TOKEN
+          for rc in "${NPM_CONFIG_USERCONFIG:-}" "$HOME/.npmrc" .npmrc; do
+            if [ -n "$rc" ] && [ -f "$rc" ]; then
+              sed -i '/_authToken/d' "$rc"
+            fi
+          done
+
+      - name: Verify bundled npm supports OIDC trusted publishing (>= 11.5.0)
+        run: |
+          NPM_VER="$(npm --version)"
+          echo "Bundled npm version: ${NPM_VER}"
+          node -e '
+            const ver = process.argv[1];
+            const [maj, min] = ver.split(".").map((n) => Number.parseInt(n, 10));
+            if (!Number.isFinite(maj) || !Number.isFinite(min) || maj < 11 || (maj === 11 && min < 5)) {
+              console.error(`::error::npm >= 11.5.0 is required for OIDC trusted publishing, got ${ver}`);
+              process.exit(1);
+            }
+          ' "${NPM_VER}"
+
+      - name: Resolve and verify release tag matches package.json version
+        id: tag
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          TAG="${INPUT_TAG:-$REF_NAME}"
+          TAG_VERSION="${TAG#v}"
+          PKG_VERSION="$(node -p "require('./package.json').version")"
+          echo "Tag: ${TAG} -> ${TAG_VERSION} | Package: ${PKG_VERSION}"
+          if [ "${TAG}" = "${TAG_VERSION}" ] || [ -z "${TAG_VERSION}" ]; then
+            echo "::error::Release tag '${TAG}' must start with 'v' followed by semver (expected v${PKG_VERSION})"
+            exit 1
+          fi
           if [ "${PKG_VERSION}" != "${TAG_VERSION}" ]; then
             echo "::error::Tag ${TAG_VERSION} does not match package.json version ${PKG_VERSION}"
             exit 1
           fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "version=${TAG_VERSION}" >> "$GITHUB_OUTPUT"
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Dependency audit
+        run: pnpm audit --audit-level=high
+
+      - name: Typecheck
+        run: pnpm typecheck
 
       - name: Run tests
         run: pnpm test
@@ -55,36 +132,118 @@ jobs:
       - name: Build
         run: pnpm build
 
-      # Only pack and publish need npm >=11.5 (OIDC trusted publishing), so the
-      # newer npm goes on PATH here, after the tests: the tests run under the
-      # same bundled npm as test.yml, and a new npm@latest cannot change them.
-      - name: Install npm >=11.5 in sandbox for OIDC trusted-publishing auth
+      - name: Pack tarball and compute checksums
         run: |
-          # The in-place 'npm install -g npm@latest' on Node 22's bundled npm
-          # 10.9 races on its own arborist rebuild and breaks irrecoverably
-          # (MODULE_NOT_FOUND: promise-retry). Workaround: install npm@latest
-          # as a regular dependency into a sandbox directory and prepend its
-          # bin to PATH. The system npm is left untouched; we just shadow it.
-          SANDBOX="$HOME/.npm-cli-sandbox"
-          mkdir -p "$SANDBOX"
-          pushd "$SANDBOX" >/dev/null
-          echo '{"name":"npm-cli-sandbox","version":"0.0.0","private":true}' > package.json
-          npm install --no-save --no-audit --no-fund --silent npm@latest
-          popd >/dev/null
-          echo "$SANDBOX/node_modules/.bin" >> "$GITHUB_PATH"
-          "$SANDBOX/node_modules/.bin/npm" --version
+          set -euo pipefail
+          mkdir -p dist-tarballs
+          pnpm pack --pack-destination dist-tarballs
+          (cd dist-tarballs && sha256sum *.tgz > SHA256SUMS.txt)
+          ls -la dist-tarballs
 
-      - name: npm pack dry-run (verify shape)
-        run: npm pack --dry-run
+      - name: Attest packed tarball with Sigstore SLSA provenance
+        id: attest
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist-tarballs/*.tgz
+
+      - name: Stage Sigstore bundle alongside tarball
+        env:
+          PKG_VERSION: ${{ steps.tag.outputs.version }}
+          BUNDLE_PATH: ${{ steps.attest.outputs.bundle-path }}
+        run: |
+          set -euo pipefail
+          if [ -z "${BUNDLE_PATH}" ] || [ ! -f "${BUNDLE_PATH}" ]; then
+            echo "::error::actions/attest-build-provenance did not emit bundle-path ('${BUNDLE_PATH}')"
+            exit 1
+          fi
+          cp "${BUNDLE_PATH}" "dist-tarballs/claude-synergy-${PKG_VERSION}.sigstore.json"
+          ls -la dist-tarballs
+
+      - name: Upload signed release assets for draft release job
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-assets
+          path: dist-tarballs/
+          if-no-files-found: error
+          retention-days: 5
 
       - name: Publish to npm with provenance (OIDC trusted publisher)
-        run: npm publish --provenance --access public
-
-      - name: Create GitHub Release
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PKG_VERSION: ${{ steps.tag.outputs.version }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" \
-            --title "claude-synergy ${GITHUB_REF_NAME}" \
-            --generate-notes \
-            --verify-tag
+          set -euo pipefail
+          if npm view "@mcptoolshop/claude-synergy@${PKG_VERSION}" version >/dev/null 2>&1; then
+            echo "::notice::@mcptoolshop/claude-synergy@${PKG_VERSION} is already published on npm; skipping publish."
+          else
+            npm publish --provenance --access public
+          fi
+
+  create-draft-release:
+    name: Stage Draft GitHub Release (Immutable-Release Safe)
+    if: >-
+      (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v'))
+      || (github.event_name == 'workflow_dispatch' && startsWith(inputs.tag, 'v'))
+    needs: publish-npm
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+          persist-credentials: false
+
+      - name: Download signed release assets
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-assets
+          path: dist-tarballs
+
+      - name: Create draft GitHub Release with signed assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ inputs.tag }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          TAG="${INPUT_TAG:-$REF_NAME}"
+          PKG_VERSION="${TAG#v}"
+
+          if gh release view "${TAG}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            echo "::error::A GitHub Release for ${TAG} already exists; refusing to mutate an existing or immutable release."
+            exit 1
+          fi
+
+          NOTES_FILE="$(mktemp)"
+          node -e '
+            const fs = require("node:fs");
+            const ver = process.argv[1];
+            const out = process.argv[2];
+            const lines = fs.readFileSync("CHANGELOG.md", "utf8").split(/\r?\n/);
+            const headerPrefix = `## [${ver}]`;
+            const start = lines.findIndex((l) => l.startsWith(headerPrefix));
+            let body = "";
+            if (start !== -1) {
+              let end = lines.length;
+              for (let i = start + 1; i < lines.length; i += 1) {
+                if (lines[i].startsWith("## [")) {
+                  end = i;
+                  break;
+                }
+              }
+              body = lines.slice(start + 1, end).join("\n").trim();
+            }
+            const finalNotes = body || `claude-synergy ${ver} — see CHANGELOG.md for release notes.`;
+            fs.writeFileSync(out, finalNotes + "\n", "utf8");
+          ' "${PKG_VERSION}" "${NOTES_FILE}"
+
+          gh release create "${TAG}" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --draft \
+            --verify-tag \
+            --title "claude-synergy ${TAG}" \
+            --notes-file "${NOTES_FILE}" \
+            dist-tarballs/*
+          rm -f "${NOTES_FILE}"
