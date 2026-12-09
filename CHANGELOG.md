@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.3] - 2026-12-08
+
+- security: OpenSSF Grade-B hardening — zero OSV advisories (`esbuild` >=0.28.1 override), least-privilege workflow permissions, SHA-pinned GitHub Actions, Dependabot `open-pull-requests-limit: 0`, and private vulnerability reporting (`SECURITY.md`) (#92)
+- security: add OpenSSF Scorecard workflow (#91) and Scorecard / Best Practices (`#17736`) badges (#92, #93)
+- test: add `fast-check` property-based fuzzing suite (`test/fuzz/invariants.fuzz.test.ts`) (#92)
+- ci: immutable-release-safe draft release + Sigstore SLSA provenance flow (`release.yml`) (#92) and fix `jq` null object bypass in sync tracking issue lookup (`sync.yml`) (#89)
+
 ## [2.2.2] - 2026-12-06
 
 - fix(mcp): add behavior-accurate 4-hint ToolAnnotations across all 14 tools (#87)
