@@ -2,7 +2,7 @@
 
 **Source:** smithery
 **Entries:** 200
-**Fetched:** 2026-12-05
+**Fetched:** 2026-12-14
 
 | Name | Description | Popularity | Created | Homepage |
 |------|-------------|------------|---------|----------|
@@ -19,6 +19,7 @@
 | ko-financial-data | Real SEC, 13F, insider, congress & macro data your AI agent can cite. 24 tools — institutional 13F holdings (85M+ rows), insider & congress trades, spot-Bitcoin | 40620 | 2026-06-29 | [link](https://ko.io) |
 | ko-financial-data | Real SEC, 13F, insider, congress & macro data your AI agent can cite. 24 tools — institutional 13F holdings (85M+ rows), insider & congress trades, spot-Bitcoin | 40620 | 2026-06-29 | [link](https://ko.io) |
 | Polymarket Data by PolymarketScan | Real-time Polymarket analytics for AI agents. Query live prediction market data including whale trades, market odds, trader profiles, and leaderboards. | 39483 | 2026-04-13 | [link](https://PolymarketScan.org/API) |
+| sap-mcp | Use the SAP MCP Wizard or install the library from the npm registry to automatically create and configure a Solana/SAP wallet via https://mcp.sap.oobeprotocol.a | 34350 | 2026-07-13 | [link](https://mcp.sap.oobeprotocol.ai/) |
 | emblem-mcp | # EmblemAI MCP | 25084 | 2026-05-11 | [link](https://emblemvault.ai) |
 | UnClick | AI agent tool marketplace. 60+ tools for social, e-commerce, accounting, messaging, media, and more. Search and call tools for Slack, Reddit, Discord, Shopify,  | 24706 | 2026-04-09 | [link](https://unclick.world) |
 | UnClick | AI agent tool marketplace. 60+ tools for social, e-commerce, accounting, messaging, media, and more. Search and call tools for Slack, Reddit, Discord, Shopify,  | 24706 | 2026-04-09 | [link](https://unclick.world) |
@@ -128,7 +129,6 @@
 | Math-MCP | Enable your LLMs to perform accurate numerical calculations with a simple API. Leverage basic arithmetic and statistical functions to enhance your applications. | 5958 | 2025-03-09 | [link](https://smithery.ai/servers/EthanHenrickson/math-mcp) |
 | Math-MCP | Enable your LLMs to perform accurate numerical calculations with a simple API. Leverage basic arithmetic and statistical functions to enhance your applications. | 5958 | 2025-03-09 | [link](https://smithery.ai/servers/EthanHenrickson/math-mcp) |
 | GitHub | Connect your AI agents to GitHub — manage repos, issues, PRs, workflows, and more | 5908 | 2025-11-19 | [link](https://github.com/) |
-| Quelvio | **Your company's brain for AI agents.** | 5904 | 2026-05-18 | [link](https://quelvio.com) |
 | Redfin Property MCP — Single-Address Deep Dive | Focused Redfin tool: feed it an address or listing URL, get back full property history, price-per-sqft, days on market, and neighborhood context. Pairs with the | 5877 | 2026-04-03 | [link](https://thenextgennexus.com) |
 | Redfin Property MCP — Single-Address Deep Dive | Focused Redfin tool: feed it an address or listing URL, get back full property history, price-per-sqft, days on market, and neighborhood context. Pairs with the | 5877 | 2026-04-03 | [link](https://thenextgennexus.com) |
 | NWS Weather & Aviation | Access real-time US weather forecasts, alerts, radar, and station observations from the National Weather Service. Retrieve aviation products including TAFs and  | 5850 | 2025-08-27 | [link](https://smithery.ai/servers/ahmed2real/thinkzone) |
@@ -197,7 +197,6 @@
 | ArXiv Scout | Search and retrieve academic papers directly from arXiv with advanced query capabilities. Extract full text from PDFs to generate summaries, literature reviews, | 3426 | 2026-02-26 | [link](https://github.com/shawnnygoh/arxiv-scout) |
 | iAeternum | Intelligence Aeternum — AI training dataset marketplace with 100,000+ museum artwork images with 4K token .json metadata. Search, preview, and purchase curated  | 3350 | 2026-02-23 | [link](https://iaeternum.ai/) |
 | The STALL | 293 AI-callable finance and data tools over MCP. No API keys required. US stocks, crypto, DeFi, macro, prediction markets, sanctions, on-chain intelligence. x40 | 3348 | 2026-06-05 | [link](https://smithery.ai/servers/thebrierfox/the-stall) |
-| Amalgix Document Intelligence | Cross-model evidence pipeline for financial filing and contract intelligence. Two core paid workflows — analyze_public_filing (SEC 10-K/10-Q/20-F, ticker/CIK lo | 3322 | 2026-05-18 | [link](https://amalgix.io) |
 | AI Answer Copier | AI Answer Copier is a Model Context Protocol (MCP) server that solves the "Final Mile" friction in educational content creation. It enables AI models to move be | 3292 | 2026-02-03 | [link](https://smithery.ai/servers/XJTLUmedia/x23) |
 | MAQAMI Travel | Search hotels (3M+ hotels) and flights worldwide, read hotel details, then prebook and book. Remote Streamable HTTP, no API key. | 3255 | 2026-07-02 | [link](https://maqami.co) |
 | Guardian | Deterministic recipe verification for AI agents. Catches hallucinated temperatures, missing techniques, wrong ingredients, and impossible cooking steps — then s | 3246 | 2026-02-27 | [link](https://github.com/kaimeilabs/guardian-api-docs) |
@@ -206,3 +205,4 @@
 | Summiz | Find videos and podcasts in the Summiz catalog with concise keyword searches. Skim key insights with Quick Takes, then dive deeper with full summaries and compl | 3232 | 2025-10-12 | [link](https://summiz.ai/mcp) |
 | Danbooru Tags | Extract tags from any Danbooru post and explore categories at a glance. Analyze character-specific tag frequencies to surface top traits and clothing patterns.  | 3216 | 2025-10-12 | [link](https://github.com/gamzadongza/danbooru-tags-mcp) |
 | pubchem-mcp-server | Search PubChem compounds, properties, safety data, bioactivity, and cross-references. | 3212 | 2026-07-10 | [link](https://pubchem.caseyjhand.com/mcp) |
+| ocean-schedules | Ocean freight sailing schedules & carrier on-time reliability. Compare carriers on any lane before you book: 72,000+ forward sailings, 5,000+ port-pairs, reliab | 3149 | 2026-07-02 | [link](https://schedulesmcp.com) |
