@@ -2142,8 +2142,40 @@
           "path": "products/anthropic-cli/releases/2.16.0.md"
         },
         {
+          "hash": "dbb1c480ced864d40f34431230cf54e2deb0db604b0dd418a745e7bedc3350f5",
+          "path": "products/anthropic-cli/releases/2.17.0.md"
+        },
+        {
+          "hash": "d4afd011ab06aedf7e42be739354ad779585e8ef32876cd71a471aa6a0bf3ce5",
+          "path": "products/anthropic-cli/releases/2.18.0.md"
+        },
+        {
+          "hash": "3f0527ad902f4d438c347ddc0a4cabf020a360939c2f06a46cd0fcf7027fc9fa",
+          "path": "products/anthropic-cli/releases/2.19.0.md"
+        },
+        {
           "hash": "5aa644c7a022848d4d16f339e476d55f43052a3fa4cf3eba59f738192da9ca25",
           "path": "products/anthropic-cli/releases/2.2.0.md"
+        },
+        {
+          "hash": "8043d1733fbcb2b7846b2df06e0885d7afdd7dd9454b23395747de89a381cbb1",
+          "path": "products/anthropic-cli/releases/2.20.0.md"
+        },
+        {
+          "hash": "9c8a8c8e941a400ca81bcc91ecfcd631e753503969d717ffe7718593f4165a51",
+          "path": "products/anthropic-cli/releases/2.21.0.md"
+        },
+        {
+          "hash": "ad7d8a2a67adb9801ae892031faeec15286ea7e1537eda5ac906111793d69e09",
+          "path": "products/anthropic-cli/releases/2.22.0.md"
+        },
+        {
+          "hash": "c75516c2a77fe638d2d6be1743d679d6af49316161b6f9a1c69b3a1150362f5f",
+          "path": "products/anthropic-cli/releases/2.23.0.md"
+        },
+        {
+          "hash": "c4ae4d50451468c4b650ed3edec66d1191e8555750349a5ed61f1d7a360ce923",
+          "path": "products/anthropic-cli/releases/2.24.0.md"
         },
         {
           "hash": "e8305e74d5cbe9ba45db53f411e2a6b477ff4eb05e2915cf7b9a888f098bcae1",
@@ -2184,6 +2216,10 @@
         {
           "hash": "49a8f7928dbc1c68076843afcfb0f4a61a27995eec04be020d3850cf4d8bc34c",
           "path": "products/anthropic-cli/releases/sandboxes-v0.1.1.md"
+        },
+        {
+          "hash": "23c3303d8f0890d7e7534bf663e21d6e6de937574c6508e11c12230303b3532b",
+          "path": "products/anthropic-cli/releases/sandboxes-v0.1.2.md"
         },
         {
           "hash": "255108d26236581a5f715f7ba036c5847b538e19062f89645d59e4f970fc577f",
@@ -2506,12 +2542,44 @@
           "path": "products/anthropic-sdk-csharp/releases/Anthropic-13.17.0.md"
         },
         {
+          "hash": "ae22c51582b248ed86cb0e72d0c5d348ee284b1f2a8ffcd2d323e57db6fd7251",
+          "path": "products/anthropic-sdk-csharp/releases/Anthropic-13.18.0.md"
+        },
+        {
+          "hash": "00cedf9f0dabc8fa9b552ea977d20e72a196b4291efa110161ca35172ddac686",
+          "path": "products/anthropic-sdk-csharp/releases/Anthropic-13.19.0.md"
+        },
+        {
           "hash": "e6bcc8a3f4ecc4b3994838aa5527e9a55b4ad0de6fac9387b78b432c68fd4d84",
           "path": "products/anthropic-sdk-csharp/releases/Anthropic-13.2.0.md"
         },
         {
           "hash": "e1e8252c0a0f2a5570d22d14d89a022fb708e1f2b6b53a18c099b7b5316f5f7d",
           "path": "products/anthropic-sdk-csharp/releases/Anthropic-13.2.1.md"
+        },
+        {
+          "hash": "f7bdbd2b42931ab931500319170befe080bc325fcaaa2649073f1a6c37159f03",
+          "path": "products/anthropic-sdk-csharp/releases/Anthropic-13.20.0.md"
+        },
+        {
+          "hash": "6d76c7ed6bba36d8b8c31dd8cd232dd80a0f96a04783f163a4bf20fc67310877",
+          "path": "products/anthropic-sdk-csharp/releases/Anthropic-13.21.0.md"
+        },
+        {
+          "hash": "67e54b043a9e599f237bd8010f2aab325c5debf4b8dad5d84d06ba3f394df1d6",
+          "path": "products/anthropic-sdk-csharp/releases/Anthropic-13.22.0.md"
+        },
+        {
+          "hash": "1fc6058759f3a138b18468519a638b1f324a2724831a7c6437f3e94931ac8784",
+          "path": "products/anthropic-sdk-csharp/releases/Anthropic-13.23.0.md"
+        },
+        {
+          "hash": "a5418d7aa25303e3d6e43e4aef5af31b0a22c58f9b505363c2b2f9d43540c1a6",
+          "path": "products/anthropic-sdk-csharp/releases/Anthropic-13.24.0.md"
+        },
+        {
+          "hash": "a35472c413c706e53e4a95f128c8c36b2c9cc77376b3a354c546f43e4b10d5e1",
+          "path": "products/anthropic-sdk-csharp/releases/Anthropic-13.25.0.md"
         },
         {
           "hash": "f84cd245329f01bba3ccc804bf917282d35cfd8cf834963a4be8a1da8c8f98cb",
@@ -2588,6 +2656,22 @@
         {
           "hash": "e1f6170eb7d97f4bafebdd22d39526aa002ad7bd69ceac14429133db2063d9cb",
           "path": "products/anthropic-sdk-csharp/releases/Aws-1.0.2.md"
+        },
+        {
+          "hash": "49ba4b3af0c4e10253d1667151858c245e1ecde7069ee3fb05b0a11319372253",
+          "path": "products/anthropic-sdk-csharp/releases/Aws-1.0.3.md"
+        },
+        {
+          "hash": "7e7dfaa82ec1467442fd3bead9d339eeabc710ed8aaeb12a4d6c24ad3424331f",
+          "path": "products/anthropic-sdk-csharp/releases/Aws-1.0.4.md"
+        },
+        {
+          "hash": "6ef38202427503a7fc734ab48a3ed58cf7b97146f26e049ed045d86e27cd497c",
+          "path": "products/anthropic-sdk-csharp/releases/Aws-1.0.5.md"
+        },
+        {
+          "hash": "e3466b710decbfa0a3f131aca6b116e095dbb3827705e48bb5d91d5ec01b75a6",
+          "path": "products/anthropic-sdk-csharp/releases/Aws-1.0.6.md"
         },
         {
           "hash": "bfa683f64d69fba0f2f1969635160119f3da6c6af7c7407a0d17dc41f3ac2019",
@@ -2742,6 +2826,34 @@
           "path": "products/anthropic-sdk-csharp/releases/Bedrock-1.1.0.md"
         },
         {
+          "hash": "e92a175ec70991eb439e763d72ead58eccaca9cd2e4945902246ea24d5e8d652",
+          "path": "products/anthropic-sdk-csharp/releases/Bedrock-1.1.1.md"
+        },
+        {
+          "hash": "2eae0b7361542110841228095fcd8fcc3f93309657f74f1092c1effdfd8044e9",
+          "path": "products/anthropic-sdk-csharp/releases/Bedrock-1.1.2.md"
+        },
+        {
+          "hash": "58a44c3d4037a662fa96530555bcaba28fdbed501dc1c93317eb3b3a3b3fbbbb",
+          "path": "products/anthropic-sdk-csharp/releases/Bedrock-1.1.3.md"
+        },
+        {
+          "hash": "6c335e00402a1a4dc05cd9790d524d2dc8d2d737dac9aa04c7b50b340854da09",
+          "path": "products/anthropic-sdk-csharp/releases/Bedrock-1.1.4.md"
+        },
+        {
+          "hash": "ac4fab7827d22003f366783a6a2bae1ea88d87d3c15ce80b745e1dde16e57182",
+          "path": "products/anthropic-sdk-csharp/releases/Bedrock-1.2.0.md"
+        },
+        {
+          "hash": "409171a2078880b8ff7e72337ab72b75022358fae801fde86d0de5100d8f89b8",
+          "path": "products/anthropic-sdk-csharp/releases/Bedrock-1.2.1.md"
+        },
+        {
+          "hash": "224a1a414a652ccc30623d2b05268816d69d73da3c84c8321f8727bfae551938",
+          "path": "products/anthropic-sdk-csharp/releases/Bedrock-1.2.2.md"
+        },
+        {
           "hash": "671eabaa1243d6efd66127f0213ed68665e87be160261c7627779ffe359c55f4",
           "path": "products/anthropic-sdk-csharp/releases/Foundry-0.3.0.md"
         },
@@ -2782,6 +2894,14 @@
           "path": "products/anthropic-sdk-csharp/releases/Foundry-1.0.0.md"
         },
         {
+          "hash": "f8188823394458e4eb6333eac936f6c2eeea949cdc535bcc7096b32c1ae2e492",
+          "path": "products/anthropic-sdk-csharp/releases/Foundry-1.0.1.md"
+        },
+        {
+          "hash": "9ec7df48c4367f7b3738c9abcfd4c50f6e7d1652653b3ac455ae7c02d563b6c4",
+          "path": "products/anthropic-sdk-csharp/releases/Foundry-1.0.2.md"
+        },
+        {
           "hash": "613be0d9d236cd021c2f2db3042fdbf7164f83fd26b2c4f4da7685fc2e18c8c4",
           "path": "products/anthropic-sdk-csharp/releases/GoogleCloud-0.2.0.md"
         },
@@ -2800,6 +2920,30 @@
         {
           "hash": "b9d08da96cb3be0fe9a7a160f2d75e3b95990c8bad8636cea1f34a4e4727dcf5",
           "path": "products/anthropic-sdk-csharp/releases/GoogleCloud-1.0.2.md"
+        },
+        {
+          "hash": "6f5838a06ff0acc821d499a83c9d74f2b5e960998b73e9cc1f2fe531394f6e51",
+          "path": "products/anthropic-sdk-csharp/releases/GoogleCloud-1.0.3.md"
+        },
+        {
+          "hash": "077a06e633ccbcc5a8480b8a62a2742e4be1c27e78958188913d17bdb9d73e1d",
+          "path": "products/anthropic-sdk-csharp/releases/GoogleCloud-1.0.4.md"
+        },
+        {
+          "hash": "a7148ed2db02c0e57dd36c2d419b3cf87fd2c2d9861b59aec52f8d3c8439a43f",
+          "path": "products/anthropic-sdk-csharp/releases/GoogleCloud-1.0.5.md"
+        },
+        {
+          "hash": "a2c82d42f5bbd8f7fb8fa3d222e9cee574b0426449029a87c2ec7f8f7d4409e0",
+          "path": "products/anthropic-sdk-csharp/releases/GoogleCloud-1.0.6.md"
+        },
+        {
+          "hash": "0a81ebae1acbbf8c5a860a8a5940d4432bbf121823d2cd69b7f1e068db36dee3",
+          "path": "products/anthropic-sdk-csharp/releases/Mcp-1.0.1.md"
+        },
+        {
+          "hash": "4a2a26d57c41ba2702fba9bd8705d6de58d5b17b336a2325a21d0232c61c3edd",
+          "path": "products/anthropic-sdk-csharp/releases/Mcp-1.0.2.md"
         },
         {
           "hash": "eef07e598943658145842c5e8b08c5c2926f27a84b35fc17e634d20d09cc0f7e",
@@ -2876,6 +3020,30 @@
         {
           "hash": "b954c4419b9aac27fd7512558e8ec8f8919aefa37082411ba58518741d7ed566",
           "path": "products/anthropic-sdk-csharp/releases/Vertex-1.0.4.md"
+        },
+        {
+          "hash": "67aec668b077045db8b72a54427b9f695d6b23e5cf3bfbc221c58b0f7d426bb8",
+          "path": "products/anthropic-sdk-csharp/releases/Vertex-1.0.5.md"
+        },
+        {
+          "hash": "203625585c58e529b65fb97dc63c1b4172df32d28162e1af41ebe1b158d45c12",
+          "path": "products/anthropic-sdk-csharp/releases/Vertex-1.0.6.md"
+        },
+        {
+          "hash": "0386ec1c6757ac683ab7ef339e43dc0af2073c6e774a6978f89e47da3947d34e",
+          "path": "products/anthropic-sdk-csharp/releases/Vertex-1.0.7.md"
+        },
+        {
+          "hash": "36205ea0fa5cd99e0c6a427cbf2e921443ecaf50982a4d92302f231ce71be0e0",
+          "path": "products/anthropic-sdk-csharp/releases/Vertex-1.1.0.md"
+        },
+        {
+          "hash": "31431fa1b644c69d596d6e38a82a5575b11d3004dd77c2d0b790e80990c5244f",
+          "path": "products/anthropic-sdk-csharp/releases/Vertex-1.1.1.md"
+        },
+        {
+          "hash": "16b6e6ea291e15ff0f0ced247de376f0b9ff55ecf8e9fb4d26a4edbb8e8a16e0",
+          "path": "products/anthropic-sdk-csharp/releases/Vertex-1.1.2.md"
         },
         {
           "hash": "5bbc6b13e957fb3d4de3992654d80ace168f9c5564019ffdf811ac339676489b",
@@ -3238,8 +3406,44 @@
           "path": "products/anthropic-sdk-go/releases/2.18.0.md"
         },
         {
+          "hash": "d8976ef0733300505e1097f1bf8782425bb4a2570984bf6d70a4e2a04a3816dc",
+          "path": "products/anthropic-sdk-go/releases/2.19.0.md"
+        },
+        {
           "hash": "2170d20e6801c28c414fa06951aed0aa423ba19a2c0afb6db9a8ca079731cba8",
           "path": "products/anthropic-sdk-go/releases/2.2.0.md"
+        },
+        {
+          "hash": "cb899a0ec4ebe3c815fef7deef06e3110fd07a8b802bac9ce2e2b40c81aa9f1c",
+          "path": "products/anthropic-sdk-go/releases/2.20.0.md"
+        },
+        {
+          "hash": "f899a322e47a0124c9bdddf99c7381c8d311903511a513a25298d0a77c42b08c",
+          "path": "products/anthropic-sdk-go/releases/2.21.0.md"
+        },
+        {
+          "hash": "f98a173eaa252a94913f3c97fc425d7d875d85032118fb8ddeb1214dcd53fac5",
+          "path": "products/anthropic-sdk-go/releases/2.22.0.md"
+        },
+        {
+          "hash": "91669b870ba6f728798c149096e48b2e3f065ce8a66f936f822943e3e390e2b0",
+          "path": "products/anthropic-sdk-go/releases/2.23.0.md"
+        },
+        {
+          "hash": "ac8310b3b62602fc087b2b98e01e487d0dde425f1f8e7f72558843d7eed2967d",
+          "path": "products/anthropic-sdk-go/releases/2.24.0.md"
+        },
+        {
+          "hash": "6350690302abbae928bf7527a10856300248bbc208a83f678f6e90a58e25e54b",
+          "path": "products/anthropic-sdk-go/releases/2.25.0.md"
+        },
+        {
+          "hash": "dace95b940f278474fec5d30473aa362b1db24069885bfb868fceede255fa466",
+          "path": "products/anthropic-sdk-go/releases/2.26.0.md"
+        },
+        {
+          "hash": "6d77aacbcea6e5ca5e7f1dd9e3b86a4e2a4e1f6ead4466f989e527652827207a",
+          "path": "products/anthropic-sdk-go/releases/2.27.0.md"
         },
         {
           "hash": "b64ceea20f6cf787e2f45ae935b777fb81112c93cb08c4c98e30e06ebd60e99c",
@@ -3598,8 +3802,48 @@
           "path": "products/anthropic-sdk-java/releases/3.17.0.md"
         },
         {
+          "hash": "2df9e55235f83c7024280a72a36ee8f062414666160472a213e236f9a4fac876",
+          "path": "products/anthropic-sdk-java/releases/3.18.0.md"
+        },
+        {
+          "hash": "cdd7eb82761cbaf2c721c2005ebd09be0c18990faf9d98bc6c152a57968f1892",
+          "path": "products/anthropic-sdk-java/releases/3.19.0.md"
+        },
+        {
           "hash": "520796b557f15998ea5f30d5632a32333c5c54bc7a9a8cba516b48c928c35b93",
           "path": "products/anthropic-sdk-java/releases/3.2.0.md"
+        },
+        {
+          "hash": "cb7c3e435cd56ca50e91ce0648da97f3e9ae22f9358dd29cfa8ebfbbc4980879",
+          "path": "products/anthropic-sdk-java/releases/3.20.0.md"
+        },
+        {
+          "hash": "2b8ca289ee03dd38bfc8c4f40502a3035704b2d34482fbd68914d0c9d5aee4cb",
+          "path": "products/anthropic-sdk-java/releases/3.21.0.md"
+        },
+        {
+          "hash": "f00ca8b19a93cd3c64459122f73117d890469dab3400065ef5578a5b3c2dd7a3",
+          "path": "products/anthropic-sdk-java/releases/3.22.0.md"
+        },
+        {
+          "hash": "0b2dd0b810336ec4bb8dd17668322c7d1e1c386f0b8c5254480e39049631e092",
+          "path": "products/anthropic-sdk-java/releases/3.23.0.md"
+        },
+        {
+          "hash": "676f208cc1e3811e545a5a842ae599fb33c29d2ea278601f5e2e5f6c9e5ac427",
+          "path": "products/anthropic-sdk-java/releases/3.24.0.md"
+        },
+        {
+          "hash": "12b7c3585360e2acd052016b979cd1b265d46687563b720bf17151ebc3b8bd85",
+          "path": "products/anthropic-sdk-java/releases/3.25.0.md"
+        },
+        {
+          "hash": "4ab1c16c34e8d3e426aa8916f7e77c45cb0e9e3445c32adac767653a1eb8c3c3",
+          "path": "products/anthropic-sdk-java/releases/3.26.0.md"
+        },
+        {
+          "hash": "c68dbb7bb115c3646507a780619ce7bb3c52308cf8e0788c7cec9b1f544a440b",
+          "path": "products/anthropic-sdk-java/releases/3.27.0.md"
         },
         {
           "hash": "1a490b254d2a38d2af8bade89eb4eb2fa8374076dd351367dea539755757089f",
@@ -3922,8 +4166,40 @@
           "path": "products/anthropic-sdk-php/releases/1.17.0.md"
         },
         {
+          "hash": "2cc68874dbb57b6fe5317cf084070ffc0a891e965f8c3891a019f072b12162b8",
+          "path": "products/anthropic-sdk-php/releases/1.18.0.md"
+        },
+        {
+          "hash": "8f604bcf75d0204c2226cc882c6291c1adf02f09737304dc4d84f6e05e5f4e27",
+          "path": "products/anthropic-sdk-php/releases/1.19.0.md"
+        },
+        {
           "hash": "3e9b4b9a0b00248b6a6a87c3f22f3da814a83de28542343d2be2948e2701acf2",
           "path": "products/anthropic-sdk-php/releases/1.2.0.md"
+        },
+        {
+          "hash": "e64d90a4c73ed797e3ece7ef40c24a3b5d5fc1673407c2e2a81af479547a5502",
+          "path": "products/anthropic-sdk-php/releases/1.20.0.md"
+        },
+        {
+          "hash": "87dc22d5838c7dcce961dc70a42b2a9e864a9a2b31f8159d7aa4d6bfe5e13774",
+          "path": "products/anthropic-sdk-php/releases/1.21.0.md"
+        },
+        {
+          "hash": "a33e38c00b886af4d811143e8f79fce36dfadeb74692b82ad4ce0775bb824b26",
+          "path": "products/anthropic-sdk-php/releases/1.22.0.md"
+        },
+        {
+          "hash": "4ccf75c5480c025d2a6018588d514c044692c5e732821b0af24ca03f177c48fc",
+          "path": "products/anthropic-sdk-php/releases/1.23.0.md"
+        },
+        {
+          "hash": "2c1cf61483c6895821f4ba3528dfee975b792cfadf30f77fc5b814bac714c4f9",
+          "path": "products/anthropic-sdk-php/releases/1.24.0.md"
+        },
+        {
+          "hash": "fa64af3a317c7f9fa20c757aa9285136c825c7aabe40052a77d24bcb2f074b90",
+          "path": "products/anthropic-sdk-php/releases/1.25.0.md"
         },
         {
           "hash": "bef8cdd65977747fe19627b80a74e826ebe1617c13ea64397b0f15f005501e5b",
@@ -4330,8 +4606,40 @@
           "path": "products/anthropic-sdk-python/releases/2.17.0.md"
         },
         {
+          "hash": "796c012cee030bb676c9698523569fa52a0f4caff721431c19d0199eb1d67fcd",
+          "path": "products/anthropic-sdk-python/releases/2.18.0.md"
+        },
+        {
+          "hash": "96bdddc4b453c0ee84d80162cd7168fca7f565a105222e22e47328359ed9aaea",
+          "path": "products/anthropic-sdk-python/releases/2.19.0.md"
+        },
+        {
           "hash": "73d2beb002cfe146f596b420b1f65ab1a64b9c577a64e5a46325c6d0ae4153d2",
           "path": "products/anthropic-sdk-python/releases/2.2.0.md"
+        },
+        {
+          "hash": "a2a333a922d1deaaeacee959f62b75fef9068f628f031615e6bf6d2ae62de9a5",
+          "path": "products/anthropic-sdk-python/releases/2.20.0.md"
+        },
+        {
+          "hash": "c5a8d36ab6ca933cd4d8027c1a642ef7867a0578c29c842e5d1d21da5cd24112",
+          "path": "products/anthropic-sdk-python/releases/2.21.0.md"
+        },
+        {
+          "hash": "d80bb88d9392fdd5295414f066c3c0c52e2fb2c095169ce2b0f3735d5cecf0c5",
+          "path": "products/anthropic-sdk-python/releases/2.22.0.md"
+        },
+        {
+          "hash": "a77c74c0b81c1e3036f632e9f5e54b254491a2b08dc4b25921a82548640764f3",
+          "path": "products/anthropic-sdk-python/releases/2.23.0.md"
+        },
+        {
+          "hash": "ddfc65e549183f41004e4cad6fcd5fc7348bb2f4e7a3f0314fb86cd8f9ba2452",
+          "path": "products/anthropic-sdk-python/releases/2.24.0.md"
+        },
+        {
+          "hash": "0c230a68eff714bac5af7c3674cb851586a8b8b59d601570dc27b0a7f64e25f4",
+          "path": "products/anthropic-sdk-python/releases/2.25.0.md"
         },
         {
           "hash": "82f2954dae3a9c138559426f33856fbe6b1e284b5e7aab1063d68f0257f5bbd8",
@@ -4702,8 +5010,40 @@
           "path": "products/anthropic-sdk-ruby/releases/2.17.0.md"
         },
         {
+          "hash": "d964b66cff1caae4585064d44ada28fd9f306dc1e71bfdbfc7b822783cfc3d27",
+          "path": "products/anthropic-sdk-ruby/releases/2.18.0.md"
+        },
+        {
+          "hash": "4deca65eca141a8856b0c040295ad4bab385f35114330ac0e213a5d2c60600af",
+          "path": "products/anthropic-sdk-ruby/releases/2.19.0.md"
+        },
+        {
           "hash": "ea61138e5b5b503dbb663991002070e995a46a103ea64632b5dd0accb386f317",
           "path": "products/anthropic-sdk-ruby/releases/2.2.0.md"
+        },
+        {
+          "hash": "b98d3449476ed02f401bc7678e77f9bd06e1531fdb5a88f4da38af778dd82952",
+          "path": "products/anthropic-sdk-ruby/releases/2.20.0.md"
+        },
+        {
+          "hash": "927a529187af5599f210aca7cb9ba861735d1840a858774431ae7ee03dc4b449",
+          "path": "products/anthropic-sdk-ruby/releases/2.21.0.md"
+        },
+        {
+          "hash": "07a25c04198880c32abbc4e3ec1f529a936b578da70ac8cf3bd7d28d3daa698b",
+          "path": "products/anthropic-sdk-ruby/releases/2.22.0.md"
+        },
+        {
+          "hash": "78e60ae1c5c5cf85507a2cbf12dcb73691ed68db76e7c92851d9b8fc19ef1831",
+          "path": "products/anthropic-sdk-ruby/releases/2.23.0.md"
+        },
+        {
+          "hash": "14b3d1f5fbd4fd7e8a08fd2208ef31fd74130e2153e9ffa807e3ee4ad77793bf",
+          "path": "products/anthropic-sdk-ruby/releases/2.24.0.md"
+        },
+        {
+          "hash": "517faab3781e00cf784843395e14f228417c5a4db8f862c9c6f9ba752d73c098",
+          "path": "products/anthropic-sdk-ruby/releases/2.25.0.md"
         },
         {
           "hash": "c230bc99f763fb8101f00ef3999555dac01f5ae601fa0d9107264a9947a5267a",
@@ -4860,6 +5200,22 @@
         {
           "hash": "b62a21834e9370fd91dbc9bc9ea9529f9001fea739c6746b1d3e956477c6e7bf",
           "path": "products/anthropic-sdk-typescript/releases/aws-sdk-1.1.2.md"
+        },
+        {
+          "hash": "f2f304151bed268fe8783576468253a6c54d98f6496156355eac87af367af384",
+          "path": "products/anthropic-sdk-typescript/releases/aws-sdk-1.2.0.md"
+        },
+        {
+          "hash": "30af907df999b2fab2e4b38cbf7c954f83ff14a303499e5060dd6a282748e18a",
+          "path": "products/anthropic-sdk-typescript/releases/aws-sdk-1.2.1.md"
+        },
+        {
+          "hash": "e06bd20f5d2cef2b150c2b31632e47953b68726a51c594bc4b85175cda27f678",
+          "path": "products/anthropic-sdk-typescript/releases/aws-sdk-1.2.2.md"
+        },
+        {
+          "hash": "2ff18eea65bd9c40d7d932588984bed4501a97a901b8b3a3cdb2bca0604db4f8",
+          "path": "products/anthropic-sdk-typescript/releases/aws-sdk-1.2.3.md"
         },
         {
           "hash": "f05b3c44d4c9490acdfcbc4f76f634a3c140179960758a2abad09f0fe7dc105d",
@@ -5030,6 +5386,26 @@
           "path": "products/anthropic-sdk-typescript/releases/bedrock-sdk-1.2.1.md"
         },
         {
+          "hash": "dd7cb2d63eaab996c0c6c4b93617ca6f38ebb62d900dd335be9b2497c7582e62",
+          "path": "products/anthropic-sdk-typescript/releases/bedrock-sdk-1.3.0.md"
+        },
+        {
+          "hash": "5ff69e7b870df78614e483f8a3cecfec10977b4687fb483b789e4b0123d018db",
+          "path": "products/anthropic-sdk-typescript/releases/bedrock-sdk-1.3.1.md"
+        },
+        {
+          "hash": "aca034734bd37fe181aefd0d150f4a526d340e8476f492d3b431cc6ea5f4e87a",
+          "path": "products/anthropic-sdk-typescript/releases/bedrock-sdk-1.4.0.md"
+        },
+        {
+          "hash": "2d6cf3941384db4823deebd3e2ce2cca8f3f3472124c87c94ff742766cf6eb49",
+          "path": "products/anthropic-sdk-typescript/releases/bedrock-sdk-1.4.1.md"
+        },
+        {
+          "hash": "c67fb424c9b77bdccace0c8b8052bbd0499bc2f1270dd2151e63b365cdc867a5",
+          "path": "products/anthropic-sdk-typescript/releases/bedrock-sdk-1.4.2.md"
+        },
+        {
           "hash": "8a325b28466f9baf0aa314e9ae92c7cf0f734c38ecdb17704f863bf997792f38",
           "path": "products/anthropic-sdk-typescript/releases/foundry-sdk-0.2.2.md"
         },
@@ -5126,6 +5502,22 @@
           "path": "products/anthropic-sdk-typescript/releases/foundry-sdk-1.1.1.md"
         },
         {
+          "hash": "582e3a133badba7b371414bc1ddb4475ef21bb1a9c864ac4c6b5a06829fa01d4",
+          "path": "products/anthropic-sdk-typescript/releases/foundry-sdk-1.2.0.md"
+        },
+        {
+          "hash": "09c55f711829a7df285c52a801dea2c8aedaff1ae80483e489564ee4ad502c64",
+          "path": "products/anthropic-sdk-typescript/releases/foundry-sdk-1.2.1.md"
+        },
+        {
+          "hash": "450415612c24f998e2ee7fe0d8c03fe7e5acf3f4017f45b60fabaf8469bc195d",
+          "path": "products/anthropic-sdk-typescript/releases/foundry-sdk-1.2.2.md"
+        },
+        {
+          "hash": "15f36a2784839d414d1d9b7ce3cf30b3b3dc4bdcfca7f80b5b7f5fce6f4effd4",
+          "path": "products/anthropic-sdk-typescript/releases/foundry-sdk-1.2.3.md"
+        },
+        {
           "hash": "8d2b73a275edab62a537cdf1fcd8a63c0ce7a446b6786c2b0e35f89e9d6f01f1",
           "path": "products/anthropic-sdk-typescript/releases/google-cloud-sdk-0.0.10.md"
         },
@@ -5196,6 +5588,22 @@
         {
           "hash": "ef48fdb9c0a3de8d676e5366065fe1905aa00d8c77a1785c38aa94f81cc055c3",
           "path": "products/anthropic-sdk-typescript/releases/google-cloud-sdk-1.1.4.md"
+        },
+        {
+          "hash": "56d2275874933a8dc8236d562837606842e31f711d7a7415d58229087ebe8d97",
+          "path": "products/anthropic-sdk-typescript/releases/google-cloud-sdk-1.1.5.md"
+        },
+        {
+          "hash": "ea1d01c9e99e8e3ffd5d1c13631ebffd82b1203c42b13016327e13407a22e205",
+          "path": "products/anthropic-sdk-typescript/releases/google-cloud-sdk-1.2.0.md"
+        },
+        {
+          "hash": "2950df0d7d7f2387e3dccf96b16be244cf652b6c346e606434084b7df22354c2",
+          "path": "products/anthropic-sdk-typescript/releases/google-cloud-sdk-1.2.1.md"
+        },
+        {
+          "hash": "b07326d7c8d0c7bd908304fcd87aa9242cc9683f1760348aca8403dada2334b0",
+          "path": "products/anthropic-sdk-typescript/releases/google-cloud-sdk-1.2.2.md"
         },
         {
           "hash": "c83073ebf9c3804ada61d2d4c8e06be0230a67bf185519ddf7c6727aa13324f5",
@@ -5574,8 +5982,40 @@
           "path": "products/anthropic-sdk-typescript/releases/sdk-1.17.0.md"
         },
         {
+          "hash": "8aacfbd858eb05ec57006135e37720f9521abc45b6fb31d3a84f9c01edfe752c",
+          "path": "products/anthropic-sdk-typescript/releases/sdk-1.18.0.md"
+        },
+        {
+          "hash": "c39447e2928cece4c455832eb316ef3e7af94dbcd627862c3e3dcdb27f47730e",
+          "path": "products/anthropic-sdk-typescript/releases/sdk-1.19.0.md"
+        },
+        {
           "hash": "60d64dea36d96878a63ac908bb96bcfe009dfe58db6fa52cd3b106a82e73124b",
           "path": "products/anthropic-sdk-typescript/releases/sdk-1.2.0.md"
+        },
+        {
+          "hash": "a068bcc4a0ed58340e73cbd2343a71c2666181455ef82e7b018c65fac8d086ea",
+          "path": "products/anthropic-sdk-typescript/releases/sdk-1.20.0.md"
+        },
+        {
+          "hash": "1414e1e6cf1a3e61cc6de4e12a9bbd33b1a80882fbbbd77660e21ca094d6474c",
+          "path": "products/anthropic-sdk-typescript/releases/sdk-1.21.0.md"
+        },
+        {
+          "hash": "a692eeb2b758a480fd3dd0c21aafebf324fc1a9243196c952c4977ac81e84b63",
+          "path": "products/anthropic-sdk-typescript/releases/sdk-1.22.0.md"
+        },
+        {
+          "hash": "5700e2fbda89f922777149b11f37992f0d2ec9477afb8b27ef09de0dab27561c",
+          "path": "products/anthropic-sdk-typescript/releases/sdk-1.23.0.md"
+        },
+        {
+          "hash": "9d3677f582c0d78d2b73dfc74898e55ac58e75ef9a32b2bc749f165f7ba0f2d1",
+          "path": "products/anthropic-sdk-typescript/releases/sdk-1.24.0.md"
+        },
+        {
+          "hash": "4c0f30eb8ed026a41f5faca5f13643e14dcd25970daf8ba462a1b752d14c3673",
+          "path": "products/anthropic-sdk-typescript/releases/sdk-1.25.0.md"
         },
         {
           "hash": "c80760681210dd64c93d5e9de509ec65e2065833e9baa9f9900823211944fa60",
@@ -5744,6 +6184,22 @@
         {
           "hash": "57666f8d159fc64de91a7385f653792230c815eb01ec384a5cdf41bdadc49ea8",
           "path": "products/anthropic-sdk-typescript/releases/vertex-sdk-1.1.5.md"
+        },
+        {
+          "hash": "0d976aef6c0b6d21a46ab225ef01e3385e15d53d74182942a0020c39c161fb07",
+          "path": "products/anthropic-sdk-typescript/releases/vertex-sdk-1.2.0.md"
+        },
+        {
+          "hash": "93ddd7226cbe24d5609c6532f1850f1823133857ad7471dda1150945cd0d818b",
+          "path": "products/anthropic-sdk-typescript/releases/vertex-sdk-1.2.1.md"
+        },
+        {
+          "hash": "4a65d6c48d861069fe5e4c272cab9e61f70a7e2dff63264fae3a14a2be344c8b",
+          "path": "products/anthropic-sdk-typescript/releases/vertex-sdk-1.2.2.md"
+        },
+        {
+          "hash": "4c301c370362538b7073f0856e4ba96c549ab32a81687ee29179e5c518f36b07",
+          "path": "products/anthropic-sdk-typescript/releases/vertex-sdk-1.2.3.md"
         },
         {
           "hash": "62d707fff30cb53cc7190fb9d516f6a0a2d951491ffc4b44f98bf06242624dd7",
@@ -6356,6 +6812,58 @@
         {
           "hash": "eb554959297b6dc6f3ca0cdc523783de2984c12297898c67f06b98342abe3ba9",
           "path": "products/claude-agent-sdk-python/releases/0.2.190.md"
+        },
+        {
+          "hash": "cb9c5c0734fa4fd12ada406d757fd13bf8334b8e89d1f03009a6604dff69a377",
+          "path": "products/claude-agent-sdk-python/releases/0.2.191.md"
+        },
+        {
+          "hash": "fe7d920079c15bbc06772c65b0bca7674aebbb1a0f706c04f3084cf05a8a4400",
+          "path": "products/claude-agent-sdk-python/releases/0.2.192.md"
+        },
+        {
+          "hash": "64e557715a72ad9545d47e051befebfc1a9954bcc5a91c6e7eb0b5e7f55f30ab",
+          "path": "products/claude-agent-sdk-python/releases/0.2.194.md"
+        },
+        {
+          "hash": "a9dca4efb21554105649ca2b2578c5814e04fa2dba9f531f43930a3e0c9fa471",
+          "path": "products/claude-agent-sdk-python/releases/0.2.196.md"
+        },
+        {
+          "hash": "a78a546e05dcd739294a1bdf7edb82eb43278d625d98c54e12fbfc8a9d0735f6",
+          "path": "products/claude-agent-sdk-python/releases/0.2.197.md"
+        },
+        {
+          "hash": "a78d5e8fd67759afb190f5a1eaf575dfc7f94db769e14265967cda7ad51c4be3",
+          "path": "products/claude-agent-sdk-python/releases/0.2.198.md"
+        },
+        {
+          "hash": "8434b53d1370a4f00792b39baac98352fd8cab424cd458aee319be6264a213f9",
+          "path": "products/claude-agent-sdk-python/releases/0.2.199.md"
+        },
+        {
+          "hash": "95908615df1e5ba156e009ab7a3fe580fd43751c9a27d8161857e3eb5c1ad2a8",
+          "path": "products/claude-agent-sdk-python/releases/0.2.200.md"
+        },
+        {
+          "hash": "6fe8fb9e58c5d8e74609cd88ef9c4c0225cdc57f03e267a95a208655f5e5237b",
+          "path": "products/claude-agent-sdk-python/releases/0.2.201.md"
+        },
+        {
+          "hash": "097f94096a27d99a9c31717812435696869f40b4f420da7f3a40c18a63cf6580",
+          "path": "products/claude-agent-sdk-python/releases/0.2.202.md"
+        },
+        {
+          "hash": "8b5fb98f7aed385d8b1a38e2a74350621e61e8b4e2c3c2aa29f9a7dfb58c3362",
+          "path": "products/claude-agent-sdk-python/releases/0.2.203.md"
+        },
+        {
+          "hash": "1ab749a13a7acff7a9678300ad29185cec64931139c2fbc0f5a32c3eaa39f5ae",
+          "path": "products/claude-agent-sdk-python/releases/0.2.204.md"
+        },
+        {
+          "hash": "2db7d3620e695b0d84703035759914e0a8c1e6171e989a7b54b67089d6fbd08b",
+          "path": "products/claude-agent-sdk-python/releases/0.2.205.md"
         },
         {
           "hash": "2efa7978042759143358387382ccd291938b2cbd212a255f4241f7006c862e8b",
@@ -7522,6 +8030,74 @@
           "path": "products/claude-agent-sdk-typescript/releases/0.3.337.md"
         },
         {
+          "hash": "afb74e5e8f72b871bcf6059a8802c8b3aaf3fdd58d5670dfa7a4de768ef20a09",
+          "path": "products/claude-agent-sdk-typescript/releases/0.3.339.md"
+        },
+        {
+          "hash": "402c743ac4aed158309549b2016721e9ebce002913811c35d8a570d33636b935",
+          "path": "products/claude-agent-sdk-typescript/releases/0.3.340.md"
+        },
+        {
+          "hash": "4624b1cc7ea4cf7e745094e916e8f53dc559f7c955060829eea3f3844bad8da9",
+          "path": "products/claude-agent-sdk-typescript/releases/0.3.341.md"
+        },
+        {
+          "hash": "fc70663cddcb5488d3c0ee4aff77fab5d1a6e6ec9e00bbd245f9fe94eae99d18",
+          "path": "products/claude-agent-sdk-typescript/releases/0.3.345.md"
+        },
+        {
+          "hash": "9e0588128573904fc504a31aa31bd19d41faeaa3a4b93142f7eeba9ccddfe07f",
+          "path": "products/claude-agent-sdk-typescript/releases/0.3.346.md"
+        },
+        {
+          "hash": "be00947fcf785fa7c4f797207e74180e71523da55296d95e9ffceac1aaa691fa",
+          "path": "products/claude-agent-sdk-typescript/releases/0.3.347.md"
+        },
+        {
+          "hash": "00eb1476c56b500cd1bb73d0b37b756296883e46e9a877a024bb56f93b8e9d3d",
+          "path": "products/claude-agent-sdk-typescript/releases/0.3.348.md"
+        },
+        {
+          "hash": "bb1cf92adfa26c5a5552a8eb41b57153af31d7fb17f9e143b350cbbc59b018f0",
+          "path": "products/claude-agent-sdk-typescript/releases/0.3.349.md"
+        },
+        {
+          "hash": "ca3cce5cba3436907ce4f87d229452ccf6a5d6d0e8e145aca1ee8e227b73adc7",
+          "path": "products/claude-agent-sdk-typescript/releases/0.3.350.md"
+        },
+        {
+          "hash": "cc6adc8d8a440d26f608deb37edea22a22fed6aa42d219a8c97be64cad6a2d70",
+          "path": "products/claude-agent-sdk-typescript/releases/0.3.351.md"
+        },
+        {
+          "hash": "c82859b1e439cceee109f251e28295210e02bab3350aefd2b0c9a9ba9c6d8645",
+          "path": "products/claude-agent-sdk-typescript/releases/0.3.352.md"
+        },
+        {
+          "hash": "bde380f126b5907df5e3ec30d9dd9d4d2e6a88cb9a275bc19a2733d07f8ff152",
+          "path": "products/claude-agent-sdk-typescript/releases/0.3.353.md"
+        },
+        {
+          "hash": "82b300c6d27d896eef64842c9d381617732d1c59dc9891f6647f2f2b8970af80",
+          "path": "products/claude-agent-sdk-typescript/releases/0.3.354.md"
+        },
+        {
+          "hash": "5a28b686ac4e20b5f178f3ac909868b1f5d2b639a2897f8bbe1a9de3699aa3ec",
+          "path": "products/claude-agent-sdk-typescript/releases/0.3.355.md"
+        },
+        {
+          "hash": "a7596d315b5b4e12b84236a633a475aaecae3c745159446751d936a696f01102",
+          "path": "products/claude-agent-sdk-typescript/releases/0.3.356.md"
+        },
+        {
+          "hash": "9a0caf61d954fed27c000b115ef611743d4262128cb3a2ed3d2efdb42cf591ec",
+          "path": "products/claude-agent-sdk-typescript/releases/0.3.357.md"
+        },
+        {
+          "hash": "fc5f986966d56abc73f8e25bd3ff89264b46bef933fe440410d9e5328bd31bc9",
+          "path": "products/claude-agent-sdk-typescript/releases/0.3.358.md"
+        },
+        {
           "hash": "d7db94a42e1a9cde17e5871847eaf646fde9645199790a12018a8c50e3def2d5",
           "path": "products/claude-api/INDEX.md"
         },
@@ -7928,6 +8504,50 @@
         {
           "hash": "df66c849fa0058f4b3670fd8a8f09cb179ed0afeeef25a1060e433f5f635b207",
           "path": "products/claude-api/releases/2026-12-04.md"
+        },
+        {
+          "hash": "cced0cd9a345f092e1818318dbf39014ad87ef5511319f2733725a458b5f1d72",
+          "path": "products/claude-api/releases/2026-12-08.md"
+        },
+        {
+          "hash": "ff1e62a9032dab0b54d704957705d4dec4e5b7f775505744edf51eda05ec7880",
+          "path": "products/claude-api/releases/2026-12-09.md"
+        },
+        {
+          "hash": "772530a2edada52bb649818fd351f86ec6077ccc340733627047ea3cf549ecc0",
+          "path": "products/claude-api/releases/2026-12-10.md"
+        },
+        {
+          "hash": "38d73fbe862f5839d89108d6b00da69d3bb4d8a06d23a8f6029ca480ccc4a834",
+          "path": "products/claude-api/releases/2026-12-11.md"
+        },
+        {
+          "hash": "be66cb6a906a7c7e16916e39295bb4b311d845769925b592de84f8a6b5571b29",
+          "path": "products/claude-api/releases/2026-12-14.md"
+        },
+        {
+          "hash": "2c53e0322f5a753bf30beeb129ceb67ddc7e0bb38321c88575462ac56fcd5d92",
+          "path": "products/claude-api/releases/2026-12-15.md"
+        },
+        {
+          "hash": "d6d82b6fba84aaa234d9cc8301f6af2d4068f93051171cccd51c95045b454afb",
+          "path": "products/claude-api/releases/2026-12-16.md"
+        },
+        {
+          "hash": "941329bb004a2f668fbf71c1bcd9ff85801161422041bf57eadeccbc2516f1a0",
+          "path": "products/claude-api/releases/2026-12-17.md"
+        },
+        {
+          "hash": "85da1c67ebbefb07669b72a789d60baadee6be3c78711f4f13cf24ee664039c1",
+          "path": "products/claude-api/releases/2026-12-18.md"
+        },
+        {
+          "hash": "20d1e1257ff716bca48c43f3fca96ff2e26acdd102d3ee9ce67da783565cf59d",
+          "path": "products/claude-api/releases/2026-12-21.md"
+        },
+        {
+          "hash": "4e3bb85dc4b05c07479a3c3aefada57aec079b493e27ad5391d953b8b170d2f3",
+          "path": "products/claude-api/releases/2026-12-22.md"
         },
         {
           "hash": "f4cffd4066cd6da990e86ea234a8b5d0920a561d4ec22e27ded896162981e984",
@@ -8596,6 +9216,18 @@
         {
           "hash": "08270063fb81cf189ee9b77c9b1846fc46a69f76525168f286fbac12c02cf3e2",
           "path": "products/claude-code-action/releases/1.0.295.md"
+        },
+        {
+          "hash": "e8a894036dafcdf6fdc294f2bd11ade458ef7d38333383fe20e50c7ed50b0dcf",
+          "path": "products/claude-code-action/releases/1.0.296.md"
+        },
+        {
+          "hash": "4d23f4d0ea67e5294ef9eff22f7a9e5fed1f6d4dd4aabc7e706699a66c8bd056",
+          "path": "products/claude-code-action/releases/1.0.297.md"
+        },
+        {
+          "hash": "0f619a5e30835980ce400c41f5177ae8c46c5073b43e779c97d70f679807333b",
+          "path": "products/claude-code-action/releases/1.0.298.md"
         },
         {
           "hash": "dd9669886c610cdd8b8f2b4f7381a1d7d74adf2001216eef4fc3b815d896db74",
@@ -9914,8 +10546,76 @@
           "path": "products/claude-code/releases/2.1.337.md"
         },
         {
+          "hash": "a21d99fe110576684de96e359066d767f6f9ce68a443eaeca6a0bed20b857a35",
+          "path": "products/claude-code/releases/2.1.339.md"
+        },
+        {
           "hash": "dbc72a8b9af0f61985f233a82118caeb3aad9365920cc93cf7560faa1ec1a137",
           "path": "products/claude-code/releases/2.1.34.md"
+        },
+        {
+          "hash": "311462a9cbb78cbe216dcef152ee12b993cead84ad96c150f3ad334b9ef41eb0",
+          "path": "products/claude-code/releases/2.1.340.md"
+        },
+        {
+          "hash": "7284e28d4b26a1fc6edecf776cf6da7c62afeff0506657a30cf769b2991a8cab",
+          "path": "products/claude-code/releases/2.1.341.md"
+        },
+        {
+          "hash": "5ae914c1a9a003ab598c620820e86b64e7f0be673d5f8711bf06712374596890",
+          "path": "products/claude-code/releases/2.1.345.md"
+        },
+        {
+          "hash": "582b9c0a5aaf16a807cb1609d3da515117c672d100b33bca3e17320b0739ba94",
+          "path": "products/claude-code/releases/2.1.346.md"
+        },
+        {
+          "hash": "ce2c108a952f3e504dc57d098436a81096e13b1fcba65219c52fb01a9c2fb67c",
+          "path": "products/claude-code/releases/2.1.347.md"
+        },
+        {
+          "hash": "e10e1e1aa54fa1fdfd4096654ef185e453ffe796f964d21fcb96dfd27249fbb7",
+          "path": "products/claude-code/releases/2.1.348.md"
+        },
+        {
+          "hash": "9d61c5438916b445c26e22ca8feee97f4c0191e67d381c834492fc6b30100c2c",
+          "path": "products/claude-code/releases/2.1.349.md"
+        },
+        {
+          "hash": "48f9a6031973a6495b00fcfebf47be18e2a67e779b2b48ee913a02b616dbc59c",
+          "path": "products/claude-code/releases/2.1.350.md"
+        },
+        {
+          "hash": "861ffc21c7a7c85264bb93ac8ee64d5314ee8c15b631596661bab08b18f07c4b",
+          "path": "products/claude-code/releases/2.1.351.md"
+        },
+        {
+          "hash": "73f69248381fb88ebd1a37b936f9bcde74de68fc8183075c309542cb3573099f",
+          "path": "products/claude-code/releases/2.1.352.md"
+        },
+        {
+          "hash": "a01dbe0b7580641b8ba9300b0e7ff15a7bb2d9041c00ba6a862535415f395adf",
+          "path": "products/claude-code/releases/2.1.353.md"
+        },
+        {
+          "hash": "0c90430ca91c66963beb2b70e8ae41daafd140e3f9bc22f598a056e07224ec98",
+          "path": "products/claude-code/releases/2.1.354.md"
+        },
+        {
+          "hash": "84072b58ec9e808f7d61cda888457d1af3cfbee818e2119f3d472b4e15cb0ab5",
+          "path": "products/claude-code/releases/2.1.355.md"
+        },
+        {
+          "hash": "713bc6f4011f8526a4049859f6671bf4561deb926332e7afc865b0bf4eb3b4bf",
+          "path": "products/claude-code/releases/2.1.356.md"
+        },
+        {
+          "hash": "476949272908e0d2257a08b20e0def4e35f7fc06cff0eb9abe2310a24be5afef",
+          "path": "products/claude-code/releases/2.1.357.md"
+        },
+        {
+          "hash": "92029df78f368d90860151a13356c0fbe411187bda68359d393e1a7c601dc09b",
+          "path": "products/claude-code/releases/2.1.358.md"
         },
         {
           "hash": "e7c9a4ce1b1ee0a8265da30dba67c75f658852ce713494795aa81fa3657d972d",
@@ -10790,6 +11490,10 @@
           "path": "products/cursor/releases/microsoft-teams.md"
         },
         {
+          "hash": "35fbb843ce01ee0681f6941b1ff13451cde0745c990d4fe5405c8af53baee25a",
+          "path": "products/cursor/releases/multiplayer-slack.md"
+        },
+        {
           "hash": "f2df916c8034fabe9cbd60320c24b87e71b9085257d30acd3231eff343e10c3c",
           "path": "products/cursor/releases/origin-app-marketplace.md"
         },
@@ -11402,6 +12106,258 @@
           "path": "products/github-copilot/releases/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga.md"
         },
         {
+          "hash": "e9992e4652692c4eae79eacba9e163cbb7d8a3c7048e98b06f1d206bf454843d",
+          "path": "products/github-copilot/releases/2026-12-07-github-copilot-in-visual-studio-november-update-2.md"
+        },
+        {
+          "hash": "3febfaf1e4d18b6abe507bfc48cf4e7508881e32a84514150d8d5a75c20dd07d",
+          "path": "products/github-copilot/releases/2026-12-08-dependabot-alerts-on-inactive-repos-on-github-com-move-to-cold-storage-ga.md"
+        },
+        {
+          "hash": "f4b425e864e7bd0a9bf598ab9391b6dd5d370827951caf29b682ad22b4d7a6cb",
+          "path": "products/github-copilot/releases/2026-12-08-dependabot-will-require-docker-v23-or-higher-ga.md"
+        },
+        {
+          "hash": "377f820ddbf110e246aa2ff5640fad23fe2f40ff0fc11c19a77fae2f5653a505",
+          "path": "products/github-copilot/releases/2026-12-08-manage-custom-pattern-dry-runs-via-rest-api.md"
+        },
+        {
+          "hash": "24d0234a10e7c67e13350afe1f8bf13d05c03e6e3cbe943f2d6233266f206232",
+          "path": "products/github-copilot/releases/2026-12-08-secret-scanning-adds-lightfield-cuts-google-false-positives-ga.md"
+        },
+        {
+          "hash": "35e77daf789f30eb4479e1bf5f29c063f13164e4481ea1337fca85a0c986ac08",
+          "path": "products/github-copilot/releases/2026-12-08-secret-scanning-alerts-for-github-actions-workflow-logs.md"
+        },
+        {
+          "hash": "108a78597adcf90ed886fcdac6bbd516d53f7e4fef0cddd234d5aeb4751f7766",
+          "path": "products/github-copilot/releases/2026-12-09-create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app.md"
+        },
+        {
+          "hash": "68d7a851f3d084487ed2b7681c8da31aa19b80229efb57362f1e8f4d4b2bf1c1",
+          "path": "products/github-copilot/releases/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga.md"
+        },
+        {
+          "hash": "20bdfe41099765a23f13355395a9d43ea1b09a0be51010f5661e1380e5cb935e",
+          "path": "products/github-copilot/releases/2026-12-10-github-desktop-4-0-account-aware-authorship-and-copilot-assisted-commits-ga-ga.md"
+        },
+        {
+          "hash": "4a6866c620fb98fde1ed37adc5f4e3778b9ef4f9766e8c4b380f51f53adf1006",
+          "path": "products/github-copilot/releases/2026-12-10-image-generation-in-copilot-ga.md"
+        },
+        {
+          "hash": "42809c4bf0c5cfb21a1762b047388dffc803e34b08c65a0d604def65e3f1de23",
+          "path": "products/github-copilot/releases/2026-12-10-issue-artifacts-ga.md"
+        },
+        {
+          "hash": "35e0d4b70c1b9ed12dfb89bdd1365c1a1b091c4240b1361726b223198094418d",
+          "path": "products/github-copilot/releases/2026-12-10-issue-statuses-and-repository-boards-public-preview-improvements-public-preview.md"
+        },
+        {
+          "hash": "83e3bc8a5e25ffa68b69743d127c71585b4423e1de09350bfa7db8e8cd35f195",
+          "path": "products/github-copilot/releases/2026-12-10-programmatic-tool-calling-in-github-copilot.md"
+        },
+        {
+          "hash": "571048a2e71f5c190b6fbea47b7c29374ab8186e74cf92ae0428166ce5f89bdc",
+          "path": "products/github-copilot/releases/2026-12-10-view-and-remove-organization-access-to-your-npm-packages.md"
+        },
+        {
+          "hash": "6bbca0c1459b2ab7b2437963afa6cdc3bef241af823cdb496759770b61e4ceb8",
+          "path": "products/github-copilot/releases/2026-12-11-gpt-6-3-astra-in-github-copilot.md"
+        },
+        {
+          "hash": "c4b656cd3b1ed4d6f6e6da3013f32650f764ac348be6d74c842c94b56c5bb4df",
+          "path": "products/github-copilot/releases/2026-12-11-two-fixes-to-copilot-usage-reporting-ga.md"
+        },
+        {
+          "hash": "0e210eaaf95a69d0c5c464a3881b759c962ceb457a100582b938d84a76264cf5",
+          "path": "products/github-copilot/releases/2026-12-12-decision-models-in-github-copilot-cli-and-sdk.md"
+        },
+        {
+          "hash": "7a68f0b2d9d1c230dbd2121687cd07868dcdea9d2ec27858e18f58aa54ac14d3",
+          "path": "products/github-copilot/releases/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga.md"
+        },
+        {
+          "hash": "3976925c71d214774001ba7124506ad979758f60c40c4ac9f9b9e21f61c98143",
+          "path": "products/github-copilot/releases/2026-12-14-package-firewall-now-supports-pypi-packages.md"
+        },
+        {
+          "hash": "a5b270a4052c9e7b543aadfc636d21a06df94733eb5ef111c5425f310056d840",
+          "path": "products/github-copilot/releases/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale.md"
+        },
+        {
+          "hash": "5dc603e73c717d8cc2c0ae9800b59365194abe225ba737d3ed4286c530a4d1d6",
+          "path": "products/github-copilot/releases/2026-12-15-copilot-automations-easier-sharing-and-new-tools.md"
+        },
+        {
+          "hash": "55b8b8df9ca919d69027673fd49ca097c3b738a8e4ee3ba94a153441de6aacff",
+          "path": "products/github-copilot/releases/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount.md"
+        },
+        {
+          "hash": "89ee1577c5da517f41e564e887d6ad80258893a0593464889b7d2f7ea5bdfe50",
+          "path": "products/github-copilot/releases/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option.md"
+        },
+        {
+          "hash": "62577bf6a2d889f1558894d36d839e381a62abae004e46f37336f8b577644f15",
+          "path": "products/github-copilot/releases/2026-12-15-github-copilot-models-deprecated-on-december-14-2026.md"
+        },
+        {
+          "hash": "b7122e035d3fdfa4fa90beddc69a1115eb4451b248865b69bb787013581f9bac",
+          "path": "products/github-copilot/releases/2026-12-15-github-enterprise-cloud-with-data-residency-in-brazil-is-generally-available.md"
+        },
+        {
+          "hash": "6310531600b6a9db5d5cc357253366d0be31d6d3c25fb2619de3efe69e33bacc",
+          "path": "products/github-copilot/releases/2026-12-15-github-enterprise-server-3-23-ga.md"
+        },
+        {
+          "hash": "358e76e206e10faa305142cb3a66380c6819310869fd545305041766e29f0e7d",
+          "path": "products/github-copilot/releases/2026-12-15-github-noodles-in-technical-preview.md"
+        },
+        {
+          "hash": "269e4bbe597ccbd1636c898b094a01b22afd5bfed780237dbc8de3780c8ea9d6",
+          "path": "products/github-copilot/releases/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot.md"
+        },
+        {
+          "hash": "3e5d6c59fdb463432a97d5e6aae8204a1478f098f55080f1d102cd9b8d7f23f4",
+          "path": "products/github-copilot/releases/2026-12-15-new-secret-scanning-alerts-for-datadog-and-siemens-ga.md"
+        },
+        {
+          "hash": "405dcc1d223eafdfeaffb9276d6438a152cc2b5211d35414c66f7ce287ac4b71",
+          "path": "products/github-copilot/releases/2026-12-15-new-ways-to-build-and-test-with-copilot-in-the-cloud.md"
+        },
+        {
+          "hash": "773bb8440dfe73541c76e69cd8412e84a41663ca8bae4de58da9a35b38c71798",
+          "path": "products/github-copilot/releases/2026-12-15-on-demand-secret-scanning-expands-to-vs-code-chat.md"
+        },
+        {
+          "hash": "8e045a915414b1381ff1364125e9d023fd086deb2deec53eed0cd5a94a899b09",
+          "path": "products/github-copilot/releases/2026-12-15-pull-request-artifacts-public-preview.md"
+        },
+        {
+          "hash": "22f82b195e2a68bac8325c4e33c12711743e8b263eda8b6d9e5e64577f9a8634",
+          "path": "products/github-copilot/releases/2026-12-15-trigger-version-updates-from-the-dependabot-api-ga.md"
+        },
+        {
+          "hash": "800b39dcb33155509378b46cf0e2291401e5313cfffa793d9bd3b4a28b2ad07b",
+          "path": "products/github-copilot/releases/2026-12-16-adding-new-github-enterprise-importer-gei-ip-ranges-to-support-gc-cus-02-traffic.md"
+        },
+        {
+          "hash": "cafa7e5226401f0af95cd1d69f7577e22c73582807b9c2c8374536906a70ba22",
+          "path": "products/github-copilot/releases/2026-12-16-assign-code-scanning-alerts-to-agentic-autofix-with-github-rest-api.md"
+        },
+        {
+          "hash": "3d4b60206af0b1355a0612c527e979813f5c2dbfdd21b7d42b99754cc63470ec",
+          "path": "products/github-copilot/releases/2026-12-16-code-scanning-automatic-triggers-for-full-repo-ai-scans-public-preview.md"
+        },
+        {
+          "hash": "42fac131f10d1a150b9ee1ea1e9b5465d3b866b009769dfeb375ec293f5cbba5",
+          "path": "products/github-copilot/releases/2026-12-16-enterprise-teams-now-support-up-to-15000-members.md"
+        },
+        {
+          "hash": "62f1c981c1fac9c3de2bbb225e86aa3f02af2116e04fc57edc6adc1c056a1428",
+          "path": "products/github-copilot/releases/2026-12-16-ghes-metered-license-apis-ga.md"
+        },
+        {
+          "hash": "12b89e1cc02aa1b9add3682a29acc5d021f2cfe1da32c0a7c582f0ce4107851f",
+          "path": "products/github-copilot/releases/2026-12-16-github-cli-expiring-tokens-by-default-for-new-logins-ga.md"
+        },
+        {
+          "hash": "bb84e9243601723d4bd19db3183f9d67c64eb612ff8045b5b699a55cb4e24a8a",
+          "path": "products/github-copilot/releases/2026-12-16-github-copilot-in-xcode-now-in-stable-ga.md"
+        },
+        {
+          "hash": "da150a937bd5da9fe2bd4fbdb0cfcaf1ecc0db78952885a95b20e505c382ef0d",
+          "path": "products/github-copilot/releases/2026-12-16-mcp-apps-in-ghcp-app-public-preview.md"
+        },
+        {
+          "hash": "5861bcef6b9c9533ff385f9e76a31ef58c31f8eaf2d869f7003224d003fbbb30",
+          "path": "products/github-copilot/releases/2026-12-17-billing-prerequisites-for-enabling-code-quality-ga.md"
+        },
+        {
+          "hash": "663891bac307da876b60ef783c7f73b9304807ea132cba04038bba775aab4a2a",
+          "path": "products/github-copilot/releases/2026-12-17-copilot-app-versions-now-available-in-the-usage-metrics-api-ga.md"
+        },
+        {
+          "hash": "2dfe145f633ec41427dcbc86b935d5a643f2229ec9a652cc7f3bebc7ebdaffeb",
+          "path": "products/github-copilot/releases/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics.md"
+        },
+        {
+          "hash": "9b324e7dbef59a6291bdccb7a1eb132362f8ed2a97d4296cc13a37b1c64d7a73",
+          "path": "products/github-copilot/releases/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server.md"
+        },
+        {
+          "hash": "3f84ad93f714b839241043e4e2e19fab9b6816ed2a2f78d5af34b1754b7efda4",
+          "path": "products/github-copilot/releases/2026-12-17-pull-request-overview-page-improvements-public-preview.md"
+        },
+        {
+          "hash": "78745824349e7d8127b57bdbb5062c7cc9c6c342c230b2e93feedf37ea79434a",
+          "path": "products/github-copilot/releases/2026-12-17-secret-risk-assessments-show-enterprise-public-leaks.md"
+        },
+        {
+          "hash": "74cc9d2346119d9eb6db48050403043dd6bd29090e81093e251159f887652064",
+          "path": "products/github-copilot/releases/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles.md"
+        },
+        {
+          "hash": "340618dfae7fcde84255db201a18e104bea34dc659837095437a561fa1cadd83",
+          "path": "products/github-copilot/releases/2026-12-18-ai-scan-support-for-cryptographic-strength-and-pqc-migration-alerts-public-previ.md"
+        },
+        {
+          "hash": "a9c5dbf44dae903ba5286b2fe7fcf8d3daeda4e9a75d76ba447b6ba4b613dd5c",
+          "path": "products/github-copilot/releases/2026-12-18-gemini-helium-in-github-copilot.md"
+        },
+        {
+          "hash": "155ae4b6ac6d73700e52f025d9835caf968ce65ac1a5e4e22220ac2a7f02bb7f",
+          "path": "products/github-copilot/releases/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials.md"
+        },
+        {
+          "hash": "fd0f7b318b71dbbee0c9a42fd546f56adbcac5bc944cdedee0c28af79faeaab1",
+          "path": "products/github-copilot/releases/2026-12-18-github-copilot-models-deprecated-on-december-18-2026.md"
+        },
+        {
+          "hash": "ebc0c95f1ace1d0ff17b124dae284ed8e40d1dcd0305d3281d6252bb64327eec",
+          "path": "products/github-copilot/releases/2026-12-18-standalone-policy-for-copilot-in-github-mobile-ga.md"
+        },
+        {
+          "hash": "6cfadc592c2c001a55beea0ab0f206e810f2082e56fb2707ea3885c2d265680a",
+          "path": "products/github-copilot/releases/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot.md"
+        },
+        {
+          "hash": "d35f61349a1514880484d6561413fc87dba773d1a44cf4372fddaecc50ddd2d8",
+          "path": "products/github-copilot/releases/2026-12-21-email-notification-fixes-on-github-com.md"
+        },
+        {
+          "hash": "9e7468c13c1a98a487afb95708ee4ad337855a4e9f4e3074087c638acbdc1c79",
+          "path": "products/github-copilot/releases/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot.md"
+        },
+        {
+          "hash": "71f4e29b666c9a9ffe60ba605c2135ce2cb8a5e7027bebb0353cdd3c7264a01d",
+          "path": "products/github-copilot/releases/2026-12-21-issue-timeline-preview-on-by-default-and-draft-issue-status.md"
+        },
+        {
+          "hash": "24f276a14b9e1da49c9655f493e006d3aa948ee88ded2d955725d0b7966162ae",
+          "path": "products/github-copilot/releases/2026-12-21-new-webhook-event-for-sarif-processing-completion.md"
+        },
+        {
+          "hash": "e0f20e8fe8d35e80bcb50ec6c273036a3dfb4831a224b6c5c7a5b48c345e41db",
+          "path": "products/github-copilot/releases/2026-12-22-public-monitoring-adds-alerts-for-generic-patterns.md"
+        },
+        {
+          "hash": "11da806bc961d6660dbef3053a2680c57a3834683660a9298f36696c48ac8d54",
+          "path": "products/github-copilot/releases/2026-12-22-secret-scanning-adds-a-detector-for-confluent.md"
+        },
+        {
+          "hash": "0465e6d7a3de39039567159acd665ec0d8bff8a4df168826cf2ea5ad6edc4ac8",
+          "path": "products/github-copilot/releases/2026-12-23-secret-scanning-adds-crowdstrike-and-godaddy-detectors.md"
+        },
+        {
+          "hash": "ebbc780724d1cc329de290f56cf474bbff79b1c4afada8b59f656b547c31fbdd",
+          "path": "products/github-copilot/releases/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains.md"
+        },
+        {
+          "hash": "a5c578b4758f39151c41a739fccd36ca747fcc99ff25a3c747819d4b9fb7d950",
+          "path": "products/github-copilot/releases/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors.md"
+        },
+        {
           "hash": "17365e21a1cde3168158212569dc27bb62cf06e3a331a143746a35326d810839",
           "path": "products/mcp-conformance/releases/0.1.10.md"
         },
@@ -11432,6 +12388,10 @@
         {
           "hash": "e3163bb869ef60b2843e0b22ac5d69ad1910be19b9d84a9e93a7ad9f0e0b7f58",
           "path": "products/mcp-conformance/releases/0.1.9.md"
+        },
+        {
+          "hash": "5806d2753825f5ddfb03a68777314b12e6328c861606704570a88a836b1b0465",
+          "path": "products/mcp-conformance/releases/0.2.0.md"
         },
         {
           "hash": "05c88d98a2d599158f087ba921219842df9ea4d9e5f7fd147664bb69fa5f8731",
@@ -11534,6 +12494,10 @@
           "path": "products/mcp-csharp-sdk/releases/2.4.1.md"
         },
         {
+          "hash": "8292040f3e62509133dc0361f47020b897ef0dd49cd14b60cfbb8e464f623960",
+          "path": "products/mcp-csharp-sdk/releases/2.5.0.md"
+        },
+        {
           "hash": "e1bb6296bfe2eda1c55d28b2b0578c4cf91d49c6b8a6cc2ab1775fe831796180",
           "path": "products/mcp-go-sdk/releases/1.3.0-pre.1.md"
         },
@@ -11610,6 +12574,10 @@
           "path": "products/mcp-go-sdk/releases/1.9.0.md"
         },
         {
+          "hash": "eef05213615cd793ebfafdefbf244af8cbab0d83d0b8ebd30ac2cf8363b77c1e",
+          "path": "products/mcp-go-sdk/releases/1.9.1.md"
+        },
+        {
           "hash": "ffade1772d53cd8c1e28f81cdfe9b79f509432f2454be15c95ea435c0d3dcb94",
           "path": "products/mcp-inspector/releases/0.19.0-hotfix.md"
         },
@@ -11642,6 +12610,10 @@
           "path": "products/mcp-inspector/releases/1.0.1.md"
         },
         {
+          "hash": "e2801b2f9b243f4a23de00864099b2cda515b18fd01729ffc1bc7a9d9a799321",
+          "path": "products/mcp-inspector/releases/1.0.10.md"
+        },
+        {
           "hash": "55c8484e1c7b563641e90576ddba029c767ed684a6f208e6ff4e3ca658730dd9",
           "path": "products/mcp-inspector/releases/1.0.2.md"
         },
@@ -11668,6 +12640,10 @@
         {
           "hash": "9c3564d6278e7c1bb39f6e875b42bc109e49604389cbce8c78d5e3346e1838b1",
           "path": "products/mcp-inspector/releases/1.0.8.md"
+        },
+        {
+          "hash": "8589bdd85bba1576d9329d213ecf627f297ad33120dbfc659c6498a745c97464",
+          "path": "products/mcp-inspector/releases/1.0.9.md"
         },
         {
           "hash": "87753e3f608804817a2695da4af8411d925c9417c0c2b3ec7f24cb3592dfb500",
@@ -11730,8 +12706,20 @@
           "path": "products/mcp-inspector/releases/2.18.0.md"
         },
         {
+          "hash": "50a389107ab22ed38dccc8f7d029c383f68f8809fa825806bfc2eaa16a5461aa",
+          "path": "products/mcp-inspector/releases/2.19.0.md"
+        },
+        {
           "hash": "91a09f24863e1bff36727ea5c8bb17d2d325acec4aeebee573436f1be59e0228",
           "path": "products/mcp-inspector/releases/2.2.0.md"
+        },
+        {
+          "hash": "f2dc28e99279db60b5165d11e9461383049638c97d78e273fe6d05f025c36af3",
+          "path": "products/mcp-inspector/releases/2.20.0.md"
+        },
+        {
+          "hash": "4b0d903a7f22e552cc3fbc4607b3d89542382b7cb4ef7c2adfe0694fb81553c3",
+          "path": "products/mcp-inspector/releases/2.21.0.md"
         },
         {
           "hash": "91bef67a89d5514ac1feff08cc4bca79cfde638d489362bf35f416642894cbee",
@@ -11792,6 +12780,10 @@
         {
           "hash": "3ac198c4f206e8c5afca582677171ab1cbe1a87de9bfeb2dab70f2ae6ef906ec",
           "path": "products/mcp-java-sdk/releases/0.18.5.md"
+        },
+        {
+          "hash": "8d361035d3103892347e93c12dfbc3638f780247cae6b0a3e2d0ecb70eeb45df",
+          "path": "products/mcp-java-sdk/releases/0.18.6.md"
         },
         {
           "hash": "f8712c8953d09e20d619f15103face0695240c0e05d52501ed52a728d7da8216",
@@ -11862,6 +12854,10 @@
           "path": "products/mcp-java-sdk/releases/2.1.0.md"
         },
         {
+          "hash": "38b54dfa0c7a01a33bbf668c309fbecdfd495bc23527c69fc9a47ba240c3f8ff",
+          "path": "products/mcp-java-sdk/releases/2.1.1.md"
+        },
+        {
           "hash": "44aeac48479fb1b2408b770752b68e72e1d7b50528241e166bba66ed0db0020d",
           "path": "products/mcp-java-sdk/releases/2.2.0-M1.md"
         },
@@ -11872,6 +12868,10 @@
         {
           "hash": "12baec4090606b047aceb656eb09f44107d06574e8fe59478210ca03a8ca51f3",
           "path": "products/mcp-java-sdk/releases/2.2.0.md"
+        },
+        {
+          "hash": "1e92e1b93838b81f84c2ed5506158349a0c56c9d2c90892c4d89ffe0b79810c9",
+          "path": "products/mcp-java-sdk/releases/2.2.1.md"
         },
         {
           "hash": "dfdd69f9973dd9ec9e9ead8fc81da074e555d86790bdf6c39b70806ac982348d",
@@ -11904,6 +12904,10 @@
         {
           "hash": "d09c22d1ba62eee89cc860aa44f21ffaa441e68f05b5075ad350949c1be86a14",
           "path": "products/mcp-kotlin-sdk/releases/0.16.0.md"
+        },
+        {
+          "hash": "4804a9204bed018beff9ed312e697a34826aee3d488cb6fe2eea720e96cabe42",
+          "path": "products/mcp-kotlin-sdk/releases/0.17.0.md"
         },
         {
           "hash": "d07827fbba9196907fe3a8d704a546c07f4b015671cc64c06579a611b143dbc0",
@@ -12042,7 +13046,15 @@
           "path": "products/mcp-python-sdk/releases/2.3.0.md"
         },
         {
-          "hash": "726099f68189741d96df29fee02576ddcfa9336a2bea57ba8ddc997b26350e92",
+          "hash": "4f69607c3b57a038ac77610695064fe35c51526182aead63c4bfcd67df84f5ad",
+          "path": "products/mcp-python-sdk/releases/2.4.0.md"
+        },
+        {
+          "hash": "f430323675517291f94637e391162c60bbbca1454d4f6902d8ed49d5c600801a",
+          "path": "products/mcp-python-sdk/releases/2.4.1.md"
+        },
+        {
+          "hash": "d89bb1870c64143a603537e15480bf8a9baee9124e71324efa08776d9cbc3e2a",
           "path": "products/mcp-registry-official/CATALOG.md"
         },
         {
@@ -12162,12 +13174,112 @@
           "path": "products/mcp-registry/releases/1.8.21.md"
         },
         {
+          "hash": "03b822dac3937f4ae3d7f124529ae02a41adf436c621f7b302be6812793cda5d",
+          "path": "products/mcp-registry/releases/1.8.22.md"
+        },
+        {
+          "hash": "6918ae650094b733c822236640b3344f3108bbcaad37881e7ff738d5cd44587e",
+          "path": "products/mcp-registry/releases/1.8.23.md"
+        },
+        {
+          "hash": "1398a29456c33a795f4f78a6f059d64ca3c0d8ec3b731bded2d925f972d39d35",
+          "path": "products/mcp-registry/releases/1.8.24.md"
+        },
+        {
+          "hash": "f05f218df4841913d49348f9ddcf800694d7a55e7622cee4909c745d232c0d1d",
+          "path": "products/mcp-registry/releases/1.8.25.md"
+        },
+        {
+          "hash": "9291bd856be7d77870722d8e4181a52d8d87775d109720efce57840538a3eb9a",
+          "path": "products/mcp-registry/releases/1.8.26.md"
+        },
+        {
+          "hash": "be56df370738622c6ce06ed453c00d884e0e2c59abde8d3a4b79116509b65fd8",
+          "path": "products/mcp-registry/releases/1.8.27.md"
+        },
+        {
+          "hash": "a726ecd9c2f74d20e9d38e3db088e044a4738b97500b994d2adddf471c32343d",
+          "path": "products/mcp-registry/releases/1.8.28.md"
+        },
+        {
+          "hash": "216da9c2d72f89d5890b2686f944681f3b474e788b9937825a5c21234d00620f",
+          "path": "products/mcp-registry/releases/1.8.29.md"
+        },
+        {
           "hash": "3b5f28d1d3c834e19fb9fcdf6decffa6ee86f7381abc36fb27827d6f62233cda",
           "path": "products/mcp-registry/releases/1.8.3.md"
         },
         {
+          "hash": "34109844b810f4929ccba35ae85d61374052857d622f819f680a32eb9f1bea8e",
+          "path": "products/mcp-registry/releases/1.8.30.md"
+        },
+        {
+          "hash": "a6c3b97825804375e113cbe8a9f1b8843c52f205ddd571c507047571454c3a6f",
+          "path": "products/mcp-registry/releases/1.8.31.md"
+        },
+        {
+          "hash": "4d5786f7f2ddccf7eb74da4330a69ea4f55ef00207d762ea1baddc4a393085bc",
+          "path": "products/mcp-registry/releases/1.8.32.md"
+        },
+        {
+          "hash": "2754bb0d5b517f6bcd8652011c867e588f8cec9c02f145ea5545bd334463e8d3",
+          "path": "products/mcp-registry/releases/1.8.33.md"
+        },
+        {
+          "hash": "833b6c5b7b971a96ee62cd0fe161f22bc6307267c43fe520c09964b7183915bb",
+          "path": "products/mcp-registry/releases/1.8.34.md"
+        },
+        {
+          "hash": "3d3d89ef7da9faa9eba52ee8a93fab6c68d4bd51a62ee962583f0711833125c2",
+          "path": "products/mcp-registry/releases/1.8.35.md"
+        },
+        {
+          "hash": "bafe791a8765235d945de5898db09407655a5d5dabf14df2dac39be2ccf4c9b3",
+          "path": "products/mcp-registry/releases/1.8.36.md"
+        },
+        {
+          "hash": "9f351327eb24b535bdf46c4767edf8ae880341a3f387e0e1ec615df4951e63a1",
+          "path": "products/mcp-registry/releases/1.8.37.md"
+        },
+        {
+          "hash": "3a55af790599dacdb3ca0cbc292108cd64de797adc5dc42f4543ea4e872358ae",
+          "path": "products/mcp-registry/releases/1.8.38.md"
+        },
+        {
+          "hash": "d6b22c59121d7bf439760dfc19b3a0db05741e9e77fd86eb29f49804a49b1133",
+          "path": "products/mcp-registry/releases/1.8.39.md"
+        },
+        {
           "hash": "9f3933cc95ef74d26471e94985875d30191a203a2e7cb9cf88dc3449d8e17e06",
           "path": "products/mcp-registry/releases/1.8.4.md"
+        },
+        {
+          "hash": "0794db8bfa643988b4bb66338762dd75e6c2b00b9e67750bde0e45f8a14dfa8f",
+          "path": "products/mcp-registry/releases/1.8.40.md"
+        },
+        {
+          "hash": "2281bdd6bd4f94dfc09ef142465c6add60909f7e58c0e14117760cabcdcb0bf0",
+          "path": "products/mcp-registry/releases/1.8.41.md"
+        },
+        {
+          "hash": "a6ac45c77fb3e655f9e0fb6063471d7e30261290efdb9775dfba2232b9eb90e2",
+          "path": "products/mcp-registry/releases/1.8.42.md"
+        },
+        {
+          "hash": "9527ca7f5ceb7cd870139674f4c37e2400d0d38ab5cfdfdd22f921111cf2a522",
+          "path": "products/mcp-registry/releases/1.8.43.md"
+        },
+        {
+          "hash": "8dc283df3ed7654e0c07fc2124bb657959571aa760e6966e2e836efa9a2b8038",
+          "path": "products/mcp-registry/releases/1.8.44.md"
+        },
+        {
+          "hash": "7e79073751379965a067ac278008b4af9ec94665cc9dc3b65f98a80ae79e8e0a",
+          "path": "products/mcp-registry/releases/1.8.45.md"
+        },
+        {
+          "hash": "5251a121df98721ab47fae4bef2dcca3a9f201fb1123cddcb49cbfd61c7f4250",
+          "path": "products/mcp-registry/releases/1.8.46.md"
         },
         {
           "hash": "5a381c659a4a1b82f415440b000fef72334c538ff822f21c5e9c330faac46e93",
@@ -12308,6 +13420,18 @@
         {
           "hash": "849bdb34133b5bdce27898c0eb6b348991d68776937dfcdf34860be12ecd117a",
           "path": "products/mcp-ruby-sdk/releases/1.13.0.md"
+        },
+        {
+          "hash": "d3c5e482fcb62412b0a7d160126d845c958ab220974144bbaa425d2f141572db",
+          "path": "products/mcp-ruby-sdk/releases/1.13.1.md"
+        },
+        {
+          "hash": "e74fb1979186d739f6c6a831f294242c0b7bff53499ec13e085f297f2509aadc",
+          "path": "products/mcp-ruby-sdk/releases/1.14.0.md"
+        },
+        {
+          "hash": "fa9e5aed77d5cb5e4b9a35f328d7a2c6dc5708c7158774b5fcee7d6e49794099",
+          "path": "products/mcp-ruby-sdk/releases/1.15.0.md"
         },
         {
           "hash": "de25537f8ee8e3c75d19220c2e21c6cdef5e4599fd2d4f9b6e932ba2442261e7",
@@ -12498,6 +13622,26 @@
           "path": "products/mcp-rust-sdk/releases/rmcp-macros-v3.12.1.md"
         },
         {
+          "hash": "ef85594c94c1f8cab10517a5749e3efe32422cd4305d1a7786e35a7775946e5e",
+          "path": "products/mcp-rust-sdk/releases/rmcp-macros-v3.13.0.md"
+        },
+        {
+          "hash": "a2d1d827273c01819d5b48fa5fcc877558151797f88596d5b5abcfed2b8789e3",
+          "path": "products/mcp-rust-sdk/releases/rmcp-macros-v3.14.0.md"
+        },
+        {
+          "hash": "0122b8f54b2168fc2e5ec9c399a91e739963ac055e283c070c0c056ca62b8a8f",
+          "path": "products/mcp-rust-sdk/releases/rmcp-macros-v3.15.0.md"
+        },
+        {
+          "hash": "46e20695dcdc28472189c4091e0de27468cd1840ac8b79232d2e3708689ded27",
+          "path": "products/mcp-rust-sdk/releases/rmcp-macros-v3.16.0.md"
+        },
+        {
+          "hash": "b5ab42e633cf0688d1365d1b991dce12b728d6b3c3b2045c4bf402ef17bfbfb3",
+          "path": "products/mcp-rust-sdk/releases/rmcp-macros-v3.17.0.md"
+        },
+        {
           "hash": "036807f21f469acba3b3f17e4acd9c2dc4ecbba8c0723cddabe427014a907609",
           "path": "products/mcp-rust-sdk/releases/rmcp-macros-v3.2.0.md"
         },
@@ -12678,6 +13822,26 @@
           "path": "products/mcp-rust-sdk/releases/rmcp-v3.12.1.md"
         },
         {
+          "hash": "adf3ca932520ec9f19b36d4ceb85a0ffe332f19bcbb8e2e40be4a0e0322333a1",
+          "path": "products/mcp-rust-sdk/releases/rmcp-v3.13.0.md"
+        },
+        {
+          "hash": "1cd9a05077b1b3c95f106b78257781b1ead7c7e378a2d601e025b7f81d3472f3",
+          "path": "products/mcp-rust-sdk/releases/rmcp-v3.14.0.md"
+        },
+        {
+          "hash": "a7dfe88a84abbed2744ac1b8aa3b3d8698d41f9ca185ae08c75f1cccc06e20ba",
+          "path": "products/mcp-rust-sdk/releases/rmcp-v3.15.0.md"
+        },
+        {
+          "hash": "2dc1015eb5812c8740d1ef41e84a5943d988eaf2ad870bb29db1a4f86902ace0",
+          "path": "products/mcp-rust-sdk/releases/rmcp-v3.16.0.md"
+        },
+        {
+          "hash": "4a58ce575f3603a22430f3b324fa2bb40dcfc444a35d7d268a89e87e854b8f6c",
+          "path": "products/mcp-rust-sdk/releases/rmcp-v3.17.0.md"
+        },
+        {
           "hash": "3dab33e0121b40253da2396e2b6bb5102c71ec9a419160f0203c9e35ddc7cb62",
           "path": "products/mcp-rust-sdk/releases/rmcp-v3.2.0.md"
         },
@@ -12738,6 +13902,18 @@
           "path": "products/mcp-swift-sdk/releases/0.12.1.md"
         },
         {
+          "hash": "21fb0f4f030ec40165bc2bcd785f6765cc9b43e8004f94cd16b4ecea691735dd",
+          "path": "products/mcp-swift-sdk/releases/1.0.0-rc.1.md"
+        },
+        {
+          "hash": "5742b0f59f497ed43dea9d05b077b2a843702c4252c17b6e2385b37b7501ced7",
+          "path": "products/mcp-swift-sdk/releases/1.0.0-rc.2.md"
+        },
+        {
+          "hash": "5f6858a06818d9c64a5d3a6de90fbd0790700d3c7df1c6dbed7997bba5060347",
+          "path": "products/mcp-swift-sdk/releases/1.0.0.md"
+        },
+        {
           "hash": "21d28c7bc5619d869d237f657552e3340d9f5bc76d4eb5be91a78dc9fff646cd",
           "path": "products/mcp-typescript-sdk/releases/1.25.2.md"
         },
@@ -12790,6 +13966,10 @@
           "path": "products/mcp-typescript-sdk/releases/1.32.2.md"
         },
         {
+          "hash": "bed5dcf0fd06c5bd7d57b632d8a32579636abb1791eeb16836157a1cb895bfa9",
+          "path": "products/mcp-typescript-sdk/releases/1.32.3.md"
+        },
+        {
           "hash": "0efb1cc73c51ad20cb5c08322b2cb4aa61952e952930f393e3cc7d805306554c",
           "path": "products/mcp-typescript-sdk/releases/2.0.0-beta.1.md"
         },
@@ -12808,6 +13988,14 @@
         {
           "hash": "bd932d18f2c712470a0e92a02b36c0134287612f6dfec37585453da537dcd91a",
           "path": "products/mcp-typescript-sdk/releases/2.4.0.md"
+        },
+        {
+          "hash": "c0b6d5d143092f50cc8bfb817e6ff7ff90aa5f8dc5922c3d2b52d045637c76ab",
+          "path": "products/mcp-typescript-sdk/releases/2.5.0.md"
+        },
+        {
+          "hash": "709001b8f829e33b702980a35b384aad79b1f4c8c144eb07e425982d0106a09b",
+          "path": "products/mcp-typescript-sdk/releases/2.6.0.md"
         },
         {
           "hash": "1ff651ed1e454b54908e26c3c91398059a10fab679b4d0503f560a26f3921548",
@@ -12866,6 +14054,14 @@
           "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-client-2.4.0.md"
         },
         {
+          "hash": "2affcd73e7b68bd30f3a6d50f80718f4169cf2b77430328b89e16aa1302c41d7",
+          "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-client-2.5.0.md"
+        },
+        {
+          "hash": "543f0023005c1a8f4da94dda44495606da6958368620267bbb7d3610494f56e0",
+          "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-client-2.6.0.md"
+        },
+        {
           "hash": "b83e2efa019ba3222273596d77f555efaa5e7286d10f2f12bf1b9b71e64d5630",
           "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-codemod-2.0.0-alpha.2.md"
         },
@@ -12912,6 +14108,14 @@
         {
           "hash": "48f7878accea5d97f8f82e6af62de09250f708f8d7d9daa48c924319848ba67d",
           "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-codemod-2.4.0.md"
+        },
+        {
+          "hash": "1cbf09f6d16a9f0460587c5dfd0b6d36ee466ebfb68712c5175f8ceaca7450f7",
+          "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-codemod-2.5.0.md"
+        },
+        {
+          "hash": "fe67fea8ef8f5b46c0af7f827efb3990c593f1df038362a517cc403123e31832",
+          "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-codemod-2.6.0.md"
         },
         {
           "hash": "1416679033a495d2708c97d875b7fbaf03c1d97ad1b73c06b3025ff39ccdd153",
@@ -12962,6 +14166,14 @@
           "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-core-2.4.0.md"
         },
         {
+          "hash": "196366d6cd5d7d90940470f4c04ef38aa2413a992b057f573243238699fc3403",
+          "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-core-2.5.0.md"
+        },
+        {
+          "hash": "0b083c6c62c45968557f43c12b275000f28c4e30eb0ce06453b2008f81d7cc16",
+          "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-core-2.6.0.md"
+        },
+        {
           "hash": "1a95ab75ee4b55598b2937f67dbc1e603b440ade08ddc7a6d247daf550826e89",
           "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-express-2.0.0-alpha.1.md"
         },
@@ -13004,6 +14216,10 @@
         {
           "hash": "a597dd670057ba632ea8bd8de15f61e662c990ab558be7d689fdc95cd6985019",
           "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-express-2.0.2.md"
+        },
+        {
+          "hash": "63f9f72452782f42c436f9d348cdd76a32503916d40097cc805a6a1a8c201691",
+          "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-express-2.0.3.md"
         },
         {
           "hash": "c4f99495699637b44cfc4b64655ffa2c0a734c151268edc65178a273121eca2b",
@@ -13138,6 +14354,10 @@
           "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-node-2.1.2.md"
         },
         {
+          "hash": "5384c15488b3fd524a0b7eb57afe0a1982321f2000318d691784bf663f3161d0",
+          "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-node-2.1.3.md"
+        },
+        {
           "hash": "fab43d9577e155086b3e55d3f57a0c5265b25773aaf06c49bfbe3bf0e4f50626",
           "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-server-2.0.0-alpha.1.md"
         },
@@ -13194,6 +14414,14 @@
           "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-server-2.4.0.md"
         },
         {
+          "hash": "727a9aa99d3d574f031480f6ba867f2317345b9946dabacae4c8b6aedc4d765b",
+          "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-server-2.5.0.md"
+        },
+        {
+          "hash": "6a8ebeff4beee5da06bf2afa8df3883204838b14ef102bfd5d8090c138d43668",
+          "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-server-2.6.0.md"
+        },
+        {
           "hash": "e5e10704024a1be48a1636defa1b982bd925475f6e2825ce97e81d67a7ddbe99",
           "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-server-legacy-2.0.0-alpha.3.md"
         },
@@ -13240,6 +14468,14 @@
         {
           "hash": "eb6534906bc405a252e326869f5ac8c18d95d2de0a199372e0692170ddd5e279",
           "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-server-legacy-2.4.0.md"
+        },
+        {
+          "hash": "a0a58f4467eb012a5ca3a3636107507d9701efae5e7f6fac0fcf952487ed525f",
+          "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-server-legacy-2.5.0.md"
+        },
+        {
+          "hash": "2fe63323f9aab597a4c70a6b29ac4141bf856c7fa33d73ca6c6af8766cc037bb",
+          "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-server-legacy-2.6.0.md"
         },
         {
           "hash": "1e4cbdcf5a36692a93ccc6d8a69378a64bee4eb2ec625f081e5bab6cc180fb24",
@@ -13737,7 +14973,7 @@
           "path": ".polyglot-pins.json"
         },
         {
-          "hash": "b58c785e79b22b58f2c7c481617e54127ea3796e6027f1d52f94f2c245a92f86",
+          "hash": "45dc57fc80d86e3dbaf501b3eae809ef734b47c57d0f2447857558f7dfd3f99d",
           "path": "CHANGELOG.md"
         },
         {
@@ -13745,7 +14981,7 @@
           "path": "CONTRIBUTING.md"
         },
         {
-          "hash": "00b8110a4f4ba7824bf5bdd84984254da974760660815fe9786d6ef27d468331",
+          "hash": "1d4a5f6e7167b877d9deea3f6a9d7849fe90fe6dabbea29c3c5a2cde6b5de099",
           "path": "LATEST.txt"
         },
         {
@@ -13753,7 +14989,7 @@
           "path": "LICENSE"
         },
         {
-          "hash": "4081db8a4f8ffb00a75963cdf1632d34a8a1f3ed0227d98893ba2f24cd1b36e4",
+          "hash": "820ae0701909d96be0dd996ed88fd6f313485a16a81e552cf6cbdc6b836dcb7a",
           "path": "PRODUCTS.txt"
         },
         {
@@ -13777,7 +15013,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "4a9740297a20750cbd42994713899ad3ab037b4ac2c3bbc0a75a1ead12a17902",
+          "hash": "86304f9515f0eda95bbf655b81370292da7f68cade8b45189bdf277d0f8f96a0",
           "path": "README.md"
         },
         {
@@ -13821,11 +15057,15 @@
           "path": "model-families.yaml"
         },
         {
-          "hash": "d26e64a56939001479b4a70298eabdbe77f539b101e708e5b1c0e09a6c50a9a7",
+          "hash": "641c11d45592f7b5fd0d0b55ea76bae3223b6835d4370e80af9ecceed365c353",
           "path": "package.json"
         },
         {
-          "hash": "bff114ba1e54bd4946e3a88ba4a739f7ced7c3e2ab9152609dab950b21dfb3ba",
+          "hash": "d9d820fa9b9ba8f7859268c87d8b5f8b6e2a4fc7e17ee6c844fe832d620da621",
+          "path": "patches/domutils@4.1.2.patch"
+        },
+        {
+          "hash": "b2b0084c830f510cfa221121ee02d06eb36295b02b319907cb8dc7c8994e6195",
           "path": "pnpm-lock.yaml"
         },
         {
@@ -13890,7 +15130,8 @@
         }
       ],
       "globs": [
-        "*"
+        "*",
+        "patches/**"
       ],
       "importConfidence": "full",
       "name": "root",
@@ -26340,8 +27581,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "2d00d3bee0aef4a635000943531450e901907e9b",
-    "tracked": 3611
+    "commit": "9f87cd4f94e8622e7db40f1b440ed409222e1837",
+    "tracked": 3921
   },
   "landings": [
     {
@@ -26959,7 +28200,7 @@
       "path": "package.json",
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "2.2.2"
+      "version": "2.2.3"
     },
     {
       "name": "site",
@@ -27234,7 +28475,7 @@
       "name": "@mcptoolshop/claude-synergy",
       "purl": "pkg:npm/%40mcptoolshop/claude-synergy",
       "repository": "https://github.com/mcp-tool-shop-org/claude-synergy",
-      "version": "2.2.2"
+      "version": "2.2.3"
     }
   ],
   "submodules": [],

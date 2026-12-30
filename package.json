@@ -59,8 +59,13 @@
       "esbuild"
     ],
     "overrides": {
+      "domutils@<4.1.0": "4.1.2",
       "esbuild": ">=0.28.1",
+      "parse5@<8.1.1": "^8.1.1",
       "vite": ">=6.4.4"
+    },
+    "patchedDependencies": {
+      "domutils@4.1.2": "patches/domutils@4.1.2.patch"
     }
   },
   "files": [

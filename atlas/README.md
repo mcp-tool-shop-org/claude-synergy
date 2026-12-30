@@ -1,20 +1,14 @@
 # claude-synergy: how it works
 
-Mapped at 2026-12-08 from commit 2d00d3b by Atlas 1.28.0.
+Mapped at 2026-12-30 from commit 9f87cd4 by Atlas 1.28.0.
 
 ## What this is
 
-10 parts, mostly Markdown (3157 files); code in TypeScript (97), JavaScript (10), HTML (3), CSS (2), Python (2), Astro (1) and shell (1). Work enters through 8 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.
+10 parts, mostly Markdown (3466 files); code in TypeScript (97), JavaScript (10), HTML (3), CSS (2), Python (2), Astro (1) and shell (1). Work enters through 8 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.
 
-## What changed since 2026-12-05 (92abd93)
+## What changed since 2026-12-08 (2d00d3b)
 
-- Deploy site to GitHub Pages now also starts on a pull request to main touching 2 paths.
-- Release now also runs test/fuzz/.
-- Release now also checks src/.
-- And 5 more changes to doors.
-- CHANGELOG.md is now read by .github/workflows/release.yml.
-- pnpm-lock.yaml is now also read by test/fuzz/invariants.fuzz.test.ts.
-- 95 files added and 19 changed content, across 5 parts.
+Nothing structural changed since 2026-12-08; 310 files added and 7 changed content.
 
 ## What comes in
 
