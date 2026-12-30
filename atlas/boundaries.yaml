@@ -19,6 +19,7 @@ boundaries:
   - name: root
     globs:
       - "*"
+      - patches/**
     role: config
   - name: scripts
     globs:

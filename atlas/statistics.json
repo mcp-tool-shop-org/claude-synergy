@@ -166,7 +166,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "test",
-      "qualifyingSourceCommits": 9,
+      "qualifyingSourceCommits": 10,
       "rebaseline": null
     }
   ],
@@ -174,18 +174,18 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 2,
-        "lines": 18,
+        "commits": 3,
+        "lines": 34,
         "path": ".github/dependabot.yml"
       },
       {
-        "commits": 3,
-        "lines": 48,
+        "commits": 4,
+        "lines": 52,
         "path": ".github/workflows/pages.yml"
       },
       {
-        "commits": 4,
-        "lines": 47,
+        "commits": 5,
+        "lines": 288,
         "path": ".github/workflows/release.yml"
       },
       {
@@ -195,12 +195,12 @@
       },
       {
         "commits": 14,
-        "lines": 361,
+        "lines": 363,
         "path": ".github/workflows/sync.yml"
       },
       {
-        "commits": 14,
-        "lines": 238,
+        "commits": 15,
+        "lines": 255,
         "path": ".github/workflows/test.yml"
       },
       {
@@ -209,23 +209,23 @@
         "path": ".polyglot-pins.json"
       },
       {
-        "commits": 10,
-        "lines": 115,
+        "commits": 11,
+        "lines": 122,
         "path": "CHANGELOG.md"
       },
       {
-        "commits": 2,
-        "lines": 16,
+        "commits": 3,
+        "lines": 21,
         "path": "CONTRIBUTING.md"
       },
       {
-        "commits": 5,
-        "lines": 262,
+        "commits": 6,
+        "lines": 362,
         "path": "LATEST.txt"
       },
       {
-        "commits": 5,
-        "lines": 144,
+        "commits": 6,
+        "lines": 198,
         "path": "PRODUCTS.txt"
       },
       {
@@ -254,8 +254,8 @@
         "path": "README.ja.md"
       },
       {
-        "commits": 8,
-        "lines": 86,
+        "commits": 10,
+        "lines": 88,
         "path": "README.md"
       },
       {
@@ -269,8 +269,8 @@
         "path": "README.zh.md"
       },
       {
-        "commits": 2,
-        "lines": 8,
+        "commits": 3,
+        "lines": 22,
         "path": "SECURITY.md"
       },
       {
@@ -279,8 +279,8 @@
         "path": "SHIP_GATE.md"
       },
       {
-        "commits": 12,
-        "lines": 519,
+        "commits": 13,
+        "lines": 562,
         "path": "atlas/README.md"
       },
       {
@@ -289,18 +289,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 12,
-        "lines": 2088,
+        "commits": 13,
+        "lines": 2220,
         "path": "atlas/page.json"
       },
       {
-        "commits": 12,
-        "lines": 49094,
+        "commits": 13,
+        "lines": 49696,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 12,
-        "lines": 52867,
+        "commits": 13,
+        "lines": 53994,
         "path": "atlas/structure.json"
       },
       {
@@ -404,13 +404,18 @@
         "path": "model-families.yaml"
       },
       {
-        "commits": 16,
-        "lines": 75,
+        "commits": 19,
+        "lines": 84,
         "path": "package.json"
       },
       {
-        "commits": 12,
-        "lines": 4343,
+        "commits": 1,
+        "lines": 9,
+        "path": "patches/domutils@4.1.2.patch"
+      },
+      {
+        "commits": 14,
+        "lines": 4736,
         "path": "pnpm-lock.yaml"
       },
       {
@@ -845,8 +850,48 @@
       },
       {
         "commits": 1,
+        "lines": 87,
+        "path": "products/anthropic-cli/releases/2.17.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 52,
+        "path": "products/anthropic-cli/releases/2.18.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 34,
+        "path": "products/anthropic-cli/releases/2.19.0.md"
+      },
+      {
+        "commits": 1,
         "lines": 30,
         "path": "products/anthropic-cli/releases/2.2.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 52,
+        "path": "products/anthropic-cli/releases/2.20.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": "products/anthropic-cli/releases/2.21.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 48,
+        "path": "products/anthropic-cli/releases/2.22.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": "products/anthropic-cli/releases/2.23.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 36,
+        "path": "products/anthropic-cli/releases/2.24.0.md"
       },
       {
         "commits": 1,
@@ -897,6 +942,11 @@
         "commits": 1,
         "lines": 39,
         "path": "products/anthropic-cli/releases/sandboxes-v0.1.1.md"
+      },
+      {
+        "commits": 1,
+        "lines": 30,
+        "path": "products/anthropic-cli/releases/sandboxes-v0.1.2.md"
       },
       {
         "commits": 1,
@@ -1175,6 +1225,16 @@
       },
       {
         "commits": 1,
+        "lines": 73,
+        "path": "products/anthropic-sdk-csharp/releases/Anthropic-13.18.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 81,
+        "path": "products/anthropic-sdk-csharp/releases/Anthropic-13.19.0.md"
+      },
+      {
+        "commits": 1,
         "lines": 23,
         "path": "products/anthropic-sdk-csharp/releases/Anthropic-13.2.0.md"
       },
@@ -1182,6 +1242,36 @@
         "commits": 1,
         "lines": 13,
         "path": "products/anthropic-sdk-csharp/releases/Anthropic-13.2.1.md"
+      },
+      {
+        "commits": 1,
+        "lines": 61,
+        "path": "products/anthropic-sdk-csharp/releases/Anthropic-13.20.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 93,
+        "path": "products/anthropic-sdk-csharp/releases/Anthropic-13.21.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 46,
+        "path": "products/anthropic-sdk-csharp/releases/Anthropic-13.22.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 53,
+        "path": "products/anthropic-sdk-csharp/releases/Anthropic-13.23.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 24,
+        "path": "products/anthropic-sdk-csharp/releases/Anthropic-13.24.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 66,
+        "path": "products/anthropic-sdk-csharp/releases/Anthropic-13.25.0.md"
       },
       {
         "commits": 1,
@@ -1262,6 +1352,26 @@
         "commits": 1,
         "lines": 13,
         "path": "products/anthropic-sdk-csharp/releases/Aws-1.0.2.md"
+      },
+      {
+        "commits": 1,
+        "lines": 15,
+        "path": "products/anthropic-sdk-csharp/releases/Aws-1.0.3.md"
+      },
+      {
+        "commits": 1,
+        "lines": 15,
+        "path": "products/anthropic-sdk-csharp/releases/Aws-1.0.4.md"
+      },
+      {
+        "commits": 1,
+        "lines": 15,
+        "path": "products/anthropic-sdk-csharp/releases/Aws-1.0.5.md"
+      },
+      {
+        "commits": 1,
+        "lines": 13,
+        "path": "products/anthropic-sdk-csharp/releases/Aws-1.0.6.md"
       },
       {
         "commits": 1,
@@ -1395,6 +1505,41 @@
       },
       {
         "commits": 1,
+        "lines": 15,
+        "path": "products/anthropic-sdk-csharp/releases/Bedrock-1.1.1.md"
+      },
+      {
+        "commits": 1,
+        "lines": 24,
+        "path": "products/anthropic-sdk-csharp/releases/Bedrock-1.1.2.md"
+      },
+      {
+        "commits": 1,
+        "lines": 19,
+        "path": "products/anthropic-sdk-csharp/releases/Bedrock-1.1.3.md"
+      },
+      {
+        "commits": 1,
+        "lines": 13,
+        "path": "products/anthropic-sdk-csharp/releases/Bedrock-1.1.4.md"
+      },
+      {
+        "commits": 1,
+        "lines": 18,
+        "path": "products/anthropic-sdk-csharp/releases/Bedrock-1.2.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 13,
+        "path": "products/anthropic-sdk-csharp/releases/Bedrock-1.2.1.md"
+      },
+      {
+        "commits": 1,
+        "lines": 13,
+        "path": "products/anthropic-sdk-csharp/releases/Bedrock-1.2.2.md"
+      },
+      {
+        "commits": 1,
         "lines": 18,
         "path": "products/anthropic-sdk-csharp/releases/Foundry-0.7.0.md"
       },
@@ -1412,6 +1557,16 @@
         "commits": 1,
         "lines": 17,
         "path": "products/anthropic-sdk-csharp/releases/Foundry-1.0.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 15,
+        "path": "products/anthropic-sdk-csharp/releases/Foundry-1.0.1.md"
+      },
+      {
+        "commits": 1,
+        "lines": 15,
+        "path": "products/anthropic-sdk-csharp/releases/Foundry-1.0.2.md"
       },
       {
         "commits": 1,
@@ -1437,6 +1592,36 @@
         "commits": 1,
         "lines": 13,
         "path": "products/anthropic-sdk-csharp/releases/GoogleCloud-1.0.2.md"
+      },
+      {
+        "commits": 1,
+        "lines": 15,
+        "path": "products/anthropic-sdk-csharp/releases/GoogleCloud-1.0.3.md"
+      },
+      {
+        "commits": 1,
+        "lines": 13,
+        "path": "products/anthropic-sdk-csharp/releases/GoogleCloud-1.0.4.md"
+      },
+      {
+        "commits": 1,
+        "lines": 15,
+        "path": "products/anthropic-sdk-csharp/releases/GoogleCloud-1.0.5.md"
+      },
+      {
+        "commits": 1,
+        "lines": 13,
+        "path": "products/anthropic-sdk-csharp/releases/GoogleCloud-1.0.6.md"
+      },
+      {
+        "commits": 1,
+        "lines": 15,
+        "path": "products/anthropic-sdk-csharp/releases/Mcp-1.0.1.md"
+      },
+      {
+        "commits": 1,
+        "lines": 15,
+        "path": "products/anthropic-sdk-csharp/releases/Mcp-1.0.2.md"
       },
       {
         "commits": 1,
@@ -1492,6 +1677,36 @@
         "commits": 1,
         "lines": 13,
         "path": "products/anthropic-sdk-csharp/releases/Vertex-1.0.4.md"
+      },
+      {
+        "commits": 1,
+        "lines": 15,
+        "path": "products/anthropic-sdk-csharp/releases/Vertex-1.0.5.md"
+      },
+      {
+        "commits": 1,
+        "lines": 15,
+        "path": "products/anthropic-sdk-csharp/releases/Vertex-1.0.6.md"
+      },
+      {
+        "commits": 1,
+        "lines": 15,
+        "path": "products/anthropic-sdk-csharp/releases/Vertex-1.0.7.md"
+      },
+      {
+        "commits": 1,
+        "lines": 13,
+        "path": "products/anthropic-sdk-csharp/releases/Vertex-1.1.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 13,
+        "path": "products/anthropic-sdk-csharp/releases/Vertex-1.1.1.md"
+      },
+      {
+        "commits": 1,
+        "lines": 13,
+        "path": "products/anthropic-sdk-csharp/releases/Vertex-1.1.2.md"
       },
       {
         "commits": 1,
@@ -1785,8 +2000,53 @@
       },
       {
         "commits": 1,
+        "lines": 89,
+        "path": "products/anthropic-sdk-go/releases/2.19.0.md"
+      },
+      {
+        "commits": 1,
         "lines": 28,
         "path": "products/anthropic-sdk-go/releases/2.2.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 57,
+        "path": "products/anthropic-sdk-go/releases/2.20.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 55,
+        "path": "products/anthropic-sdk-go/releases/2.21.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 76,
+        "path": "products/anthropic-sdk-go/releases/2.22.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 51,
+        "path": "products/anthropic-sdk-go/releases/2.23.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 32,
+        "path": "products/anthropic-sdk-go/releases/2.24.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 78,
+        "path": "products/anthropic-sdk-go/releases/2.25.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 34,
+        "path": "products/anthropic-sdk-go/releases/2.26.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 40,
+        "path": "products/anthropic-sdk-go/releases/2.27.0.md"
       },
       {
         "commits": 1,
@@ -2110,8 +2370,58 @@
       },
       {
         "commits": 1,
+        "lines": 80,
+        "path": "products/anthropic-sdk-java/releases/3.18.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 82,
+        "path": "products/anthropic-sdk-java/releases/3.19.0.md"
+      },
+      {
+        "commits": 1,
         "lines": 32,
         "path": "products/anthropic-sdk-java/releases/3.2.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 50,
+        "path": "products/anthropic-sdk-java/releases/3.20.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 19,
+        "path": "products/anthropic-sdk-java/releases/3.21.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 67,
+        "path": "products/anthropic-sdk-java/releases/3.22.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 51,
+        "path": "products/anthropic-sdk-java/releases/3.23.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 45,
+        "path": "products/anthropic-sdk-java/releases/3.24.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 39,
+        "path": "products/anthropic-sdk-java/releases/3.25.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 29,
+        "path": "products/anthropic-sdk-java/releases/3.26.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 50,
+        "path": "products/anthropic-sdk-java/releases/3.27.0.md"
       },
       {
         "commits": 1,
@@ -2405,8 +2715,48 @@
       },
       {
         "commits": 1,
+        "lines": 70,
+        "path": "products/anthropic-sdk-php/releases/1.18.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 60,
+        "path": "products/anthropic-sdk-php/releases/1.19.0.md"
+      },
+      {
+        "commits": 1,
         "lines": 31,
         "path": "products/anthropic-sdk-php/releases/1.2.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 55,
+        "path": "products/anthropic-sdk-php/releases/1.20.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 83,
+        "path": "products/anthropic-sdk-php/releases/1.21.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 45,
+        "path": "products/anthropic-sdk-php/releases/1.22.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 54,
+        "path": "products/anthropic-sdk-php/releases/1.23.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 30,
+        "path": "products/anthropic-sdk-php/releases/1.24.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 43,
+        "path": "products/anthropic-sdk-php/releases/1.25.0.md"
       },
       {
         "commits": 1,
@@ -2740,8 +3090,48 @@
       },
       {
         "commits": 1,
+        "lines": 103,
+        "path": "products/anthropic-sdk-python/releases/2.18.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 66,
+        "path": "products/anthropic-sdk-python/releases/2.19.0.md"
+      },
+      {
+        "commits": 1,
         "lines": 32,
         "path": "products/anthropic-sdk-python/releases/2.2.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 42,
+        "path": "products/anthropic-sdk-python/releases/2.20.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 97,
+        "path": "products/anthropic-sdk-python/releases/2.21.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 52,
+        "path": "products/anthropic-sdk-python/releases/2.22.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 85,
+        "path": "products/anthropic-sdk-python/releases/2.23.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 30,
+        "path": "products/anthropic-sdk-python/releases/2.24.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 46,
+        "path": "products/anthropic-sdk-python/releases/2.25.0.md"
       },
       {
         "commits": 1,
@@ -3050,8 +3440,48 @@
       },
       {
         "commits": 1,
+        "lines": 70,
+        "path": "products/anthropic-sdk-ruby/releases/2.18.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 58,
+        "path": "products/anthropic-sdk-ruby/releases/2.19.0.md"
+      },
+      {
+        "commits": 1,
         "lines": 30,
         "path": "products/anthropic-sdk-ruby/releases/2.2.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 43,
+        "path": "products/anthropic-sdk-ruby/releases/2.20.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 80,
+        "path": "products/anthropic-sdk-ruby/releases/2.21.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 46,
+        "path": "products/anthropic-sdk-ruby/releases/2.22.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 67,
+        "path": "products/anthropic-sdk-ruby/releases/2.23.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 29,
+        "path": "products/anthropic-sdk-ruby/releases/2.24.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 47,
+        "path": "products/anthropic-sdk-ruby/releases/2.25.0.md"
       },
       {
         "commits": 1,
@@ -3230,6 +3660,26 @@
       },
       {
         "commits": 1,
+        "lines": 13,
+        "path": "products/anthropic-sdk-typescript/releases/aws-sdk-1.2.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 13,
+        "path": "products/anthropic-sdk-typescript/releases/aws-sdk-1.2.1.md"
+      },
+      {
+        "commits": 1,
+        "lines": 24,
+        "path": "products/anthropic-sdk-typescript/releases/aws-sdk-1.2.2.md"
+      },
+      {
+        "commits": 1,
+        "lines": 13,
+        "path": "products/anthropic-sdk-typescript/releases/aws-sdk-1.2.3.md"
+      },
+      {
+        "commits": 1,
         "lines": 18,
         "path": "products/anthropic-sdk-typescript/releases/bedrock-sdk-0.30.0.md"
       },
@@ -3392,6 +3842,31 @@
         "commits": 1,
         "lines": 13,
         "path": "products/anthropic-sdk-typescript/releases/bedrock-sdk-1.2.1.md"
+      },
+      {
+        "commits": 1,
+        "lines": 13,
+        "path": "products/anthropic-sdk-typescript/releases/bedrock-sdk-1.3.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 13,
+        "path": "products/anthropic-sdk-typescript/releases/bedrock-sdk-1.3.1.md"
+      },
+      {
+        "commits": 1,
+        "lines": 28,
+        "path": "products/anthropic-sdk-typescript/releases/bedrock-sdk-1.4.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 13,
+        "path": "products/anthropic-sdk-typescript/releases/bedrock-sdk-1.4.1.md"
+      },
+      {
+        "commits": 1,
+        "lines": 13,
+        "path": "products/anthropic-sdk-typescript/releases/bedrock-sdk-1.4.2.md"
       },
       {
         "commits": 1,
@@ -3640,6 +4115,26 @@
       },
       {
         "commits": 1,
+        "lines": 13,
+        "path": "products/anthropic-sdk-typescript/releases/foundry-sdk-1.2.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 20,
+        "path": "products/anthropic-sdk-typescript/releases/foundry-sdk-1.2.1.md"
+      },
+      {
+        "commits": 1,
+        "lines": 14,
+        "path": "products/anthropic-sdk-typescript/releases/foundry-sdk-1.2.2.md"
+      },
+      {
+        "commits": 1,
+        "lines": 18,
+        "path": "products/anthropic-sdk-typescript/releases/foundry-sdk-1.2.3.md"
+      },
+      {
+        "commits": 1,
         "lines": 17,
         "path": "products/anthropic-sdk-typescript/releases/google-cloud-sdk-0.0.10.md"
       },
@@ -3727,6 +4222,26 @@
         "commits": 1,
         "lines": 13,
         "path": "products/anthropic-sdk-typescript/releases/google-cloud-sdk-1.1.4.md"
+      },
+      {
+        "commits": 1,
+        "lines": 17,
+        "path": "products/anthropic-sdk-typescript/releases/google-cloud-sdk-1.1.5.md"
+      },
+      {
+        "commits": 1,
+        "lines": 18,
+        "path": "products/anthropic-sdk-typescript/releases/google-cloud-sdk-1.2.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 13,
+        "path": "products/anthropic-sdk-typescript/releases/google-cloud-sdk-1.2.1.md"
+      },
+      {
+        "commits": 1,
+        "lines": 14,
+        "path": "products/anthropic-sdk-typescript/releases/google-cloud-sdk-1.2.2.md"
       },
       {
         "commits": 1,
@@ -4035,8 +4550,48 @@
       },
       {
         "commits": 1,
+        "lines": 110,
+        "path": "products/anthropic-sdk-typescript/releases/sdk-1.18.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 71,
+        "path": "products/anthropic-sdk-typescript/releases/sdk-1.19.0.md"
+      },
+      {
+        "commits": 1,
         "lines": 30,
         "path": "products/anthropic-sdk-typescript/releases/sdk-1.2.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 48,
+        "path": "products/anthropic-sdk-typescript/releases/sdk-1.20.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 104,
+        "path": "products/anthropic-sdk-typescript/releases/sdk-1.21.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "products/anthropic-sdk-typescript/releases/sdk-1.22.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 78,
+        "path": "products/anthropic-sdk-typescript/releases/sdk-1.23.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 29,
+        "path": "products/anthropic-sdk-typescript/releases/sdk-1.24.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 43,
+        "path": "products/anthropic-sdk-typescript/releases/sdk-1.25.0.md"
       },
       {
         "commits": 1,
@@ -4082,6 +4637,26 @@
         "commits": 1,
         "lines": 13,
         "path": "products/anthropic-sdk-typescript/releases/vertex-sdk-1.1.5.md"
+      },
+      {
+        "commits": 1,
+        "lines": 13,
+        "path": "products/anthropic-sdk-typescript/releases/vertex-sdk-1.2.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 20,
+        "path": "products/anthropic-sdk-typescript/releases/vertex-sdk-1.2.1.md"
+      },
+      {
+        "commits": 1,
+        "lines": 13,
+        "path": "products/anthropic-sdk-typescript/releases/vertex-sdk-1.2.2.md"
+      },
+      {
+        "commits": 1,
+        "lines": 23,
+        "path": "products/anthropic-sdk-typescript/releases/vertex-sdk-1.2.3.md"
       },
       {
         "commits": 1,
@@ -4532,6 +5107,71 @@
         "commits": 1,
         "lines": 19,
         "path": "products/claude-agent-sdk-python/releases/0.2.190.md"
+      },
+      {
+        "commits": 1,
+        "lines": 19,
+        "path": "products/claude-agent-sdk-python/releases/0.2.191.md"
+      },
+      {
+        "commits": 1,
+        "lines": 19,
+        "path": "products/claude-agent-sdk-python/releases/0.2.192.md"
+      },
+      {
+        "commits": 1,
+        "lines": 33,
+        "path": "products/claude-agent-sdk-python/releases/0.2.194.md"
+      },
+      {
+        "commits": 1,
+        "lines": 19,
+        "path": "products/claude-agent-sdk-python/releases/0.2.196.md"
+      },
+      {
+        "commits": 1,
+        "lines": 19,
+        "path": "products/claude-agent-sdk-python/releases/0.2.197.md"
+      },
+      {
+        "commits": 1,
+        "lines": 19,
+        "path": "products/claude-agent-sdk-python/releases/0.2.198.md"
+      },
+      {
+        "commits": 1,
+        "lines": 19,
+        "path": "products/claude-agent-sdk-python/releases/0.2.199.md"
+      },
+      {
+        "commits": 1,
+        "lines": 19,
+        "path": "products/claude-agent-sdk-python/releases/0.2.200.md"
+      },
+      {
+        "commits": 1,
+        "lines": 19,
+        "path": "products/claude-agent-sdk-python/releases/0.2.201.md"
+      },
+      {
+        "commits": 1,
+        "lines": 19,
+        "path": "products/claude-agent-sdk-python/releases/0.2.202.md"
+      },
+      {
+        "commits": 1,
+        "lines": 19,
+        "path": "products/claude-agent-sdk-python/releases/0.2.203.md"
+      },
+      {
+        "commits": 1,
+        "lines": 19,
+        "path": "products/claude-agent-sdk-python/releases/0.2.204.md"
+      },
+      {
+        "commits": 1,
+        "lines": 19,
+        "path": "products/claude-agent-sdk-python/releases/0.2.205.md"
       },
       {
         "commits": 1,
@@ -5380,6 +6020,91 @@
       },
       {
         "commits": 1,
+        "lines": 30,
+        "path": "products/claude-agent-sdk-typescript/releases/0.3.339.md"
+      },
+      {
+        "commits": 1,
+        "lines": 33,
+        "path": "products/claude-agent-sdk-typescript/releases/0.3.340.md"
+      },
+      {
+        "commits": 1,
+        "lines": 32,
+        "path": "products/claude-agent-sdk-typescript/releases/0.3.341.md"
+      },
+      {
+        "commits": 1,
+        "lines": 36,
+        "path": "products/claude-agent-sdk-typescript/releases/0.3.345.md"
+      },
+      {
+        "commits": 1,
+        "lines": 37,
+        "path": "products/claude-agent-sdk-typescript/releases/0.3.346.md"
+      },
+      {
+        "commits": 1,
+        "lines": 44,
+        "path": "products/claude-agent-sdk-typescript/releases/0.3.347.md"
+      },
+      {
+        "commits": 1,
+        "lines": 32,
+        "path": "products/claude-agent-sdk-typescript/releases/0.3.348.md"
+      },
+      {
+        "commits": 1,
+        "lines": 42,
+        "path": "products/claude-agent-sdk-typescript/releases/0.3.349.md"
+      },
+      {
+        "commits": 1,
+        "lines": 26,
+        "path": "products/claude-agent-sdk-typescript/releases/0.3.350.md"
+      },
+      {
+        "commits": 1,
+        "lines": 26,
+        "path": "products/claude-agent-sdk-typescript/releases/0.3.351.md"
+      },
+      {
+        "commits": 1,
+        "lines": 38,
+        "path": "products/claude-agent-sdk-typescript/releases/0.3.352.md"
+      },
+      {
+        "commits": 1,
+        "lines": 39,
+        "path": "products/claude-agent-sdk-typescript/releases/0.3.353.md"
+      },
+      {
+        "commits": 1,
+        "lines": 39,
+        "path": "products/claude-agent-sdk-typescript/releases/0.3.354.md"
+      },
+      {
+        "commits": 1,
+        "lines": 26,
+        "path": "products/claude-agent-sdk-typescript/releases/0.3.355.md"
+      },
+      {
+        "commits": 1,
+        "lines": 26,
+        "path": "products/claude-agent-sdk-typescript/releases/0.3.356.md"
+      },
+      {
+        "commits": 1,
+        "lines": 26,
+        "path": "products/claude-agent-sdk-typescript/releases/0.3.357.md"
+      },
+      {
+        "commits": 1,
+        "lines": 26,
+        "path": "products/claude-agent-sdk-typescript/releases/0.3.358.md"
+      },
+      {
+        "commits": 1,
         "lines": 14,
         "path": "products/claude-api/releases/2026-05-27.md"
       },
@@ -5752,6 +6477,61 @@
         "commits": 1,
         "lines": 15,
         "path": "products/claude-api/releases/2026-12-04.md"
+      },
+      {
+        "commits": 1,
+        "lines": 16,
+        "path": "products/claude-api/releases/2026-12-08.md"
+      },
+      {
+        "commits": 1,
+        "lines": 23,
+        "path": "products/claude-api/releases/2026-12-09.md"
+      },
+      {
+        "commits": 1,
+        "lines": 16,
+        "path": "products/claude-api/releases/2026-12-10.md"
+      },
+      {
+        "commits": 1,
+        "lines": 14,
+        "path": "products/claude-api/releases/2026-12-11.md"
+      },
+      {
+        "commits": 1,
+        "lines": 14,
+        "path": "products/claude-api/releases/2026-12-14.md"
+      },
+      {
+        "commits": 1,
+        "lines": 18,
+        "path": "products/claude-api/releases/2026-12-15.md"
+      },
+      {
+        "commits": 1,
+        "lines": 21,
+        "path": "products/claude-api/releases/2026-12-16.md"
+      },
+      {
+        "commits": 1,
+        "lines": 14,
+        "path": "products/claude-api/releases/2026-12-17.md"
+      },
+      {
+        "commits": 1,
+        "lines": 17,
+        "path": "products/claude-api/releases/2026-12-18.md"
+      },
+      {
+        "commits": 1,
+        "lines": 24,
+        "path": "products/claude-api/releases/2026-12-21.md"
+      },
+      {
+        "commits": 1,
+        "lines": 17,
+        "path": "products/claude-api/releases/2026-12-22.md"
       },
       {
         "commits": 1,
@@ -6565,6 +7345,21 @@
       },
       {
         "commits": 1,
+        "lines": 21,
+        "path": "products/claude-code-action/releases/1.0.296.md"
+      },
+      {
+        "commits": 1,
+        "lines": 19,
+        "path": "products/claude-code-action/releases/1.0.297.md"
+      },
+      {
+        "commits": 1,
+        "lines": 22,
+        "path": "products/claude-code-action/releases/1.0.298.md"
+      },
+      {
+        "commits": 1,
         "lines": 2,
         "path": "products/claude-code/RELEVANT.md"
       },
@@ -7355,6 +8150,91 @@
       },
       {
         "commits": 1,
+        "lines": 136,
+        "path": "products/claude-code/releases/2.1.339.md"
+      },
+      {
+        "commits": 1,
+        "lines": 88,
+        "path": "products/claude-code/releases/2.1.340.md"
+      },
+      {
+        "commits": 1,
+        "lines": 103,
+        "path": "products/claude-code/releases/2.1.341.md"
+      },
+      {
+        "commits": 1,
+        "lines": 118,
+        "path": "products/claude-code/releases/2.1.345.md"
+      },
+      {
+        "commits": 1,
+        "lines": 96,
+        "path": "products/claude-code/releases/2.1.346.md"
+      },
+      {
+        "commits": 1,
+        "lines": 122,
+        "path": "products/claude-code/releases/2.1.347.md"
+      },
+      {
+        "commits": 1,
+        "lines": 117,
+        "path": "products/claude-code/releases/2.1.348.md"
+      },
+      {
+        "commits": 1,
+        "lines": 100,
+        "path": "products/claude-code/releases/2.1.349.md"
+      },
+      {
+        "commits": 1,
+        "lines": 14,
+        "path": "products/claude-code/releases/2.1.350.md"
+      },
+      {
+        "commits": 1,
+        "lines": 14,
+        "path": "products/claude-code/releases/2.1.351.md"
+      },
+      {
+        "commits": 1,
+        "lines": 125,
+        "path": "products/claude-code/releases/2.1.352.md"
+      },
+      {
+        "commits": 1,
+        "lines": 150,
+        "path": "products/claude-code/releases/2.1.353.md"
+      },
+      {
+        "commits": 1,
+        "lines": 173,
+        "path": "products/claude-code/releases/2.1.354.md"
+      },
+      {
+        "commits": 1,
+        "lines": 14,
+        "path": "products/claude-code/releases/2.1.355.md"
+      },
+      {
+        "commits": 1,
+        "lines": 14,
+        "path": "products/claude-code/releases/2.1.356.md"
+      },
+      {
+        "commits": 1,
+        "lines": 14,
+        "path": "products/claude-code/releases/2.1.357.md"
+      },
+      {
+        "commits": 1,
+        "lines": 14,
+        "path": "products/claude-code/releases/2.1.358.md"
+      },
+      {
+        "commits": 1,
         "lines": 12,
         "path": "products/cody-enterprise/releases/geographic-access-restrictions.md"
       },
@@ -7472,6 +8352,11 @@
         "commits": 1,
         "lines": 28,
         "path": "products/cursor/releases/ipad.md"
+      },
+      {
+        "commits": 1,
+        "lines": 32,
+        "path": "products/cursor/releases/multiplayer-slack.md"
       },
       {
         "commits": 1,
@@ -8100,6 +8985,326 @@
       },
       {
         "commits": 1,
+        "lines": 30,
+        "path": "products/github-copilot/releases/2026-12-07-github-copilot-in-visual-studio-november-update-2.md"
+      },
+      {
+        "commits": 1,
+        "lines": 24,
+        "path": "products/github-copilot/releases/2026-12-08-dependabot-alerts-on-inactive-repos-on-github-com-move-to-cold-storage-ga.md"
+      },
+      {
+        "commits": 1,
+        "lines": 14,
+        "path": "products/github-copilot/releases/2026-12-08-dependabot-will-require-docker-v23-or-higher-ga.md"
+      },
+      {
+        "commits": 1,
+        "lines": 29,
+        "path": "products/github-copilot/releases/2026-12-08-manage-custom-pattern-dry-runs-via-rest-api.md"
+      },
+      {
+        "commits": 1,
+        "lines": 55,
+        "path": "products/github-copilot/releases/2026-12-08-secret-scanning-adds-lightfield-cuts-google-false-positives-ga.md"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "products/github-copilot/releases/2026-12-08-secret-scanning-alerts-for-github-actions-workflow-logs.md"
+      },
+      {
+        "commits": 1,
+        "lines": 18,
+        "path": "products/github-copilot/releases/2026-12-09-create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app.md"
+      },
+      {
+        "commits": 1,
+        "lines": 21,
+        "path": "products/github-copilot/releases/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga.md"
+      },
+      {
+        "commits": 1,
+        "lines": 35,
+        "path": "products/github-copilot/releases/2026-12-10-github-desktop-4-0-account-aware-authorship-and-copilot-assisted-commits-ga-ga.md"
+      },
+      {
+        "commits": 1,
+        "lines": 20,
+        "path": "products/github-copilot/releases/2026-12-10-image-generation-in-copilot-ga.md"
+      },
+      {
+        "commits": 1,
+        "lines": 26,
+        "path": "products/github-copilot/releases/2026-12-10-issue-artifacts-ga.md"
+      },
+      {
+        "commits": 1,
+        "lines": 27,
+        "path": "products/github-copilot/releases/2026-12-10-issue-statuses-and-repository-boards-public-preview-improvements-public-preview.md"
+      },
+      {
+        "commits": 1,
+        "lines": 27,
+        "path": "products/github-copilot/releases/2026-12-10-programmatic-tool-calling-in-github-copilot.md"
+      },
+      {
+        "commits": 1,
+        "lines": 16,
+        "path": "products/github-copilot/releases/2026-12-10-view-and-remove-organization-access-to-your-npm-packages.md"
+      },
+      {
+        "commits": 1,
+        "lines": 35,
+        "path": "products/github-copilot/releases/2026-12-11-gpt-6-3-astra-in-github-copilot.md"
+      },
+      {
+        "commits": 1,
+        "lines": 36,
+        "path": "products/github-copilot/releases/2026-12-11-two-fixes-to-copilot-usage-reporting-ga.md"
+      },
+      {
+        "commits": 1,
+        "lines": 21,
+        "path": "products/github-copilot/releases/2026-12-12-decision-models-in-github-copilot-cli-and-sdk.md"
+      },
+      {
+        "commits": 1,
+        "lines": 14,
+        "path": "products/github-copilot/releases/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga.md"
+      },
+      {
+        "commits": 1,
+        "lines": 23,
+        "path": "products/github-copilot/releases/2026-12-14-package-firewall-now-supports-pypi-packages.md"
+      },
+      {
+        "commits": 1,
+        "lines": 33,
+        "path": "products/github-copilot/releases/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale.md"
+      },
+      {
+        "commits": 1,
+        "lines": 44,
+        "path": "products/github-copilot/releases/2026-12-15-copilot-automations-easier-sharing-and-new-tools.md"
+      },
+      {
+        "commits": 1,
+        "lines": 56,
+        "path": "products/github-copilot/releases/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount.md"
+      },
+      {
+        "commits": 1,
+        "lines": 16,
+        "path": "products/github-copilot/releases/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option.md"
+      },
+      {
+        "commits": 1,
+        "lines": 54,
+        "path": "products/github-copilot/releases/2026-12-15-github-copilot-models-deprecated-on-december-14-2026.md"
+      },
+      {
+        "commits": 1,
+        "lines": 21,
+        "path": "products/github-copilot/releases/2026-12-15-github-enterprise-cloud-with-data-residency-in-brazil-is-generally-available.md"
+      },
+      {
+        "commits": 1,
+        "lines": 37,
+        "path": "products/github-copilot/releases/2026-12-15-github-enterprise-server-3-23-ga.md"
+      },
+      {
+        "commits": 1,
+        "lines": 30,
+        "path": "products/github-copilot/releases/2026-12-15-github-noodles-in-technical-preview.md"
+      },
+      {
+        "commits": 1,
+        "lines": 34,
+        "path": "products/github-copilot/releases/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot.md"
+      },
+      {
+        "commits": 1,
+        "lines": 35,
+        "path": "products/github-copilot/releases/2026-12-15-new-secret-scanning-alerts-for-datadog-and-siemens-ga.md"
+      },
+      {
+        "commits": 1,
+        "lines": 41,
+        "path": "products/github-copilot/releases/2026-12-15-new-ways-to-build-and-test-with-copilot-in-the-cloud.md"
+      },
+      {
+        "commits": 1,
+        "lines": 45,
+        "path": "products/github-copilot/releases/2026-12-15-on-demand-secret-scanning-expands-to-vs-code-chat.md"
+      },
+      {
+        "commits": 1,
+        "lines": 60,
+        "path": "products/github-copilot/releases/2026-12-15-pull-request-artifacts-public-preview.md"
+      },
+      {
+        "commits": 1,
+        "lines": 20,
+        "path": "products/github-copilot/releases/2026-12-15-trigger-version-updates-from-the-dependabot-api-ga.md"
+      },
+      {
+        "commits": 1,
+        "lines": 27,
+        "path": "products/github-copilot/releases/2026-12-16-adding-new-github-enterprise-importer-gei-ip-ranges-to-support-gc-cus-02-traffic.md"
+      },
+      {
+        "commits": 1,
+        "lines": 15,
+        "path": "products/github-copilot/releases/2026-12-16-assign-code-scanning-alerts-to-agentic-autofix-with-github-rest-api.md"
+      },
+      {
+        "commits": 1,
+        "lines": 23,
+        "path": "products/github-copilot/releases/2026-12-16-code-scanning-automatic-triggers-for-full-repo-ai-scans-public-preview.md"
+      },
+      {
+        "commits": 1,
+        "lines": 14,
+        "path": "products/github-copilot/releases/2026-12-16-enterprise-teams-now-support-up-to-15000-members.md"
+      },
+      {
+        "commits": 1,
+        "lines": 14,
+        "path": "products/github-copilot/releases/2026-12-16-ghes-metered-license-apis-ga.md"
+      },
+      {
+        "commits": 1,
+        "lines": 24,
+        "path": "products/github-copilot/releases/2026-12-16-github-cli-expiring-tokens-by-default-for-new-logins-ga.md"
+      },
+      {
+        "commits": 1,
+        "lines": 19,
+        "path": "products/github-copilot/releases/2026-12-16-github-copilot-in-xcode-now-in-stable-ga.md"
+      },
+      {
+        "commits": 1,
+        "lines": 16,
+        "path": "products/github-copilot/releases/2026-12-16-mcp-apps-in-ghcp-app-public-preview.md"
+      },
+      {
+        "commits": 1,
+        "lines": 14,
+        "path": "products/github-copilot/releases/2026-12-17-billing-prerequisites-for-enabling-code-quality-ga.md"
+      },
+      {
+        "commits": 1,
+        "lines": 25,
+        "path": "products/github-copilot/releases/2026-12-17-copilot-app-versions-now-available-in-the-usage-metrics-api-ga.md"
+      },
+      {
+        "commits": 1,
+        "lines": 35,
+        "path": "products/github-copilot/releases/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics.md"
+      },
+      {
+        "commits": 1,
+        "lines": 22,
+        "path": "products/github-copilot/releases/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server.md"
+      },
+      {
+        "commits": 1,
+        "lines": 29,
+        "path": "products/github-copilot/releases/2026-12-17-pull-request-overview-page-improvements-public-preview.md"
+      },
+      {
+        "commits": 1,
+        "lines": 15,
+        "path": "products/github-copilot/releases/2026-12-17-secret-risk-assessments-show-enterprise-public-leaks.md"
+      },
+      {
+        "commits": 1,
+        "lines": 26,
+        "path": "products/github-copilot/releases/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles.md"
+      },
+      {
+        "commits": 1,
+        "lines": 21,
+        "path": "products/github-copilot/releases/2026-12-18-ai-scan-support-for-cryptographic-strength-and-pqc-migration-alerts-public-previ.md"
+      },
+      {
+        "commits": 1,
+        "lines": 33,
+        "path": "products/github-copilot/releases/2026-12-18-gemini-helium-in-github-copilot.md"
+      },
+      {
+        "commits": 1,
+        "lines": 25,
+        "path": "products/github-copilot/releases/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials.md"
+      },
+      {
+        "commits": 1,
+        "lines": 39,
+        "path": "products/github-copilot/releases/2026-12-18-github-copilot-models-deprecated-on-december-18-2026.md"
+      },
+      {
+        "commits": 1,
+        "lines": 14,
+        "path": "products/github-copilot/releases/2026-12-18-standalone-policy-for-copilot-in-github-mobile-ga.md"
+      },
+      {
+        "commits": 1,
+        "lines": 42,
+        "path": "products/github-copilot/releases/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot.md"
+      },
+      {
+        "commits": 1,
+        "lines": 19,
+        "path": "products/github-copilot/releases/2026-12-21-email-notification-fixes-on-github-com.md"
+      },
+      {
+        "commits": 1,
+        "lines": 34,
+        "path": "products/github-copilot/releases/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot.md"
+      },
+      {
+        "commits": 1,
+        "lines": 50,
+        "path": "products/github-copilot/releases/2026-12-21-issue-timeline-preview-on-by-default-and-draft-issue-status.md"
+      },
+      {
+        "commits": 1,
+        "lines": 18,
+        "path": "products/github-copilot/releases/2026-12-21-new-webhook-event-for-sarif-processing-completion.md"
+      },
+      {
+        "commits": 1,
+        "lines": 15,
+        "path": "products/github-copilot/releases/2026-12-22-public-monitoring-adds-alerts-for-generic-patterns.md"
+      },
+      {
+        "commits": 1,
+        "lines": 51,
+        "path": "products/github-copilot/releases/2026-12-22-secret-scanning-adds-a-detector-for-confluent.md"
+      },
+      {
+        "commits": 1,
+        "lines": 83,
+        "path": "products/github-copilot/releases/2026-12-23-secret-scanning-adds-crowdstrike-and-godaddy-detectors.md"
+      },
+      {
+        "commits": 1,
+        "lines": 54,
+        "path": "products/github-copilot/releases/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains.md"
+      },
+      {
+        "commits": 1,
+        "lines": 95,
+        "path": "products/github-copilot/releases/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors.md"
+      },
+      {
+        "commits": 1,
+        "lines": 30,
+        "path": "products/mcp-conformance/releases/0.2.0.md"
+      },
+      {
+        "commits": 1,
         "lines": 37,
         "path": "products/mcp-csharp-sdk/releases/1.4.0.md"
       },
@@ -8175,6 +9380,11 @@
       },
       {
         "commits": 1,
+        "lines": 64,
+        "path": "products/mcp-csharp-sdk/releases/2.5.0.md"
+      },
+      {
+        "commits": 1,
         "lines": 133,
         "path": "products/mcp-go-sdk/releases/1.7.0-pre.1.md"
       },
@@ -8220,6 +9430,11 @@
       },
       {
         "commits": 1,
+        "lines": 23,
+        "path": "products/mcp-go-sdk/releases/1.9.1.md"
+      },
+      {
+        "commits": 1,
         "lines": 21,
         "path": "products/mcp-inspector/releases/0.22.0.md"
       },
@@ -8232,6 +9447,11 @@
         "commits": 1,
         "lines": 11,
         "path": "products/mcp-inspector/releases/1.0.1.md"
+      },
+      {
+        "commits": 1,
+        "lines": 32,
+        "path": "products/mcp-inspector/releases/1.0.10.md"
       },
       {
         "commits": 1,
@@ -8267,6 +9487,11 @@
         "commits": 1,
         "lines": 32,
         "path": "products/mcp-inspector/releases/1.0.8.md"
+      },
+      {
+        "commits": 1,
+        "lines": 29,
+        "path": "products/mcp-inspector/releases/1.0.9.md"
       },
       {
         "commits": 1,
@@ -8345,8 +9570,23 @@
       },
       {
         "commits": 1,
+        "lines": 95,
+        "path": "products/mcp-inspector/releases/2.19.0.md"
+      },
+      {
+        "commits": 1,
         "lines": 57,
         "path": "products/mcp-inspector/releases/2.2.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 66,
+        "path": "products/mcp-inspector/releases/2.20.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 78,
+        "path": "products/mcp-inspector/releases/2.21.0.md"
       },
       {
         "commits": 1,
@@ -8400,6 +9640,11 @@
       },
       {
         "commits": 1,
+        "lines": 18,
+        "path": "products/mcp-java-sdk/releases/0.18.6.md"
+      },
+      {
+        "commits": 1,
         "lines": 15,
         "path": "products/mcp-java-sdk/releases/1.1.4.md"
       },
@@ -8430,6 +9675,11 @@
       },
       {
         "commits": 1,
+        "lines": 26,
+        "path": "products/mcp-java-sdk/releases/2.1.1.md"
+      },
+      {
+        "commits": 1,
         "lines": 24,
         "path": "products/mcp-java-sdk/releases/2.2.0-M1.md"
       },
@@ -8442,6 +9692,11 @@
         "commits": 1,
         "lines": 101,
         "path": "products/mcp-java-sdk/releases/2.2.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 22,
+        "path": "products/mcp-java-sdk/releases/2.2.1.md"
       },
       {
         "commits": 1,
@@ -8462,6 +9717,11 @@
         "commits": 1,
         "lines": 122,
         "path": "products/mcp-kotlin-sdk/releases/0.16.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 136,
+        "path": "products/mcp-kotlin-sdk/releases/0.17.0.md"
       },
       {
         "commits": 1,
@@ -8589,8 +9849,18 @@
         "path": "products/mcp-python-sdk/releases/2.3.0.md"
       },
       {
-        "commits": 5,
-        "lines": 5388,
+        "commits": 1,
+        "lines": 47,
+        "path": "products/mcp-python-sdk/releases/2.4.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 28,
+        "path": "products/mcp-python-sdk/releases/2.4.1.md"
+      },
+      {
+        "commits": 6,
+        "lines": 6401,
         "path": "products/mcp-registry-official/CATALOG.md"
       },
       {
@@ -8675,13 +9945,138 @@
       },
       {
         "commits": 1,
+        "lines": 19,
+        "path": "products/mcp-registry/releases/1.8.22.md"
+      },
+      {
+        "commits": 1,
+        "lines": 17,
+        "path": "products/mcp-registry/releases/1.8.23.md"
+      },
+      {
+        "commits": 1,
+        "lines": 16,
+        "path": "products/mcp-registry/releases/1.8.24.md"
+      },
+      {
+        "commits": 1,
+        "lines": 18,
+        "path": "products/mcp-registry/releases/1.8.25.md"
+      },
+      {
+        "commits": 1,
+        "lines": 17,
+        "path": "products/mcp-registry/releases/1.8.26.md"
+      },
+      {
+        "commits": 1,
+        "lines": 21,
+        "path": "products/mcp-registry/releases/1.8.27.md"
+      },
+      {
+        "commits": 1,
+        "lines": 19,
+        "path": "products/mcp-registry/releases/1.8.28.md"
+      },
+      {
+        "commits": 1,
+        "lines": 18,
+        "path": "products/mcp-registry/releases/1.8.29.md"
+      },
+      {
+        "commits": 1,
         "lines": 17,
         "path": "products/mcp-registry/releases/1.8.3.md"
       },
       {
         "commits": 1,
+        "lines": 18,
+        "path": "products/mcp-registry/releases/1.8.30.md"
+      },
+      {
+        "commits": 1,
+        "lines": 18,
+        "path": "products/mcp-registry/releases/1.8.31.md"
+      },
+      {
+        "commits": 1,
+        "lines": 18,
+        "path": "products/mcp-registry/releases/1.8.32.md"
+      },
+      {
+        "commits": 1,
+        "lines": 16,
+        "path": "products/mcp-registry/releases/1.8.33.md"
+      },
+      {
+        "commits": 1,
+        "lines": 17,
+        "path": "products/mcp-registry/releases/1.8.34.md"
+      },
+      {
+        "commits": 1,
+        "lines": 17,
+        "path": "products/mcp-registry/releases/1.8.35.md"
+      },
+      {
+        "commits": 1,
+        "lines": 16,
+        "path": "products/mcp-registry/releases/1.8.36.md"
+      },
+      {
+        "commits": 1,
+        "lines": 17,
+        "path": "products/mcp-registry/releases/1.8.37.md"
+      },
+      {
+        "commits": 1,
+        "lines": 16,
+        "path": "products/mcp-registry/releases/1.8.38.md"
+      },
+      {
+        "commits": 1,
+        "lines": 16,
+        "path": "products/mcp-registry/releases/1.8.39.md"
+      },
+      {
+        "commits": 1,
         "lines": 16,
         "path": "products/mcp-registry/releases/1.8.4.md"
+      },
+      {
+        "commits": 1,
+        "lines": 16,
+        "path": "products/mcp-registry/releases/1.8.40.md"
+      },
+      {
+        "commits": 1,
+        "lines": 16,
+        "path": "products/mcp-registry/releases/1.8.41.md"
+      },
+      {
+        "commits": 1,
+        "lines": 16,
+        "path": "products/mcp-registry/releases/1.8.42.md"
+      },
+      {
+        "commits": 1,
+        "lines": 19,
+        "path": "products/mcp-registry/releases/1.8.43.md"
+      },
+      {
+        "commits": 1,
+        "lines": 11,
+        "path": "products/mcp-registry/releases/1.8.44.md"
+      },
+      {
+        "commits": 1,
+        "lines": 11,
+        "path": "products/mcp-registry/releases/1.8.45.md"
+      },
+      {
+        "commits": 1,
+        "lines": 11,
+        "path": "products/mcp-registry/releases/1.8.46.md"
       },
       {
         "commits": 1,
@@ -8777,6 +10172,21 @@
         "commits": 1,
         "lines": 36,
         "path": "products/mcp-ruby-sdk/releases/1.13.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 29,
+        "path": "products/mcp-ruby-sdk/releases/1.13.1.md"
+      },
+      {
+        "commits": 1,
+        "lines": 36,
+        "path": "products/mcp-ruby-sdk/releases/1.14.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 90,
+        "path": "products/mcp-ruby-sdk/releases/1.15.0.md"
       },
       {
         "commits": 1,
@@ -8940,6 +10350,31 @@
       },
       {
         "commits": 1,
+        "lines": 13,
+        "path": "products/mcp-rust-sdk/releases/rmcp-macros-v3.13.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 18,
+        "path": "products/mcp-rust-sdk/releases/rmcp-macros-v3.14.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 13,
+        "path": "products/mcp-rust-sdk/releases/rmcp-macros-v3.15.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 13,
+        "path": "products/mcp-rust-sdk/releases/rmcp-macros-v3.16.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 18,
+        "path": "products/mcp-rust-sdk/releases/rmcp-macros-v3.17.0.md"
+      },
+      {
+        "commits": 1,
         "lines": 17,
         "path": "products/mcp-rust-sdk/releases/rmcp-macros-v3.2.0.md"
       },
@@ -9090,6 +10525,31 @@
       },
       {
         "commits": 1,
+        "lines": 48,
+        "path": "products/mcp-rust-sdk/releases/rmcp-v3.13.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 48,
+        "path": "products/mcp-rust-sdk/releases/rmcp-v3.14.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 25,
+        "path": "products/mcp-rust-sdk/releases/rmcp-v3.15.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 21,
+        "path": "products/mcp-rust-sdk/releases/rmcp-v3.16.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 27,
+        "path": "products/mcp-rust-sdk/releases/rmcp-v3.17.0.md"
+      },
+      {
+        "commits": 1,
         "lines": 20,
         "path": "products/mcp-rust-sdk/releases/rmcp-v3.2.0.md"
       },
@@ -9150,6 +10610,21 @@
       },
       {
         "commits": 1,
+        "lines": 195,
+        "path": "products/mcp-swift-sdk/releases/1.0.0-rc.1.md"
+      },
+      {
+        "commits": 1,
+        "lines": 49,
+        "path": "products/mcp-swift-sdk/releases/1.0.0-rc.2.md"
+      },
+      {
+        "commits": 1,
+        "lines": 214,
+        "path": "products/mcp-swift-sdk/releases/1.0.0.md"
+      },
+      {
+        "commits": 1,
         "lines": 27,
         "path": "products/mcp-typescript-sdk/releases/1.30.0.md"
       },
@@ -9180,6 +10655,11 @@
       },
       {
         "commits": 1,
+        "lines": 19,
+        "path": "products/mcp-typescript-sdk/releases/1.32.3.md"
+      },
+      {
+        "commits": 1,
         "lines": 50,
         "path": "products/mcp-typescript-sdk/releases/2.0.0-beta.1.md"
       },
@@ -9202,6 +10682,16 @@
         "commits": 1,
         "lines": 39,
         "path": "products/mcp-typescript-sdk/releases/2.4.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 37,
+        "path": "products/mcp-typescript-sdk/releases/2.5.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 19,
+        "path": "products/mcp-typescript-sdk/releases/2.6.0.md"
       },
       {
         "commits": 1,
@@ -9265,6 +10755,16 @@
       },
       {
         "commits": 1,
+        "lines": 43,
+        "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-client-2.5.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 66,
+        "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-client-2.6.0.md"
+      },
+      {
+        "commits": 1,
         "lines": 36,
         "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-codemod-2.0.0-alpha.2.md"
       },
@@ -9322,6 +10822,16 @@
         "commits": 1,
         "lines": 11,
         "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-codemod-2.4.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 11,
+        "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-codemod-2.5.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 11,
+        "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-codemod-2.6.0.md"
       },
       {
         "commits": 1,
@@ -9385,6 +10895,16 @@
       },
       {
         "commits": 1,
+        "lines": 13,
+        "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-core-2.5.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 41,
+        "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-core-2.6.0.md"
+      },
+      {
+        "commits": 1,
         "lines": 22,
         "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-express-2.0.0-alpha.4.md"
       },
@@ -9427,6 +10947,11 @@
         "commits": 1,
         "lines": 37,
         "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-express-2.0.2.md"
+      },
+      {
+        "commits": 1,
+        "lines": 16,
+        "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-express-2.0.3.md"
       },
       {
         "commits": 1,
@@ -9565,6 +11090,11 @@
       },
       {
         "commits": 1,
+        "lines": 20,
+        "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-node-2.1.3.md"
+      },
+      {
+        "commits": 1,
         "lines": 161,
         "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-server-2.0.0-alpha.4.md"
       },
@@ -9625,6 +11155,16 @@
       },
       {
         "commits": 1,
+        "lines": 47,
+        "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-server-2.5.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 74,
+        "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-server-2.6.0.md"
+      },
+      {
+        "commits": 1,
         "lines": 15,
         "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-server-legacy-2.0.0-alpha.3.md"
       },
@@ -9682,6 +11222,16 @@
         "commits": 1,
         "lines": 14,
         "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-server-legacy-2.4.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 14,
+        "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-server-legacy-2.5.0.md"
+      },
+      {
+        "commits": 1,
+        "lines": 16,
+        "path": "products/mcp-typescript-sdk/releases/modelcontextprotocol-server-legacy-2.6.0.md"
       },
       {
         "commits": 1,
@@ -10060,6 +11610,11 @@
       },
       {
         "commits": 1,
+        "lines": 672,
+        "path": "test/fuzz/invariants.fuzz.test.ts"
+      },
+      {
+        "commits": 1,
         "lines": 10,
         "path": "test/helpers/mcp-client.ts"
       },
@@ -10339,9 +11894,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-08T06:37:16.984Z",
+  "generatedAt": "2026-12-30T06:53:55.455Z",
   "generatedFrom": {
-    "commit": "2d00d3bee0aef4a635000943531450e901907e9b"
+    "commit": "9f87cd4f94e8622e7db40f1b440ed409222e1837"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -10353,67 +11908,53 @@
   },
   "pairs": [
     {
-      "a": "CHANGELOG.md",
-      "b": "README.md",
-      "either": 10,
-      "shared": 6,
-      "strength": 0.6
-    },
-    {
-      "a": "README.md",
-      "b": "src/mcp-server.ts",
-      "either": 8,
-      "shared": 4,
-      "strength": 0.5
-    },
-    {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 8,
-      "shared": 8,
+      "either": 9,
+      "shared": 9,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 8,
-      "shared": 8,
+      "either": 9,
+      "shared": 9,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 8,
-      "shared": 8,
+      "either": 9,
+      "shared": 9,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 8,
-      "shared": 8,
+      "either": 9,
+      "shared": 9,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 8,
-      "shared": 8,
+      "either": 9,
+      "shared": 9,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 8,
-      "shared": 8,
+      "either": 9,
+      "shared": 9,
       "strength": 1
     },
     {
       "a": "package.json",
       "b": "pnpm-lock.yaml",
-      "either": 18,
-      "shared": 9,
-      "strength": 0.5
+      "either": 21,
+      "shared": 11,
+      "strength": 0.52381
     }
   ],
   "parameters": {
@@ -10426,16 +11967,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-07T09:35:34-05:00",
-    "inScopeFiles": 3616,
+    "headDate": "2026-12-30T01:52:44-05:00",
+    "inScopeFiles": 3926,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 48,
+    "qualifyingCommits": 51,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-10T14:35:34.000Z",
+    "since": "2026-07-03T06:52:44.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

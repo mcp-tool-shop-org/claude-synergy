@@ -61,79 +61,35 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 95,
+      "added": 310,
       "assigned": 0,
-      "changed": 19,
+      "changed": 7,
       "moved": 0,
-      "parts": 5,
+      "parts": 2,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "Deploy site to GitHub Pages now also starts on a pull request to main touching 2 paths.",
-        "subjects": [
-          ".github/workflows/pages.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Release now also runs test/fuzz/.",
-        "subjects": [
-          ".github/workflows/release.yml",
-          "test/fuzz/"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Release now also checks src/.",
-        "subjects": [
-          ".github/workflows/release.yml",
-          "src/"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "And 5 more changes to doors.",
-        "subjects": []
-      },
-      {
-        "kind": "landing",
-        "sentence": "CHANGELOG.md is now read by .github/workflows/release.yml.",
-        "subjects": [
-          "CHANGELOG.md",
-          ".github/workflows/release.yml"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "pnpm-lock.yaml is now also read by test/fuzz/invariants.fuzz.test.ts.",
-        "subjects": [
-          "pnpm-lock.yaml",
-          "test/fuzz/invariants.fuzz.test.ts"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "95 files added and 19 changed content, across 5 parts.",
+        "sentence": "Nothing structural changed since 2026-12-08; 310 files added and 7 changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "92abd93609ae900bb3e2504802c5a477955322b8",
-      "generatedAt": "2026-12-05T18:15:49.455Z"
+      "commit": "2d00d3bee0aef4a635000943531450e901907e9b",
+      "generatedAt": "2026-12-08T06:37:16.984Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "2d00d3bee0aef4a635000943531450e901907e9b",
+  "commit": "9f87cd4f94e8622e7db40f1b440ed409222e1837",
   "defaultBranch": "main",
-  "derived": "10 parts, mostly Markdown (3157 files); code in TypeScript (97), JavaScript (10), HTML (3), CSS (2), Python (2), Astro (1) and shell (1). Work enters through 8 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.",
+  "derived": "10 parts, mostly Markdown (3466 files); code in TypeScript (97), JavaScript (10), HTML (3), CSS (2), Python (2), Astro (1) and shell (1). Work enters through 8 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.",
   "doors": [
     {
       "builds": [
@@ -507,7 +463,7 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-08T06:37:16.984Z",
+  "generatedAt": "2026-12-30T06:53:55.455Z",
   "limits": [
     "1 file uses syntax the parser cannot read (test/unit/db.binding.test.ts), so what it imports is not known.",
     "1 write and 5 reads use paths built at run time and are not named here.",
@@ -522,7 +478,7 @@
     "dataset": "dataset",
     "docs": "docs",
     "products": "products",
-    "root": "the repository root",
+    "root": "root",
     "scripts": "scripts",
     "site": "the site",
     "src": "src",
