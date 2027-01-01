@@ -1,19 +1,15 @@
 # claude-synergy: how it works
 
-Mapped at 2027-01-01 from commit c64a6a1 by Atlas 1.28.0.
+Mapped at 2027-01-01 from commit 9a2b7db by Atlas 1.28.0.
 
 ## What this is
 
-10 parts, mostly Markdown (3466 files); code in TypeScript (98), JavaScript (11), HTML (3), CSS (2), Python (2), Astro (1) and shell (1). Work enters through 8 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.
+10 parts, mostly Markdown (3466 files); code in TypeScript (99), JavaScript (12), HTML (3), CSS (2), Python (2), Astro (1) and shell (1). Work enters through 8 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.
 
-## What changed since 2027-01-01 (0080a6f)
+## What changed since 2027-01-01 (c64a6a1)
 
-- Daily sync now also runs scripts/sync-cache-key.mjs.
-- pnpm-lock.yaml is now also read by scripts/sync-cache-key.mjs.
-- products/ is now also read by scripts/sync-cache-key.mjs.
-- products.yaml is now also read by scripts/sync-cache-key.mjs.
-- And 2 more new writers and readers of places.
-- 1 file added and 3 changed content, across 4 parts.
+- scripts/ is now read by test/integration/dataset-citations.test.ts.
+- 2 files added and 5 changed content, across 3 parts.
 
 ## What comes in
 
@@ -28,7 +24,7 @@ Mapped at 2027-01-01 from commit c64a6a1 by Atlas 1.28.0.
 
 ## What happens through Tests
 
-1. The workflow runs 52 files in test; it builds src/cli.ts and src/mcp-server.ts in src; it checks src/ in src.
+1. The workflow runs 53 files in test; it builds src/cli.ts and src/mcp-server.ts in src; it checks src/ in src.
 2. That reaches scripts (2 files).
 3. It uploads coverage to Codecov.
 
@@ -118,6 +114,7 @@ Beside the path, src/ingest.ts also calls src/screen.ts and src/extract.ts.
 - 9 writes and 67 reads go to a path their caller passes, not to this repository.
 - 9 reads go to the directory the command is run in, not to this repository.
 - 1 read goes to the directory the command is run in (data/) or a path its caller passes, not to this repository.
+- 1 command is built at run time and not followed, and it is in tests.
 - Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

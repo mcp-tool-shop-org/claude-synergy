@@ -99,7 +99,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "scripts",
-      "qualifyingSourceCommits": 1,
+      "qualifyingSourceCommits": 2,
       "rebaseline": null
     },
     {
@@ -166,7 +166,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "test",
-      "qualifyingSourceCommits": 11,
+      "qualifyingSourceCommits": 12,
       "rebaseline": null
     }
   ],
@@ -194,8 +194,8 @@
         "path": ".github/workflows/scorecard.yml"
       },
       {
-        "commits": 14,
-        "lines": 363,
+        "commits": 15,
+        "lines": 403,
         "path": ".github/workflows/sync.yml"
       },
       {
@@ -279,8 +279,8 @@
         "path": "SHIP_GATE.md"
       },
       {
-        "commits": 15,
-        "lines": 592,
+        "commits": 16,
+        "lines": 613,
         "path": "atlas/README.md"
       },
       {
@@ -289,18 +289,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 15,
-        "lines": 2314,
+        "commits": 16,
+        "lines": 2383,
         "path": "atlas/page.json"
       },
       {
-        "commits": 15,
-        "lines": 51457,
+        "commits": 16,
+        "lines": 51533,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 15,
-        "lines": 55333,
+        "commits": 16,
+        "lines": 55466,
         "path": "atlas/structure.json"
       },
       {
@@ -11440,6 +11440,11 @@
       },
       {
         "commits": 1,
+        "lines": 32,
+        "path": "scripts/sync-cache-key.mjs"
+      },
+      {
+        "commits": 1,
         "lines": 2,
         "path": "site/astro.config.mjs"
       },
@@ -11729,8 +11734,8 @@
         "path": "test/unit/security-validators.test.ts"
       },
       {
-        "commits": 3,
-        "lines": 173,
+        "commits": 4,
+        "lines": 276,
         "path": "test/unit/stale-sync-pr.test.ts"
       },
       {
@@ -11899,9 +11904,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2027-01-01T10:37:14.347Z",
+  "generatedAt": "2027-01-01T10:56:50.242Z",
   "generatedFrom": {
-    "commit": "c64a6a1c91deac6061bbc2fb607d93a6f3333c36"
+    "commit": "9a2b7db01c3e93c97514f77afb51ab8ba1e5f385"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -11915,43 +11920,43 @@
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 10,
-      "shared": 10,
+      "either": 11,
+      "shared": 11,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 10,
-      "shared": 10,
+      "either": 11,
+      "shared": 11,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 10,
-      "shared": 10,
+      "either": 11,
+      "shared": 11,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 10,
-      "shared": 10,
+      "either": 11,
+      "shared": 11,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 10,
-      "shared": 10,
+      "either": 11,
+      "shared": 11,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 10,
-      "shared": 10,
+      "either": 11,
+      "shared": 11,
       "strength": 1
     }
   ],
@@ -11965,16 +11970,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2027-01-01T05:18:32-05:00",
-    "inScopeFiles": 3928,
+    "headDate": "2027-01-01T05:40:42-05:00",
+    "inScopeFiles": 3930,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 51,
+    "qualifyingCommits": 52,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-05T10:18:32.000Z",
+    "since": "2026-07-05T10:40:42.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

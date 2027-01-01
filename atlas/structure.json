@@ -56,7 +56,7 @@
           "path": "dataset/README.md"
         },
         {
-          "hash": "d5b5c1ded76eb28b32cc01c3d1064ddcc782f6c4445de5a9f93d208886ced090",
+          "hash": "563cfdcaba141666fb4bb57e2fa015d4b0305ea3c74be68718a6fb66995926d0",
           "path": "dataset/changelog-actions/SCHEMA.md"
         },
         {
@@ -15154,11 +15154,11 @@
           "path": "scripts/apply-a3c-review.mjs"
         },
         {
-          "hash": "e2ca715dbc52f2253d40755269ed86ab88684602bf62e454aa3ff9c21676bb0e",
+          "hash": "e01b6d5af53a5edd36e8b2f1b07ca93727477e74433794c33062047ea528ba73",
           "importNames": [
             {
               "form": "import",
-              "line": 32,
+              "line": 20,
               "names": [
                 {
                   "name": "default"
@@ -15168,6 +15168,9 @@
               "specifier": "better-sqlite3",
               "typeOnly": false
             }
+          ],
+          "importsFiles": [
+            "scripts/dataset-citations.mjs"
           ],
           "packages": [
             {
@@ -15217,6 +15220,15 @@
           "hash": "db88d982cb46ffdafd870546fc2aa088b30acf64a17076926e0baeb0620b833d",
           "path": "scripts/check-stale-sync-pr.mjs",
           "sequences": []
+        },
+        {
+          "exports": [
+            "citationLookup",
+            "integerArg",
+            "resolveCitation"
+          ],
+          "hash": "a1a52ef38911cba65e4cbf1c838c4981784e9a402927c07f1ff0abc26a6a543a",
+          "path": "scripts/dataset-citations.mjs"
         },
         {
           "failurePaths": [
@@ -15311,7 +15323,7 @@
           "path": "scripts/run-b1-training.py"
         },
         {
-          "hash": "853c4c3ebb15e6195c6e43fe58e6e942fb7fff9c64f041736f076164189d0724",
+          "hash": "ad7e21cc0ae60253c99d7dba484b6a0e495482128d05d0c01fb9a42bd5f525f4",
           "importNames": [
             {
               "form": "import",
@@ -15325,6 +15337,9 @@
               "specifier": "better-sqlite3",
               "typeOnly": false
             }
+          ],
+          "importsFiles": [
+            "scripts/dataset-citations.mjs"
           ],
           "packages": [
             {
@@ -15360,20 +15375,20 @@
           "failurePaths": [
             {
               "kind": "catch",
-              "line": 274
+              "line": 224
             },
             {
               "in": "validateJsonl",
               "kind": "catch",
-              "line": 327
+              "line": 277
             },
             {
               "in": "validateJsonl",
               "kind": "catch",
-              "line": 347
+              "line": 297
             }
           ],
-          "hash": "01b8ba33d0343d0edcebaba26a7ab06b9fa366cf4e594b163baaf7336556961a",
+          "hash": "a903d71c1588d9209bf8bcd4db2c3e86a35a3ece3a62ef577d63861782d7d3f8",
           "importNames": [
             {
               "form": "import",
@@ -15388,6 +15403,9 @@
               "typeOnly": false
             }
           ],
+          "importsFiles": [
+            "scripts/dataset-citations.mjs"
+          ],
           "packages": [
             {
               "manifest": "package.json",
@@ -15397,7 +15415,30 @@
           "path": "scripts/validate-dataset.mjs"
         },
         {
-          "hash": "e3aee929e6f089bd8735ce5ab96a34c233190282d40540d8028002b765e608bc",
+          "hash": "b1b311ac39b24b834045e0d53b74073938fd0c92ea9f7b0f1daa3f5a520c7a3f",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "scripts/dataset-citations.mjs"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            }
+          ],
           "path": "scripts/verify-citations-sample.mjs"
         }
       ],
@@ -15429,7 +15470,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 1,
+      "testedBy": 2,
       "unresolvedSites": 0
     },
     {
@@ -23628,8 +23669,8 @@
     },
     {
       "dynamicReads": 0,
-      "dynamicSpawns": 0,
-      "dynamicSpawnsInTests": 0,
+      "dynamicSpawns": 1,
+      "dynamicSpawnsInTests": 1,
       "dynamicWrites": 0,
       "entryPoints": [],
       "externals": 0,
@@ -24215,6 +24256,56 @@
           "spawns": [
             "src/cli.ts"
           ],
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "b080985c0b5f0028731bb07cf9c38ef378d342d6080873f4dcc0af1edad2872d",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/better-sqlite3",
+              "specifier": "better-sqlite3",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/better-sqlite3"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "test/integration/dataset-citations.test.ts",
           "testFramework": "vitest"
         },
         {
@@ -26838,7 +26929,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 60
+          "files": 61
         },
         {
           "boundary": "scripts",
@@ -26930,7 +27021,7 @@
       "tests": [
         {
           "config": "vitest.config.ts",
-          "files": 52,
+          "files": 53,
           "job": "publish-npm",
           "runner": "vitest",
           "step": "Run tests",
@@ -27403,7 +27494,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 60
+          "files": 61
         },
         {
           "boundary": "scripts",
@@ -27487,7 +27578,7 @@
         {
           "config": "vitest.config.ts",
           "coverage": true,
-          "files": 52,
+          "files": 53,
           "job": "test",
           "runner": "vitest",
           "step": "Run tests with coverage",
@@ -27688,8 +27779,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "c64a6a1c91deac6061bbc2fb607d93a6f3333c36",
-    "tracked": 3923
+    "commit": "9a2b7db01c3e93c97514f77afb51ab8ba1e5f385",
+    "tracked": 3925
   },
   "landings": [
     {
@@ -28074,6 +28165,18 @@
         }
       ],
       "target": "schema.sql",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "test/integration/dataset-citations.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "scripts",
       "writers": []
     },
     {
@@ -28625,7 +28728,7 @@
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 91,
+  "testFiles": 92,
   "testsLeftOut": [
     {
       "config": "vitest.config.ts",
