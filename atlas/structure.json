@@ -25,7 +25,7 @@
           "path": ".github/workflows/scorecard.yml"
         },
         {
-          "hash": "dcc7d6def895ab8b73b66fef8a633d523231414be2e8a4ac337e05ae7478a501",
+          "hash": "826ac3abb816d9275c9e5cd78dfd8bc8bfa3c1f0bfb6760830f337070c5e6a70",
           "path": ".github/workflows/sync.yml"
         },
         {
@@ -15065,7 +15065,7 @@
           "path": "patches/domutils@4.1.2.patch"
         },
         {
-          "hash": "b2b0084c830f510cfa221121ee02d06eb36295b02b319907cb8dc7c8994e6195",
+          "hash": "8488a46f3c322e504a2c14daf18ff979c010fa384fe82b3c2a8be29ad7dbe7d3",
           "path": "pnpm-lock.yaml"
         },
         {
@@ -15335,6 +15335,28 @@
           "path": "scripts/sample-candidates.mjs"
         },
         {
+          "entry": "syncCachePrefix",
+          "entryRule": 1,
+          "exports": [
+            "syncCachePrefix"
+          ],
+          "failurePaths": [
+            {
+              "in": "syncCachePrefix",
+              "kind": "throw",
+              "line": 20
+            },
+            {
+              "in": "syncCachePrefix",
+              "kind": "throw",
+              "line": 24
+            }
+          ],
+          "hash": "8becd0009a6b68df8b9a552fc51145e847108c5fa6f9e6d9151b7e41c67271e0",
+          "path": "scripts/sync-cache-key.mjs",
+          "sequences": []
+        },
+        {
           "failurePaths": [
             {
               "kind": "catch",
@@ -15392,8 +15414,16 @@
             "caller"
           ],
           "writes": 1
+        },
+        {
+          "reads": 1,
+          "where": [
+            "cwd"
+          ],
+          "writes": 0
         }
       ],
+      "outsideReads": 1,
       "outsideWrites": 1,
       "role": "code",
       "testRunners": [
@@ -26228,7 +26258,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "718a66cc885a17384723b9c34ce1f9ed7c3077055cb4f4fbf3f019c883f86cda",
+          "hash": "e72881325b0ab1fcc7a531d6fae88bcb96eeb3897f0386698bc87acee134dfb6",
           "importNames": [
             {
               "form": "import",
@@ -26250,7 +26280,7 @@
             },
             {
               "form": "import",
-              "line": 6,
+              "line": 8,
               "names": [
                 {
                   "name": "parseDocument"
@@ -26261,8 +26291,13 @@
               "typeOnly": false
             }
           ],
-          "importsFiles": [
+          "importOrder": [
+            "scripts/sync-cache-key.mjs",
             "scripts/check-stale-sync-pr.mjs"
+          ],
+          "importsFiles": [
+            "scripts/check-stale-sync-pr.mjs",
+            "scripts/sync-cache-key.mjs"
           ],
           "packages": [
             {
@@ -26276,7 +26311,8 @@
           ],
           "path": "test/unit/stale-sync-pr.test.ts",
           "spawns": [
-            "scripts/check-stale-sync-pr.mjs"
+            "scripts/check-stale-sync-pr.mjs",
+            "scripts/sync-cache-key.mjs"
           ],
           "testFramework": "vitest"
         },
@@ -26808,10 +26844,10 @@
           "boundary": "scripts",
           "depth": 1,
           "enters": {
-            "file": "scripts/check-stale-sync-pr.mjs",
+            "file": "scripts/sync-cache-key.mjs",
             "from": "test/unit/stale-sync-pr.test.ts"
           },
-          "files": 1
+          "files": 2
         }
       ],
       "readers": [],
@@ -27055,6 +27091,16 @@
           "dir": "",
           "job": "sync",
           "programs": [
+            "echo",
+            "node",
+            "test"
+          ],
+          "step": "Identify checkout sources"
+        },
+        {
+          "dir": "",
+          "job": "sync",
+          "programs": [
             "1",
             "node",
             "tee"
@@ -27068,6 +27114,16 @@
             "node"
           ],
           "step": "Refresh top-level summaries"
+        },
+        {
+          "dir": "",
+          "job": "sync",
+          "programs": [
+            "echo",
+            "node",
+            "test"
+          ],
+          "step": "Identify synced sources"
         },
         {
           "dir": "",
@@ -27142,7 +27198,8 @@
         "issues:write"
       ],
       "programs": [
-        "gh"
+        "gh",
+        "git"
       ],
       "pushes": false,
       "pushesForReview": true,
@@ -27150,7 +27207,7 @@
         {
           "boundary": "scripts",
           "depth": 0,
-          "files": 1
+          "files": 2
         },
         {
           "boundary": "src",
@@ -27167,6 +27224,11 @@
         },
         {
           "job": "sync",
+          "path": "scripts/sync-cache-key.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "sync",
           "path": "src/cli.ts",
           "runKind": "executes"
         },
@@ -27177,7 +27239,7 @@
           "runKind": "executes"
         }
       ],
-      "runsCount": 3,
+      "runsCount": 4,
       "secrets": [
         "GITHUB_TOKEN"
       ],
@@ -27214,7 +27276,8 @@
         "products"
       ],
       "uses": [
-        "actions/cache",
+        "actions/cache/restore",
+        "actions/cache/save",
         "actions/checkout",
         "actions/setup-node",
         "nick-fields/retry",
@@ -27346,10 +27409,10 @@
           "boundary": "scripts",
           "depth": 1,
           "enters": {
-            "file": "scripts/check-stale-sync-pr.mjs",
+            "file": "scripts/sync-cache-key.mjs",
             "from": "test/unit/stale-sync-pr.test.ts"
           },
-          "files": 1
+          "files": 2
         }
       ],
       "readers": [],
@@ -27625,8 +27688,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "0080a6f686d59af244458f8ce7a950d54c93461f",
-    "tracked": 3922
+    "commit": "c64a6a1c91deac6061bbc2fb607d93a6f3333c36",
+    "tracked": 3923
   },
   "landings": [
     {
@@ -27894,6 +27957,11 @@
     {
       "readers": [
         {
+          "by": "scripts/sync-cache-key.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        },
+        {
           "by": "test/fuzz/invariants.fuzz.test.ts",
           "call": "literal",
           "confidence": "ast",
@@ -27917,6 +27985,11 @@
     },
     {
       "readers": [
+        {
+          "by": "scripts/sync-cache-key.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        },
         {
           "by": "scripts/verify-citations-sample.mjs",
           "call": "existsSync",
@@ -27944,6 +28017,11 @@
     },
     {
       "readers": [
+        {
+          "by": "scripts/sync-cache-key.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        },
         {
           "by": "src/products-config.ts",
           "call": "existsSync",
@@ -28013,6 +28091,18 @@
     {
       "readers": [
         {
+          "by": "test/unit/stale-sync-pr.test.ts",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "scripts/sync-cache-key.mjs",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "site/astro.config.mjs",
           "call": "content-collection",
           "confidence": "ast"
@@ -28030,6 +28120,17 @@
         }
       ],
       "target": "site/src/content/docs/handbook",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "scripts/sync-cache-key.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        }
+      ],
+      "target": "src",
       "writers": []
     },
     {
