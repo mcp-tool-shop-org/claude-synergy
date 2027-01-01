@@ -17224,15 +17224,15 @@
             {
               "in": "makeContextProvider",
               "kind": "throw",
-              "line": 375
+              "line": 380
             },
             {
               "in": "makeEmbeddingProvider",
               "kind": "throw",
-              "line": 401
+              "line": 406
             }
           ],
-          "hash": "fa1d4d24ca7a4bd922dbb3d177b658494aadc5a36b04bb855d63d46571401d11",
+          "hash": "17f38898e02ed047c95b467fd219e6cbded6909349b98ac72b21f8590b2d9cf5",
           "importNames": [
             {
               "form": "import",
@@ -17364,12 +17364,12 @@
                   "target": null
                 },
                 {
-                  "line": 299,
+                  "line": 303,
                   "name": "transaction",
                   "target": null
                 },
                 {
-                  "line": 328,
+                  "line": 333,
                   "name": "onProgress",
                   "target": null
                 }
@@ -23522,7 +23522,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 53,
+      "testedBy": 54,
       "unresolvedSites": 0
     },
     {
@@ -26334,6 +26334,50 @@
           "testFramework": "vitest"
         },
         {
+          "hash": "308c678174735ebf9e52fd493ede6b45dbe922a216631b44e18a4e0df93e474c",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "src/embed.ts",
+            "test/helpers/temp-db.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "test/unit/vector-replacement.test.ts",
+          "testFramework": "vitest"
+        },
+        {
           "hash": "fc9ee504841debd4941e5ff84b78d19ad3120d3400395dc6f0c4613886904707",
           "importNames": [
             {
@@ -26758,7 +26802,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 59
+          "files": 60
         },
         {
           "boundary": "scripts",
@@ -26850,7 +26894,7 @@
       "tests": [
         {
           "config": "vitest.config.ts",
-          "files": 51,
+          "files": 52,
           "job": "publish-npm",
           "runner": "vitest",
           "step": "Run tests",
@@ -27296,7 +27340,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 59
+          "files": 60
         },
         {
           "boundary": "scripts",
@@ -27380,7 +27424,7 @@
         {
           "config": "vitest.config.ts",
           "coverage": true,
-          "files": 51,
+          "files": 52,
           "job": "test",
           "runner": "vitest",
           "step": "Run tests with coverage",
@@ -27581,8 +27625,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "9f87cd4f94e8622e7db40f1b440ed409222e1837",
-    "tracked": 3921
+    "commit": "0080a6f686d59af244458f8ce7a950d54c93461f",
+    "tracked": 3922
   },
   "landings": [
     {
@@ -28480,7 +28524,7 @@
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 90,
+  "testFiles": 91,
   "testsLeftOut": [
     {
       "config": "vitest.config.ts",

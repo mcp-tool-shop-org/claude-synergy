@@ -237,12 +237,16 @@ export async function embedAll(db: Database.Database, opts: EmbedOptions): Promi
 
   // Batch-embed with checkpoint support
   const batchSize = opts.batchSize ?? 64;
+  // REPLACE can allocate a new rowid and leave the old vector behind.
+  // Explicit deletion also fires the FTS delete trigger before reinsertion.
+  const takeChunkId = db.prepare('DELETE FROM chunks WHERE change_id = ? RETURNING id')
+    .safeIntegers().pluck();
   const insertChunk = db.prepare(`
-    INSERT OR REPLACE INTO chunks
-      (change_id, product, package, release_version, released_at, context_prefix, original_text, contextualized, context_provider, embedding_model, embedded_at)
+    INSERT INTO chunks
+      (id, change_id, product, package, release_version, released_at, context_prefix, original_text, contextualized, context_provider, embedding_model, embedded_at)
     VALUES
-      (@change_id, @product, @package, @release_version, @released_at, @context_prefix, @original_text, @contextualized, @context_provider, @embedding_model, @embedded_at)
-  `);
+      (@id, @change_id, @product, @package, @release_version, @released_at, @context_prefix, @original_text, @contextualized, @context_provider, @embedding_model, @embedded_at)
+  `).safeIntegers();
 
   const deleteVec = db.prepare(`DELETE FROM chunks_vec WHERE rowid = ?`);
   const insertVec = db.prepare(`INSERT INTO chunks_vec(rowid, embedding) VALUES (?, ?)`);
@@ -302,6 +306,7 @@ export async function embedAll(db: Database.Database, opts: EmbedOptions): Promi
         const prefix = contextsByChange.get(c.changeId) ?? '';
         const contextualized = prefix ? `${prefix}\n\n${c.text}` : c.text;
         const result = insertChunk.run({
+          id: takeChunkId.get(c.changeId) ?? null,
           change_id: c.changeId,
           product: c.product,
           package: c.packageName,
@@ -314,7 +319,7 @@ export async function embedAll(db: Database.Database, opts: EmbedOptions): Promi
           embedding_model: `${emb.name}:${emb.model}`,
           embedded_at: new Date().toISOString(),
         });
-        const chunkId = Number(result.lastInsertRowid);
+        const chunkId = result.lastInsertRowid;
         deleteVec.run(chunkId);
         // sqlite-vec requires BigInt rowid + Float32Array (not Buffer) per its npm contract
         insertVec.run(BigInt(chunkId), vectors[j]);

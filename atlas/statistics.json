@@ -279,28 +279,28 @@
         "path": "SHIP_GATE.md"
       },
       {
-        "commits": 13,
-        "lines": 562,
+        "commits": 14,
+        "lines": 576,
         "path": "atlas/README.md"
       },
       {
-        "commits": 2,
-        "lines": 84,
+        "commits": 3,
+        "lines": 85,
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 13,
-        "lines": 2220,
+        "commits": 14,
+        "lines": 2286,
         "path": "atlas/page.json"
       },
       {
-        "commits": 13,
-        "lines": 49696,
+        "commits": 14,
+        "lines": 51419,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 13,
-        "lines": 53994,
+        "commits": 14,
+        "lines": 55263,
         "path": "atlas/structure.json"
       },
       {
@@ -11894,9 +11894,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-30T06:53:55.455Z",
+  "generatedAt": "2027-01-01T10:11:10.912Z",
   "generatedFrom": {
-    "commit": "9f87cd4f94e8622e7db40f1b440ed409222e1837"
+    "commit": "0080a6f686d59af244458f8ce7a950d54c93461f"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -11952,9 +11952,9 @@
     {
       "a": "package.json",
       "b": "pnpm-lock.yaml",
-      "either": 21,
-      "shared": 11,
-      "strength": 0.52381
+      "either": 20,
+      "shared": 10,
+      "strength": 0.5
     }
   ],
   "parameters": {
@@ -11967,16 +11967,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-30T01:52:44-05:00",
-    "inScopeFiles": 3926,
+    "headDate": "2026-12-30T01:57:09-05:00",
+    "inScopeFiles": 3927,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 51,
+    "qualifyingCommits": 50,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-03T06:52:44.000Z",
+    "since": "2026-07-03T06:57:09.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

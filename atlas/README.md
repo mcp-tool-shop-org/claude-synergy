@@ -1,19 +1,19 @@
 # claude-synergy: how it works
 
-Mapped at 2026-12-30 from commit 9f87cd4 by Atlas 1.28.0.
+Mapped at 2027-01-01 from commit 0080a6f by Atlas 1.28.0.
 
 ## What this is
 
-10 parts, mostly Markdown (3466 files); code in TypeScript (97), JavaScript (10), HTML (3), CSS (2), Python (2), Astro (1) and shell (1). Work enters through 8 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.
+10 parts, mostly Markdown (3466 files); code in TypeScript (98), JavaScript (10), HTML (3), CSS (2), Python (2), Astro (1) and shell (1). Work enters through 8 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.
 
-## What changed since 2026-12-08 (2d00d3b)
+## What changed since 2026-12-30 (9f87cd4)
 
-Nothing structural changed since 2026-12-08; 310 files added and 7 changed content.
+Nothing structural changed since 2026-12-30; 1 file added and 1 changed content.
 
 ## What comes in
 
-1. **Tests.** On a pull request to main; on a push to main except when only **.md, LICENSE or docs/** change; or by hand. Runs test/fuzz/, test/integration/, test/regression/ and 42 more; builds src/cli.ts and src/mcp-server.ts; checks src/.
-2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs test/fuzz/, test/integration/, test/regression/ and 42 more; builds src/cli.ts and src/mcp-server.ts; checks src/.
+1. **Tests.** On a pull request to main; on a push to main except when only **.md, LICENSE or docs/** change; or by hand. Runs test/fuzz/, test/integration/, test/regression/ and 43 more; builds src/cli.ts and src/mcp-server.ts; checks src/.
+2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs test/fuzz/, test/integration/, test/regression/ and 43 more; builds src/cli.ts and src/mcp-server.ts; checks src/.
 3. **Daily sync.** On a schedule (`0 12 * * 1`), Monday at 12:00 UTC; or by hand. Runs scripts/check-stale-sync-pr.mjs and src/cli.ts; builds src/mcp-server.ts.
 4. **Deploy site to GitHub Pages.** On a pull request to main touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 5. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`47 1 * * 3`), Wednesday at 01:47 UTC; or by hand. Runs no file this map can see.
@@ -23,7 +23,7 @@ Nothing structural changed since 2026-12-08; 310 files added and 7 changed conte
 
 ## What happens through Tests
 
-1. The workflow runs 51 files in test; it builds src/cli.ts and src/mcp-server.ts in src; it checks src/ in src.
+1. The workflow runs 52 files in test; it builds src/cli.ts and src/mcp-server.ts in src; it checks src/ in src.
 2. That reaches scripts (1 file).
 3. It uploads coverage to Codecov.
 
@@ -33,7 +33,7 @@ Tests writes nothing in the files this map could read; 1 file could not be.
 
 ## The other doors
 
-**Release** runs test/fuzz/, test/integration/, test/regression/ and 42 more, builds src/cli.ts and src/mcp-server.ts, checks src/, reaches scripts, publishes to npm, and creates a GitHub release.
+**Release** runs test/fuzz/, test/integration/, test/regression/ and 43 more, builds src/cli.ts and src/mcp-server.ts, checks src/, reaches scripts, publishes to npm, and creates a GitHub release.
 
 **Daily sync** runs scripts/check-stale-sync-pr.mjs and src/cli.ts, builds src/mcp-server.ts, writes to LATEST.txt and PRODUCTS.txt, commits LATEST.txt, PRODUCTS.txt, SOURCES.md (written by people), URGENT_FINDINGS.md (written by people), data/ and products/ (written by people), then pushes to a branch for review, never to main, runs gh, and opens an issue.
 
