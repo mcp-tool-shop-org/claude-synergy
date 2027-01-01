@@ -63,33 +63,70 @@
     "fileCounts": {
       "added": 1,
       "assigned": 0,
-      "changed": 1,
+      "changed": 3,
       "moved": 0,
-      "parts": 2,
+      "parts": 4,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "Daily sync now also runs scripts/sync-cache-key.mjs.",
+        "subjects": [
+          ".github/workflows/sync.yml",
+          "scripts/sync-cache-key.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "pnpm-lock.yaml is now also read by scripts/sync-cache-key.mjs.",
+        "subjects": [
+          "pnpm-lock.yaml",
+          "scripts/sync-cache-key.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "products/ is now also read by scripts/sync-cache-key.mjs.",
+        "subjects": [
+          "products/",
+          "scripts/sync-cache-key.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "products.yaml is now also read by scripts/sync-cache-key.mjs.",
+        "subjects": [
+          "products.yaml",
+          "scripts/sync-cache-key.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "And 2 more new writers and readers of places.",
+        "subjects": []
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-30; 1 file added and 1 changed content.",
+        "sentence": "1 file added and 3 changed content, across 4 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "9f87cd4f94e8622e7db40f1b440ed409222e1837",
-      "generatedAt": "2026-12-30T06:53:55.455Z"
+      "commit": "0080a6f686d59af244458f8ce7a950d54c93461f",
+      "generatedAt": "2027-01-01T10:11:10.912Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "0080a6f686d59af244458f8ce7a950d54c93461f",
+  "commit": "c64a6a1c91deac6061bbc2fb607d93a6f3333c36",
   "defaultBranch": "main",
-  "derived": "10 parts, mostly Markdown (3466 files); code in TypeScript (98), JavaScript (10), HTML (3), CSS (2), Python (2), Astro (1) and shell (1). Work enters through 8 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.",
+  "derived": "10 parts, mostly Markdown (3466 files); code in TypeScript (98), JavaScript (11), HTML (3), CSS (2), Python (2), Astro (1) and shell (1). Work enters through 8 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.",
   "doors": [
     {
       "builds": [
@@ -120,7 +157,7 @@
         {
           "boundary": "scripts",
           "depth": 1,
-          "files": 1
+          "files": 2
         }
       ],
       "runs": [
@@ -170,7 +207,7 @@
         {
           "boundary": "scripts",
           "depth": 1,
-          "files": 1
+          "files": 2
         }
       ],
       "runs": [
@@ -206,7 +243,8 @@
       ],
       "name": "Daily sync",
       "programs": [
-        "gh"
+        "gh",
+        "git"
       ],
       "pushes": false,
       "pushesForReview": true,
@@ -214,7 +252,7 @@
         {
           "boundary": "scripts",
           "depth": 0,
-          "files": 1
+          "files": 2
         },
         {
           "boundary": "src",
@@ -224,9 +262,10 @@
       ],
       "runs": [
         "scripts/check-stale-sync-pr.mjs",
+        "scripts/sync-cache-key.mjs",
         "src/cli.ts"
       ],
-      "runsCount": 2,
+      "runsCount": 3,
       "runsMore": 0,
       "sends": [
         "opens an issue"
@@ -463,12 +502,12 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-01T10:11:10.912Z",
+  "generatedAt": "2027-01-01T10:37:14.347Z",
   "limits": [
     "1 file uses syntax the parser cannot read (test/unit/db.binding.test.ts), so what it imports is not known.",
     "1 write and 5 reads use paths built at run time and are not named here.",
     "9 writes and 67 reads go to a path their caller passes, not to this repository.",
-    "8 reads go to the directory the command is run in (pnpm-lock.yaml, products.yaml, schema-vec.sql and 1 more place), not to this repository.",
+    "9 reads go to the directory the command is run in, not to this repository.",
     "1 read goes to the directory the command is run in (data/) or a path its caller passes, not to this repository.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],

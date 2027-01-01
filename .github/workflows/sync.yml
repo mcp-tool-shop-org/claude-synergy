@@ -97,15 +97,24 @@ jobs:
       - name: Build CLI
         run: pnpm build
 
-      # data/*.db is gitignored, so without this every run re-embedded all
-      # ~17k chunks from scratch (~28 min on CPU). Restoring the previous DB
-      # makes embed incremental; the first (cold) run still needs the long budget.
+      # Never feed a DB from an unmerged sync into an older checkout. A cold
+      # start is safer than retaining absent releases when a feed is partial.
+      # Until the sources merge, runs may recompute those embeddings. Only a
+      # matching checkout can reuse the snapshot saved before the stale alarm.
+      - name: Identify checkout sources
+        id: checkout_sources
+        run: |
+          prefix=$(node scripts/sync-cache-key.mjs)
+          test -n "$prefix"
+          echo "prefix=$prefix" >> "$GITHUB_OUTPUT"
+
       - name: Restore sync database cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: restore_db
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: data/claude-synergy.db
-          key: sync-db-${{ github.run_id }}
-          restore-keys: sync-db-
+          key: ${{ steps.checkout_sources.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ${{ steps.checkout_sources.outputs.prefix }}
 
       # One attempt: a retry would re-run a 20+ minute embed inside the same job budget.
       - name: Sync (fetch + ingest + embed)
@@ -120,6 +129,25 @@ jobs:
         run: |
           node dist/cli.js --no-stamp products > PRODUCTS.txt
           node dist/cli.js --no-stamp latest --limit 50 > LATEST.txt
+
+      # The CLI and both summary readers have exited. Only cache a complete
+      # standalone DB, under the sources that produced it, before the stale alarm.
+      - name: Identify synced sources
+        id: synced_sources
+        run: |
+          test -s "$CLAUDE_SYNERGY_DB"
+          test ! -s "$CLAUDE_SYNERGY_DB-wal"
+          test ! -s "$CLAUDE_SYNERGY_DB-journal"
+          prefix=$(node scripts/sync-cache-key.mjs)
+          test -n "$prefix"
+          echo "prefix=$prefix" >> "$GITHUB_OUTPUT"
+
+      - name: Save sync database cache
+        if: ${{ success() && steps.restore_db.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: data/claude-synergy.db
+          key: ${{ steps.synced_sources.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
 
       # Push the rolling branch and file one tracking issue for a maintainer to
       # turn into a PR and merge. GITHUB_TOKEN cannot open a PR under this org's
