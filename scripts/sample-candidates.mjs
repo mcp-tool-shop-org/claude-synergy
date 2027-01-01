@@ -9,6 +9,7 @@
 //   node scripts/sample-candidates.mjs --count 30 [--out path] [--seed N]
 
 import Database from 'better-sqlite3';
+import { integerArg, releaseJoin } from './dataset-citations.mjs';
 import { writeFileSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,11 +22,15 @@ const getArg = (name, def) => {
   const i = args.indexOf(`--${name}`);
   return i >= 0 ? args[i + 1] : def;
 };
-const COUNT = parseInt(getArg('count', '30'), 10);
+const COUNT = integerArg(getArg('count', '30'));
 const OUT = getArg('out', null);
-const SEED = parseInt(getArg('seed', String(Date.now())), 10);
+const SEED = integerArg(getArg('seed', String(Date.now())));
+if (!Number.isSafeInteger(SEED) || !Number.isSafeInteger(COUNT) || COUNT < 1) {
+  console.error('--seed must be a safe integer and --count a positive safe integer');
+  process.exit(2);
+}
 
-// Deterministic-ish shuffle via mulberry32 from a seed.
+// Deterministic shuffle via mulberry32 from a seed.
 function mulberry32(a) {
   return function () {
     a |= 0;
@@ -51,14 +56,28 @@ const rng = mulberry32(SEED);
 
 // Pull all change rows joined with release metadata. The corpus is small
 // enough (~6,573 rows) that loading everything is fine.
-const all = db
+const rows = db
   .prepare(
     `SELECT c.product, c.version, c.ordinal, c.kind, c.text AS change_text,
             r.released_at, r.source_url
      FROM changes c
-     JOIN releases r ON r.product = c.product AND r.version = c.version`,
+     ${releaseJoin}
+     ORDER BY c.product, c.version, c.ordinal, c.package`,
   )
   .all();
+
+// Adjacent packages can share one v1 ID. Exclude every member of a
+// collision before stratification, even if only one would be sampled.
+const changeId = r => `${r.product}/${r.version}/${r.ordinal}`;
+const all = rows.filter((row, i) => {
+  const id = changeId(row);
+  if (i && changeId(rows[i - 1]) === id) return false;
+  if (i + 1 < rows.length && changeId(rows[i + 1]) === id) {
+    console.error('Skipping ambiguous v1 citation:', id);
+    return false;
+  }
+  return true;
+});
 
 // Build stratification keys: product family + kind_hint.
 // We don't want 30 entries all from claude-code; force breadth.
@@ -99,9 +118,9 @@ for (const key of cellKeys) {
 // If we still don't have COUNT (small dataset), top up by random sampling
 // across everything we haven't picked yet.
 if (selected.length < COUNT) {
-  const used = new Set(selected.map((r) => `${r.product}/${r.version}/${r.ordinal}`));
+  const used = new Set(selected.map(changeId));
   const remaining = shuffle(
-    all.filter((r) => !used.has(`${r.product}/${r.version}/${r.ordinal}`)),
+    all.filter((r) => !used.has(changeId(r))),
     rng,
   );
   for (const r of remaining) {
@@ -119,7 +138,7 @@ const candidates = selected.slice(0, COUNT).map((r) => ({
   kind_hint: r.kind ?? 'unknown',
   change_text: r.change_text,
   source_url: r.source_url ?? '',
-  change_id: `${r.product}/${r.version}/${r.ordinal}`,
+  change_id: changeId(r),
 }));
 
 const payload = {

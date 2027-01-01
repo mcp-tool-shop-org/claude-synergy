@@ -61,61 +61,32 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 2,
       "assigned": 0,
-      "changed": 3,
+      "changed": 5,
       "moved": 0,
-      "parts": 4,
+      "parts": 3,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "Daily sync now also runs scripts/sync-cache-key.mjs.",
-        "subjects": [
-          ".github/workflows/sync.yml",
-          "scripts/sync-cache-key.mjs"
-        ]
-      },
-      {
         "kind": "landing",
-        "sentence": "pnpm-lock.yaml is now also read by scripts/sync-cache-key.mjs.",
+        "sentence": "scripts/ is now read by test/integration/dataset-citations.test.ts.",
         "subjects": [
-          "pnpm-lock.yaml",
-          "scripts/sync-cache-key.mjs"
+          "scripts/",
+          "test/integration/dataset-citations.test.ts"
         ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "products/ is now also read by scripts/sync-cache-key.mjs.",
-        "subjects": [
-          "products/",
-          "scripts/sync-cache-key.mjs"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "products.yaml is now also read by scripts/sync-cache-key.mjs.",
-        "subjects": [
-          "products.yaml",
-          "scripts/sync-cache-key.mjs"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "And 2 more new writers and readers of places.",
-        "subjects": []
       },
       {
         "kind": "counts",
-        "sentence": "1 file added and 3 changed content, across 4 parts.",
+        "sentence": "2 files added and 5 changed content, across 3 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "0080a6f686d59af244458f8ce7a950d54c93461f",
-      "generatedAt": "2027-01-01T10:11:10.912Z"
+      "commit": "c64a6a1c91deac6061bbc2fb607d93a6f3333c36",
+      "generatedAt": "2027-01-01T10:37:14.347Z"
     },
     "unchanged": false
   },
@@ -124,9 +95,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "c64a6a1c91deac6061bbc2fb607d93a6f3333c36",
+  "commit": "9a2b7db01c3e93c97514f77afb51ab8ba1e5f385",
   "defaultBranch": "main",
-  "derived": "10 parts, mostly Markdown (3466 files); code in TypeScript (98), JavaScript (11), HTML (3), CSS (2), Python (2), Astro (1) and shell (1). Work enters through 8 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.",
+  "derived": "10 parts, mostly Markdown (3466 files); code in TypeScript (99), JavaScript (12), HTML (3), CSS (2), Python (2), Astro (1) and shell (1). Work enters through 8 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.",
   "doors": [
     {
       "builds": [
@@ -152,7 +123,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 60
+          "files": 61
         },
         {
           "boundary": "scripts",
@@ -202,7 +173,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 60
+          "files": 61
         },
         {
           "boundary": "scripts",
@@ -502,13 +473,14 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-01T10:37:14.347Z",
+  "generatedAt": "2027-01-01T10:56:50.242Z",
   "limits": [
     "1 file uses syntax the parser cannot read (test/unit/db.binding.test.ts), so what it imports is not known.",
     "1 write and 5 reads use paths built at run time and are not named here.",
     "9 writes and 67 reads go to a path their caller passes, not to this repository.",
     "9 reads go to the directory the command is run in, not to this repository.",
     "1 read goes to the directory the command is run in (data/) or a path its caller passes, not to this repository.",
+    "1 command is built at run time and not followed, and it is in tests.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
   "mainDoor": ".github/workflows/test.yml",
@@ -548,9 +520,9 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 91,
+  "testFiles": 92,
   "testedBy": {
-    "scripts": 1,
+    "scripts": 2,
     "src": 54
   },
   "testedCodeParts": 2,

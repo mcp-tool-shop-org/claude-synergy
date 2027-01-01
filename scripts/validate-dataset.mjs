@@ -31,6 +31,7 @@ import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { resolve, dirname, join, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Database from 'better-sqlite3';
+import { citationLookup, resolveCitation } from './dataset-citations.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '..');
@@ -45,7 +46,6 @@ const VALID_KINDS = new Set([
 const VALID_SEVERITIES = new Set(['low', 'medium', 'high']);
 const VALID_REVIEW_ACTIONS = new Set(['approved', 'edited', 'rejected', 'pending']);
 const VALID_FAITHFULNESS = new Set(['ok', 'missing-citation', 'citation-mismatch']);
-const EXTERNAL_NAMESPACES = new Set(['external-ghsa', 'external-cve']);
 
 // Non-imperative first words. STYLE.md says action_text must be verb-first; this
 // is the mechanical proxy. The list comes straight from the verifier's spec
@@ -59,8 +59,6 @@ const NON_IMPERATIVE_FIRST_WORDS = new Set([
 ]);
 
 const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-const HTTP_URL_RE = /^https?:\/\/\S+$/;
-const PRODUCT_SLUG_RE = /^[a-z0-9][a-z0-9-]*$/;
 const ID_RE = /^syn-[A-Za-z0-9._@-]+$/;
 const TAG_RE = /^[a-z0-9][a-z0-9-]*$/;
 
@@ -84,7 +82,7 @@ function err(file, rule, message, severity = 'error') {
 }
 
 // ── Per-entry validation ─────────────────────────────────────────────────────
-function validateEntry(filename, data, releaseExistsStmt) {
+function validateEntry(filename, data, lookup) {
   // Structural: required top-level fields
   for (const k of ['id', 'schema_version', 'input', 'output', 'provenance', 'quality']) {
     if (!(k in data)) {
@@ -117,38 +115,8 @@ function validateEntry(filename, data, releaseExistsStmt) {
       err(filename, 'input.released_at', `must be YYYY-MM-DD or null; got ${JSON.stringify(inp.released_at)}`);
     }
   }
-  if (typeof inp.source_url === 'string' && !HTTP_URL_RE.test(inp.source_url)) {
-    err(filename, 'source_url', `not a valid http(s) URL: ${JSON.stringify(inp.source_url)}`);
-  }
-  // change_id namespace: corpus product slug OR external-{ghsa,cve}
-  const changeIdParts = (inp.change_id ?? '').split('/');
-  const changeIdNamespace = changeIdParts[0];
-  const changeIdOrdinal = changeIdParts[changeIdParts.length - 1];
-  if (changeIdNamespace.startsWith('external-')) {
-    if (!EXTERNAL_NAMESPACES.has(changeIdNamespace)) {
-      err(
-        filename,
-        'change_id.namespace',
-        `unknown external namespace ${JSON.stringify(changeIdNamespace)}; allowed: ${[...EXTERNAL_NAMESPACES].join(', ')}`,
-      );
-    }
-  } else if (!PRODUCT_SLUG_RE.test(changeIdNamespace)) {
-    err(
-      filename,
-      'change_id.namespace',
-      `change_id namespace ${JSON.stringify(changeIdNamespace)} matches neither product slug nor external-{ghsa,cve}`,
-    );
-  }
-  // Ordinal: last segment must be a positive integer. Symmetric with the
-  // namespace check above and matches the schema.v1.json regex (`.../[0-9]+$`).
-  // Pre-fix, `aider/0.19.1/notanumber` slipped through.
-  if (changeIdParts.length >= 2 && !/^[0-9]+$/.test(changeIdOrdinal ?? '')) {
-    err(
-      filename,
-      'change_id.ordinal',
-      `change_id ordinal must be a positive integer; got ${JSON.stringify(changeIdOrdinal)}`,
-    );
-  }
+  const citation = resolveCitation(inp, lookup);
+  if (citation.rule) err(filename, citation.rule, citation.message);
 
   // ── output ──
   const out = data.output ?? {};
@@ -221,24 +189,6 @@ function validateEntry(filename, data, releaseExistsStmt) {
     err(filename, 'quality.schema_valid', `must be boolean; got ${typeof qual.schema_valid}`);
   }
 
-  // ── Citation resolution (DB-backed) ──
-  if (releaseExistsStmt && !changeIdNamespace.startsWith('external-')) {
-    if (inp.product && inp.version) {
-      const row = releaseExistsStmt.get(inp.product, inp.version);
-      if (!row) {
-        err(filename, 'citation.unresolved', `corpus citation not in DB: ${inp.product}@${inp.version}`);
-      }
-    }
-  } else if (changeIdNamespace.startsWith('external-')) {
-    if (!HTTP_URL_RE.test(inp.source_url ?? '')) {
-      err(
-        filename,
-        'citation.external_no_url',
-        `external citation (${changeIdNamespace}) requires valid http(s) source_url`,
-      );
-    }
-  }
-
   return { id: data.id, change_id: inp.change_id, product: inp.product, version: inp.version };
 }
 
@@ -253,10 +203,10 @@ const files = readdirSync(ENTRIES_DIR).filter((f) => f.endsWith('.json')).sort()
 
 // DB (optional — citation resolution needs it, but per-entry shape rules don't)
 let db = null;
-let releaseExistsStmt = null;
+let lookup = null;
 if (existsSync(DB_PATH)) {
   db = new Database(DB_PATH, { readonly: true });
-  releaseExistsStmt = db.prepare('SELECT 1 FROM releases WHERE product = ? AND version = ?');
+  lookup = citationLookup(db);
 } else {
   // Soft warning — citation checks will be skipped but shape rules still run.
   err('(setup)', 'db.missing', `DB not found at ${DB_PATH}; corpus citation resolution skipped`, 'warning');
@@ -275,7 +225,7 @@ for (const filename of files) {
     err(filename, 'json.parse', `invalid JSON: ${e.message}`);
     continue;
   }
-  const meta = validateEntry(filename, data, releaseExistsStmt);
+  const meta = validateEntry(filename, data, lookup);
 
   // Cross-entry: duplicate id
   if (meta.id && idSeen.has(meta.id)) {

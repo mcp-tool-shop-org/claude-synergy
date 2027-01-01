@@ -2,20 +2,8 @@
 // Build training.jsonl + holdout.jsonl from the curated changelog-actions
 // dataset entries.
 //
-// Citation resolver:
-//   - **corpus-bound** entries are validated by DB lookup against the
-//     `releases` table. The DB stores the canonical (product, version)
-//     mapping for every release file on disk — including multi-package
-//     monorepos (anthropic-sdk-typescript's sdk-/aws-sdk-/bedrock-sdk-
-//     tracks, where input.version='0.72.0' resolves to sdk-0.72.0.md)
-//     and scoped-npm packages (continue-dev @continuedev/config-yaml@1.38.0,
-//     mcp-typescript-sdk @modelcontextprotocol/client@2.0.0-alpha.1).
-//   - **external-* namespaces** (currently external-ghsa, external-cve)
-//     skip the corpus lookup and instead require a valid http(s) source_url.
-//     This exception is documented in SCHEMA.md and exists because some
-//     security advisories (e.g. backpropagate GHSA-f65r-h4g3-3h9h) are
-//     load-bearing training signal but reference products outside the
-//     claude-synergy 37-tracked-products set.
+// Eligible entries must identify one corpus change or a supported external
+// advisory. Reject bad citations before touching the previous split or manifest.
 //
 // Split:
 //   Stratified 80/20 by output.kind. Each kind gets at least 1 holdout
@@ -30,16 +18,13 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Database from 'better-sqlite3';
+import { citationLookup, integerArg, resolveCitation } from './dataset-citations.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '..');
 const ENTRIES_DIR = join(REPO_ROOT, 'dataset', 'changelog-actions', 'v1', 'entries');
 const OUT_DIR = join(REPO_ROOT, 'dataset', 'changelog-actions', 'v1');
 const DB_PATH = join(REPO_ROOT, 'data', 'claude-synergy.db');
-
-// External-citation namespaces. Entries whose change_id begins with one of
-// these segments skip the corpus-DB lookup but must carry a real source_url.
-const EXTERNAL_NAMESPACES = new Set(['external-ghsa', 'external-cve']);
 
 // Closed enums — entries with out-of-enum kind/severity are rejected at the
 // citation step rather than silently bucketing into a phantom class.
@@ -53,13 +38,13 @@ const VALID_SEVERITIES = new Set(['low', 'medium', 'high']);
 const args = process.argv.slice(2);
 const arg = (name, def) => {
   const m = args.find((a) => a.startsWith(`--${name}=`));
-  return m ? m.split('=')[1] : def;
+  return m ? m.slice(name.length + 3) : def;
 };
 
 const INCLUDE_PENDING = args.includes('--include-pending');
-const HOLDOUT_FRACTION = parseFloat(arg('holdout', '0.2'));
+const HOLDOUT_FRACTION = Number(arg('holdout', '0.2'));
 const SEED_RAW = arg('seed', '2026052403');
-const SEED = parseInt(SEED_RAW, 10);
+const SEED = integerArg(SEED_RAW);
 
 if (!(HOLDOUT_FRACTION > 0 && HOLDOUT_FRACTION < 1)) {
   console.error(`--holdout must be in (0, 1); got ${HOLDOUT_FRACTION}`);
@@ -121,7 +106,7 @@ if (!existsSync(DB_PATH)) {
 }
 
 const db = new Database(DB_PATH, { readonly: true });
-const releaseExists = db.prepare('SELECT 1 FROM releases WHERE product = ? AND version = ?');
+const lookup = citationLookup(db);
 
 const validated = [];
 const rejected = [];
@@ -147,48 +132,39 @@ for (const { filename, data } of entries) {
     continue;
   }
 
-  const ci = data.input.change_id ?? '';
-  const namespace = ci.split('/')[0];
-
-  // External namespace path
-  if (EXTERNAL_NAMESPACES.has(namespace)) {
-    const url = data.input.source_url ?? '';
-    if (!/^https?:\/\/.+/.test(url)) {
-      rejected.push({
-        filename,
-        reason: `external citation (${namespace}) missing valid http(s) source_url: ${JSON.stringify(url)}`,
-      });
-      continue;
-    }
-    validated.push({ filename, data, citation_kind: 'external' });
+  const citation = resolveCitation(data.input, lookup);
+  if (citation.rule) {
+    rejected.push({ filename, reason: citation.rule + ': ' + citation.message });
     continue;
   }
-
-  // Corpus-bound path — DB resolves multi-package + scoped-npm canonically
-  const row = releaseExists.get(data.input.product, data.input.version);
-  if (!row) {
-    rejected.push({
-      filename,
-      reason: `corpus citation not resolved against releases table: ${data.input.product}@${data.input.version} (change_id=${ci})`,
-    });
-    continue;
-  }
-  validated.push({ filename, data, citation_kind: 'corpus' });
+  validated.push({ filename, data, citation_kind: citation.kind });
 }
 
 console.log(`Citations: ${validated.length} resolved, ${rejected.length} rejected`);
-if (rejected.length > 0) {
-  for (const r of rejected.slice(0, 10)) console.error('  REJECT:', r.filename, '—', r.reason);
-  if (rejected.length > 10) console.error(`  ... ${rejected.length - 10} more`);
-}
 
 // ── Review-action filter ─────────────────────────────────────────────────────
 const approvedStates = INCLUDE_PENDING
   ? new Set(['approved', 'edited', 'pending'])
   : new Set(['approved', 'edited']);
 
-const eligible = validated.filter((v) => approvedStates.has(v.data.provenance?.review_action));
+const included = new Set(entries
+  .filter(e => approvedStates.has(e.data.provenance?.review_action))
+  .map(e => e.filename));
+const blocking = rejected.filter(r => included.has(r.filename));
+const seen = new Map();
+const eligible = validated.filter(v => included.has(v.filename));
 console.log(`Eligible after review-action filter: ${eligible.length} (allowed states: ${[...approvedStates].join(', ')})`);
+
+for (const { filename, data } of eligible) {
+  const id = data.input.change_id;
+  if (seen.has(id)) blocking.push({ filename, reason: 'duplicate citation ' + id + ' in ' + seen.get(id) });
+  seen.set(id, filename);
+}
+if (blocking.length) {
+  for (const r of blocking) console.error('Invalid eligible entry:', r.filename, '—', r.reason);
+  db.close();
+  process.exit(1);
+}
 
 if (eligible.length === 0) {
   console.error('No eligible entries. Pass --include-pending to include entries still under review.');
