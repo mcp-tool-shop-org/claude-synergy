@@ -61,59 +61,68 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 1,
+      "added": 2,
       "assigned": 0,
-      "changed": 18,
+      "changed": 8,
       "moved": 0,
-      "parts": 5,
+      "parts": 3,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "door",
-        "sentence": "Tests now also runs scripts/lint.mjs.",
+        "sentence": "Release now also runs test/site-a11y.test.ts.",
+        "subjects": [
+          ".github/workflows/release.yml",
+          "test/site-a11y.test.ts"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Tests now also runs test/site-a11y.test.ts.",
         "subjects": [
           ".github/workflows/test.yml",
-          "scripts/lint.mjs"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "src/ is now also read by scripts/lint.mjs.",
-        "subjects": [
-          "src/",
-          "scripts/lint.mjs"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "src/mcp-server.ts is now also read by scripts/lint.mjs.",
-        "subjects": [
-          "src/mcp-server.ts",
-          "scripts/lint.mjs"
+          "test/site-a11y.test.ts"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "1 file added and 18 changed content, across 5 parts.",
+        "sentence": "2 files added and 8 changed content, across 3 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "9a2b7db01c3e93c97514f77afb51ab8ba1e5f385",
-      "generatedAt": "2027-01-01T10:56:50.242Z"
+      "commit": "38fcb0d3f61deecd57889c51675d972923780165",
+      "generatedAt": "2027-01-02T05:04:59.366Z"
     },
     "unchanged": false
   },
-  "changesTogether": [],
+  "changesTogether": [
+    {
+      "a": "src/cli.ts",
+      "b": "src/mcp-server.ts",
+      "either": 7,
+      "partLabels": [
+        "src",
+        "src"
+      ],
+      "parts": [
+        "src",
+        "src"
+      ],
+      "relation": "inside",
+      "shared": 4
+    }
+  ],
   "changesTogetherNote": [
+    "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "38fcb0d3f61deecd57889c51675d972923780165",
+  "commit": "2416bd62dbd47037dd959ce6d28dd02381f89790",
   "defaultBranch": "main",
-  "derived": "10 parts, mostly Markdown (3466 files); code in TypeScript (99), JavaScript (13), HTML (3), CSS (2), Python (2), Astro (1) and shell (1). Work enters through 8 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.",
+  "derived": "10 parts, mostly Markdown (3466 files); code in TypeScript (100), JavaScript (13), HTML (3), Astro (2), CSS (2), Python (2) and shell (1). Work enters through 8 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.",
   "doors": [
     {
       "builds": [
@@ -144,7 +153,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 61
+          "files": 62
         }
       ],
       "runs": [
@@ -152,10 +161,11 @@
         "test/fuzz/",
         "test/integration/",
         "test/regression/",
+        "test/site-a11y.test.ts",
         "test/unit/"
       ],
-      "runsCount": 5,
-      "runsMore": 44,
+      "runsCount": 6,
+      "runsMore": 45,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -190,7 +200,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 61
+          "files": 62
         },
         {
           "boundary": "scripts",
@@ -202,10 +212,11 @@
         "test/fuzz/",
         "test/integration/",
         "test/regression/",
+        "test/site-a11y.test.ts",
         "test/unit/"
       ],
-      "runsCount": 4,
-      "runsMore": 43,
+      "runsCount": 5,
+      "runsMore": 44,
       "sends": [
         "publishes to npm",
         "creates a GitHub release"
@@ -289,7 +300,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 5
+          "files": 6
         }
       ],
       "runs": [
@@ -490,7 +501,7 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-02T05:04:59.366Z",
+  "generatedAt": "2027-01-02T09:53:27.894Z",
   "limits": [
     "1 file uses syntax the parser cannot read (test/unit/db.binding.test.ts), so what it imports is not known.",
     "1 write and 6 reads use paths built at run time and are not named here.",
@@ -537,7 +548,7 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 92,
+  "testFiles": 93,
   "testedBy": {
     "scripts": 2,
     "src": 54

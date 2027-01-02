@@ -1,3 +1,13 @@
 @import "tailwindcss";
 @import "@mcptoolshop/site-theme/styles/theme.css";
 @source "../../node_modules/@mcptoolshop/site-theme";
+
+@theme {
+  /* WCAG 2.2 SC 1.4.11 Non-text Contrast (>= 3:1 against #09090b surface: #71717a is 4.26:1) */
+  --color-edge: #71717a;
+}
+
+/* WCAG 2.2 SC 1.4.10 Reflow at 320px: prevent grid code cards and tables from widening the viewport. */
+.grid > .rounded-2xl { min-width: 0; }
+.overflow-hidden:has(> table) { overflow-x: auto; }
+pre, code { max-width: 100%; }

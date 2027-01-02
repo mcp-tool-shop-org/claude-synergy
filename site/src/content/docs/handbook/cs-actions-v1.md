@@ -72,7 +72,7 @@ cs-actions:v1 learned [locked rule 3 from the schema](https://github.com/mcp-too
 
 `unknown` is the **only** class where cs-actions:v1 did worse than the qwen3:8b base.
 
-| | qwen3:8b base | cs-actions:v1 |
+| Metric | qwen3:8b base | cs-actions:v1 |
 |---|---|---|
 | `unknown` F1 | 0.545 | **0.444** |
 | Precision | 0.750 | **1.000** |

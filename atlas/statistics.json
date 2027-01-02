@@ -99,7 +99,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "scripts",
-      "qualifyingSourceCommits": 3,
+      "qualifyingSourceCommits": 4,
       "rebaseline": null
     },
     {
@@ -129,12 +129,12 @@
           "test"
         ]
       },
-      "cohesion": null,
+      "cohesion": 1,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
       "name": "src",
-      "qualifyingSourceCommits": 6,
+      "qualifyingSourceCommits": 8,
       "rebaseline": null
     },
     {
@@ -166,7 +166,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "test",
-      "qualifyingSourceCommits": 13,
+      "qualifyingSourceCommits": 15,
       "rebaseline": null
     }
   ],
@@ -199,8 +199,8 @@
         "path": ".github/workflows/sync.yml"
       },
       {
-        "commits": 15,
-        "lines": 255,
+        "commits": 16,
+        "lines": 304,
         "path": ".github/workflows/test.yml"
       },
       {
@@ -279,8 +279,8 @@
         "path": "SHIP_GATE.md"
       },
       {
-        "commits": 17,
-        "lines": 630,
+        "commits": 18,
+        "lines": 651,
         "path": "atlas/README.md"
       },
       {
@@ -289,18 +289,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 17,
-        "lines": 2445,
+        "commits": 18,
+        "lines": 2502,
         "path": "atlas/page.json"
       },
       {
-        "commits": 17,
-        "lines": 51602,
+        "commits": 18,
+        "lines": 51692,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 17,
-        "lines": 55607,
+        "commits": 18,
+        "lines": 56865,
         "path": "atlas/structure.json"
       },
       {
@@ -409,8 +409,8 @@
         "path": "model-families.yaml"
       },
       {
-        "commits": 19,
-        "lines": 84,
+        "commits": 20,
+        "lines": 85,
         "path": "package.json"
       },
       {
@@ -11450,6 +11450,11 @@
       },
       {
         "commits": 1,
+        "lines": 81,
+        "path": "scripts/lint.mjs"
+      },
+      {
+        "commits": 1,
         "lines": 35,
         "path": "scripts/sample-candidates.mjs"
       },
@@ -11519,8 +11524,8 @@
         "path": "site/src/site-config.ts"
       },
       {
-        "commits": 4,
-        "lines": 1338,
+        "commits": 6,
+        "lines": 1367,
         "path": "src/cli.ts"
       },
       {
@@ -11529,8 +11534,8 @@
         "path": "src/db.ts"
       },
       {
-        "commits": 2,
-        "lines": 37,
+        "commits": 4,
+        "lines": 60,
         "path": "src/embed.ts"
       },
       {
@@ -11544,8 +11549,8 @@
         "path": "src/fetch-changelog.ts"
       },
       {
-        "commits": 2,
-        "lines": 498,
+        "commits": 3,
+        "lines": 587,
         "path": "src/fetch-html.ts"
       },
       {
@@ -11555,12 +11560,17 @@
       },
       {
         "commits": 1,
-        "lines": 73,
+        "lines": 63,
+        "path": "src/fetch-playwright.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 80,
         "path": "src/fetch-utils.ts"
       },
       {
-        "commits": 3,
-        "lines": 283,
+        "commits": 4,
+        "lines": 349,
         "path": "src/fetch.ts"
       },
       {
@@ -11574,8 +11584,8 @@
         "path": "src/ingest.ts"
       },
       {
-        "commits": 6,
-        "lines": 1030,
+        "commits": 7,
+        "lines": 1173,
         "path": "src/mcp-server.ts"
       },
       {
@@ -11584,8 +11594,18 @@
         "path": "src/products-config.ts"
       },
       {
-        "commits": 3,
-        "lines": 1390,
+        "commits": 1,
+        "lines": 16,
+        "path": "src/providers/embedding/ollama.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "src/providers/types.ts"
+      },
+      {
+        "commits": 4,
+        "lines": 1488,
         "path": "src/query.ts"
       },
       {
@@ -11599,8 +11619,8 @@
         "path": "src/screen.ts"
       },
       {
-        "commits": 1,
-        "lines": 536,
+        "commits": 2,
+        "lines": 538,
         "path": "src/store.ts"
       },
       {
@@ -11700,6 +11720,11 @@
       },
       {
         "commits": 1,
+        "lines": 41,
+        "path": "test/unit/embed.test.ts"
+      },
+      {
+        "commits": 1,
         "lines": 166,
         "path": "test/unit/extract.test.ts"
       },
@@ -11709,9 +11734,14 @@
         "path": "test/unit/fetch-changelog.test.ts"
       },
       {
-        "commits": 2,
-        "lines": 264,
+        "commits": 3,
+        "lines": 315,
         "path": "test/unit/fetch-html.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 41,
+        "path": "test/unit/fetch-playwright.test.ts"
       },
       {
         "commits": 1,
@@ -11719,8 +11749,8 @@
         "path": "test/unit/fetch-utils.test.ts"
       },
       {
-        "commits": 3,
-        "lines": 566,
+        "commits": 4,
+        "lines": 609,
         "path": "test/unit/fetch.test.ts"
       },
       {
@@ -11735,12 +11765,17 @@
       },
       {
         "commits": 1,
+        "lines": 8,
+        "path": "test/unit/providers/embedding-ollama.test.ts"
+      },
+      {
+        "commits": 1,
         "lines": 27,
         "path": "test/unit/providers/retry.test.ts"
       },
       {
-        "commits": 1,
-        "lines": 262,
+        "commits": 2,
+        "lines": 363,
         "path": "test/unit/query.freshness.test.ts"
       },
       {
@@ -11934,9 +11969,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2027-01-02T05:04:59.366Z",
+  "generatedAt": "2027-01-02T09:53:27.894Z",
   "generatedFrom": {
-    "commit": "38fcb0d3f61deecd57889c51675d972923780165"
+    "commit": "2416bd62dbd47037dd959ce6d28dd02381f89790"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -11950,44 +11985,51 @@
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 12,
-      "shared": 12,
+      "either": 13,
+      "shared": 13,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 12,
-      "shared": 12,
+      "either": 13,
+      "shared": 13,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 12,
-      "shared": 12,
+      "either": 13,
+      "shared": 13,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 12,
-      "shared": 12,
+      "either": 13,
+      "shared": 13,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 12,
-      "shared": 12,
+      "either": 13,
+      "shared": 13,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 12,
-      "shared": 12,
+      "either": 13,
+      "shared": 13,
       "strength": 1
+    },
+    {
+      "a": "src/cli.ts",
+      "b": "src/mcp-server.ts",
+      "either": 7,
+      "shared": 4,
+      "strength": 0.571429
     }
   ],
   "parameters": {
@@ -12000,16 +12042,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2027-01-01T05:59:48-05:00",
-    "inScopeFiles": 3931,
+    "headDate": "2027-01-02T02:23:21-05:00",
+    "inScopeFiles": 3933,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 53,
+    "qualifyingCommits": 55,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-05T10:59:48.000Z",
+    "since": "2026-07-06T07:23:21.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
