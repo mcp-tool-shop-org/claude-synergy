@@ -1,19 +1,19 @@
 # claude-synergy: how it works
 
-Mapped at 2027-01-02 from commit aaa2ca8 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit da1353e by Atlas 1.28.0.
 
 ## What this is
 
-10 parts, mostly Markdown (3466 files); code in TypeScript (102), JavaScript (13), HTML (3), Astro (2), CSS (2), Python (2) and shell (1). Work enters through 8 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.
+10 parts, mostly Markdown (3466 files); code in TypeScript (103), JavaScript (13), HTML (3), Astro (2), CSS (2), Python (2) and shell (1). Work enters through 8 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.
 
-## What changed since 2027-01-02 (0772cfa)
+## What changed since 2027-01-02 (aaa2ca8)
 
-Nothing structural changed since 2027-01-02; 3 files changed content.
+Nothing structural changed since 2027-01-02; 1 file added and 4 changed content.
 
 ## What comes in
 
-1. **Tests.** On a pull request to main; on a push to main except when only **.md, LICENSE or docs/** change; or by hand. Runs scripts/lint.mjs, test/fuzz/, test/integration/ and 46 more; builds src/cli.ts and src/mcp-server.ts; checks src/.
-2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs test/fuzz/, test/integration/, test/regression/ and 45 more; builds src/cli.ts and src/mcp-server.ts; checks src/.
+1. **Tests.** On a pull request to main; on a push to main except when only **.md, LICENSE or docs/** change; or by hand. Runs scripts/lint.mjs, test/fuzz/, test/integration/ and 47 more; builds src/cli.ts and src/mcp-server.ts; checks src/.
+2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs test/fuzz/, test/integration/, test/regression/ and 46 more; builds src/cli.ts and src/mcp-server.ts; checks src/.
 3. **Daily sync.** On a schedule (`0 12 * * 1`), Monday at 12:00 UTC; or by hand. Runs scripts/check-stale-sync-pr.mjs, scripts/sync-cache-key.mjs and src/cli.ts; builds src/mcp-server.ts.
 4. **Deploy site to GitHub Pages.** On a pull request to main touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 5. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`47 1 * * 3`), Wednesday at 01:47 UTC; or by hand. Runs no file this map can see.
@@ -23,7 +23,7 @@ Nothing structural changed since 2027-01-02; 3 files changed content.
 
 ## What happens through Tests
 
-1. The workflow runs scripts/lint.mjs in scripts and 55 files in test; it builds src/cli.ts and src/mcp-server.ts in src; it checks src/ in src.
+1. The workflow runs scripts/lint.mjs in scripts and 56 files in test; it builds src/cli.ts and src/mcp-server.ts in src; it checks src/ in src.
 2. It uploads coverage to Codecov.
 
 ## Who reads the results
@@ -32,7 +32,7 @@ Tests writes nothing in the files this map could read; 1 file could not be.
 
 ## The other doors
 
-**Release** runs test/fuzz/, test/integration/, test/regression/ and 45 more, builds src/cli.ts and src/mcp-server.ts, checks src/, reaches scripts, publishes to npm, and creates a GitHub release.
+**Release** runs test/fuzz/, test/integration/, test/regression/ and 46 more, builds src/cli.ts and src/mcp-server.ts, checks src/, reaches scripts, publishes to npm, and creates a GitHub release.
 
 **Daily sync** runs scripts/check-stale-sync-pr.mjs, scripts/sync-cache-key.mjs and src/cli.ts, builds src/mcp-server.ts, writes to LATEST.txt and PRODUCTS.txt, commits LATEST.txt, PRODUCTS.txt, SOURCES.md (written by people), URGENT_FINDINGS.md (written by people), data/ and products/ (written by people), then pushes to a branch for review, never to main, runs gh and git, and opens an issue.
 
@@ -111,8 +111,8 @@ Beside the path, src/ingest.ts also calls src/frontmatter.ts, src/screen.ts and 
 
 - 1 file uses syntax the parser cannot read (test/unit/db.binding.test.ts), so what it imports is not known.
 - 1 write and 6 reads use paths built at run time and are not named here.
-- 9 writes and 67 reads go to a path their caller passes, not to this repository.
-- 9 reads go to the directory the command is run in, not to this repository.
+- 9 writes and 70 reads go to a path their caller passes, not to this repository.
+- 11 reads go to the directory the command is run in, not to this repository.
 - 1 read goes to the directory the command is run in (data/) or a path its caller passes, not to this repository.
 - 1 command is built at run time and not followed, and it is in tests.
 - Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.

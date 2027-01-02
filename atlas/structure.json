@@ -17948,100 +17948,110 @@
             {
               "in": "fetchAll",
               "kind": "throw",
-              "line": 201
+              "line": 208
+            },
+            {
+              "in": "resolveDiskOrDbReleaseBounds",
+              "kind": "catch",
+              "line": 361
+            },
+            {
+              "in": "resolveDiskOrDbReleaseBounds",
+              "kind": "catch",
+              "line": 376
             },
             {
               "in": "fetchOne",
               "kind": "catch",
-              "line": 374
+              "line": 427
             },
             {
               "in": "fetchGhReleases",
               "kind": "throw",
-              "line": 436
+              "line": 489
             },
             {
               "in": "fetchGhReleases",
               "kind": "catch",
-              "line": 459
+              "line": 512
             },
             {
               "in": "ghReleases",
               "kind": "catch",
-              "line": 493
+              "line": 546
             },
             {
               "in": "ghReleases",
               "kind": "throw",
-              "line": 501
+              "line": 554
             },
             {
               "in": "ghReleases",
               "kind": "throw",
-              "line": 507
+              "line": 560
             },
             {
               "in": "ghReleases",
               "kind": "catch",
-              "line": 513
+              "line": 566
             },
             {
               "in": "fetchRss",
               "kind": "throw",
-              "line": 625
+              "line": 678
             },
             {
               "in": "fetchRss",
               "kind": "catch",
-              "line": 663
+              "line": 716
             },
             {
               "in": "fetchRawChangelog",
               "kind": "throw",
-              "line": 682
+              "line": 735
             },
             {
               "in": "fetchRawChangelog",
               "kind": "throw",
-              "line": 696
+              "line": 749
             },
             {
               "in": "fetchRawChangelog",
               "kind": "catch",
-              "line": 729
+              "line": 782
             },
             {
               "in": "fetchHtmlScrape",
               "kind": "throw",
-              "line": 780
+              "line": 833
             },
             {
               "in": "fetchHtmlScrape",
               "kind": "catch",
-              "line": 832
+              "line": 885
             },
             {
               "in": "fetchPlaywrightStrategy",
               "kind": "throw",
-              "line": 852
+              "line": 905
             },
             {
               "in": "fetchPlaywrightStrategy",
               "kind": "throw",
-              "line": 858
+              "line": 911
             },
             {
               "in": "fetchPlaywrightStrategy",
               "kind": "catch",
-              "line": 907
+              "line": 960
             },
             {
               "in": "fetchCatalogStrategy",
               "kind": "throw",
-              "line": 925
+              "line": 978
             }
           ],
-          "hash": "cc0edf6522f2aae48c51dc60cdf4e094fec8026d82dc10ad960f82159c92a8eb",
+          "hash": "d4db042da15970579603bfa38a7a72a8af67913294570a8b4568374d5f38cfe8",
           "importNames": [
             {
               "form": "import",
@@ -18078,14 +18088,14 @@
             {
               "calls": [
                 {
-                  "line": 211,
+                  "line": 220,
                   "name": "createFetchAllController",
                   "target": {
                     "file": "src/fetch-utils.ts"
                   }
                 },
                 {
-                  "line": 211,
+                  "line": 220,
                   "name": "DEFAULT_FETCH_ALL_TIMEOUT_MS",
                   "passed": true,
                   "target": {
@@ -18093,13 +18103,13 @@
                   }
                 },
                 {
-                  "line": 946,
+                  "line": 999,
                   "name": "prepare",
                   "target": null,
                   "via": "readMarker"
                 },
                 {
-                  "line": 492,
+                  "line": 545,
                   "name": "runGhApi",
                   "target": {
                     "file": "src/fetch-utils.ts"
@@ -18107,7 +18117,7 @@
                   "via": "ghReleases"
                 },
                 {
-                  "line": 599,
+                  "line": 652,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18115,7 +18125,7 @@
                   "via": "renderGhRelease"
                 },
                 {
-                  "line": 627,
+                  "line": 680,
                   "name": "fetchRssReleases",
                   "target": {
                     "file": "src/fetch-rss.ts"
@@ -18123,7 +18133,7 @@
                   "via": "fetchRss"
                 },
                 {
-                  "line": 643,
+                  "line": 696,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18131,7 +18141,7 @@
                   "via": "fetchRss"
                 },
                 {
-                  "line": 644,
+                  "line": 697,
                   "name": "sanitizeScrapedHtml",
                   "target": {
                     "file": "src/fetch-html.ts"
@@ -18139,7 +18149,7 @@
                   "via": "fetchRss"
                 },
                 {
-                  "line": 644,
+                  "line": 697,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18147,7 +18157,7 @@
                   "via": "fetchRss"
                 },
                 {
-                  "line": 690,
+                  "line": 743,
                   "name": "fetchAiderHistory",
                   "target": {
                     "file": "src/fetch-changelog.ts"
@@ -18155,7 +18165,7 @@
                   "via": "fetchRawChangelog"
                 },
                 {
-                  "line": 693,
+                  "line": 746,
                   "name": "fetchKeepAChangelog",
                   "target": {
                     "file": "src/fetch-changelog.ts"
@@ -18163,7 +18173,7 @@
                   "via": "fetchRawChangelog"
                 },
                 {
-                  "line": 723,
+                  "line": 776,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18171,7 +18181,7 @@
                   "via": "fetchRawChangelog"
                 },
                 {
-                  "line": 782,
+                  "line": 835,
                   "name": "fetchHtmlReleases",
                   "target": {
                     "file": "src/fetch-html.ts"
@@ -18179,7 +18189,7 @@
                   "via": "fetchHtmlScrape"
                 },
                 {
-                  "line": 812,
+                  "line": 865,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18187,7 +18197,7 @@
                   "via": "fetchHtmlScrape"
                 },
                 {
-                  "line": 813,
+                  "line": 866,
                   "name": "sanitizeScrapedHtml",
                   "target": {
                     "file": "src/fetch-html.ts"
@@ -18195,7 +18205,7 @@
                   "via": "fetchHtmlScrape"
                 },
                 {
-                  "line": 813,
+                  "line": 866,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18203,7 +18213,7 @@
                   "via": "fetchHtmlScrape"
                 },
                 {
-                  "line": 927,
+                  "line": 980,
                   "name": "fetchCatalog",
                   "target": {
                     "file": "src/fetch-mcp-registry.ts"
@@ -18211,7 +18221,7 @@
                   "via": "fetchCatalogStrategy"
                 },
                 {
-                  "line": 929,
+                  "line": 982,
                   "name": "writeCatalog",
                   "target": {
                     "file": "src/fetch-mcp-registry.ts"
@@ -18219,7 +18229,7 @@
                   "via": "fetchCatalogStrategy"
                 },
                 {
-                  "line": 872,
+                  "line": 925,
                   "name": "fetchWindsurfWithPlaywright",
                   "target": {
                     "file": "src/fetch-playwright.ts"
@@ -18227,7 +18237,7 @@
                   "via": "fetchPlaywrightStrategy"
                 },
                 {
-                  "line": 887,
+                  "line": 940,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18235,7 +18245,7 @@
                   "via": "fetchPlaywrightStrategy"
                 },
                 {
-                  "line": 888,
+                  "line": 941,
                   "name": "sanitizeScrapedHtml",
                   "target": {
                     "file": "src/fetch-html.ts"
@@ -18243,7 +18253,7 @@
                   "via": "fetchPlaywrightStrategy"
                 },
                 {
-                  "line": 888,
+                  "line": 941,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18251,7 +18261,7 @@
                   "via": "fetchPlaywrightStrategy"
                 },
                 {
-                  "line": 969,
+                  "line": 1022,
                   "name": "prepare",
                   "target": null,
                   "via": "writeMarker"
@@ -18265,13 +18275,26 @@
             {
               "calls": [
                 {
-                  "line": 946,
+                  "line": 366,
+                  "name": "prepare",
+                  "target": null
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "resolveDiskOrDbReleaseBounds"
+            },
+            {
+              "calls": [
+                {
+                  "line": 999,
                   "name": "prepare",
                   "target": null,
                   "via": "readMarker"
                 },
                 {
-                  "line": 492,
+                  "line": 545,
                   "name": "runGhApi",
                   "target": {
                     "file": "src/fetch-utils.ts"
@@ -18279,7 +18302,7 @@
                   "via": "ghReleases"
                 },
                 {
-                  "line": 599,
+                  "line": 652,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18287,7 +18310,7 @@
                   "via": "renderGhRelease"
                 },
                 {
-                  "line": 627,
+                  "line": 680,
                   "name": "fetchRssReleases",
                   "target": {
                     "file": "src/fetch-rss.ts"
@@ -18295,7 +18318,7 @@
                   "via": "fetchRss"
                 },
                 {
-                  "line": 643,
+                  "line": 696,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18303,7 +18326,7 @@
                   "via": "fetchRss"
                 },
                 {
-                  "line": 644,
+                  "line": 697,
                   "name": "sanitizeScrapedHtml",
                   "target": {
                     "file": "src/fetch-html.ts"
@@ -18311,7 +18334,7 @@
                   "via": "fetchRss"
                 },
                 {
-                  "line": 644,
+                  "line": 697,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18319,7 +18342,7 @@
                   "via": "fetchRss"
                 },
                 {
-                  "line": 690,
+                  "line": 743,
                   "name": "fetchAiderHistory",
                   "target": {
                     "file": "src/fetch-changelog.ts"
@@ -18327,7 +18350,7 @@
                   "via": "fetchRawChangelog"
                 },
                 {
-                  "line": 693,
+                  "line": 746,
                   "name": "fetchKeepAChangelog",
                   "target": {
                     "file": "src/fetch-changelog.ts"
@@ -18335,7 +18358,7 @@
                   "via": "fetchRawChangelog"
                 },
                 {
-                  "line": 723,
+                  "line": 776,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18343,7 +18366,7 @@
                   "via": "fetchRawChangelog"
                 },
                 {
-                  "line": 782,
+                  "line": 835,
                   "name": "fetchHtmlReleases",
                   "target": {
                     "file": "src/fetch-html.ts"
@@ -18351,7 +18374,7 @@
                   "via": "fetchHtmlScrape"
                 },
                 {
-                  "line": 812,
+                  "line": 865,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18359,7 +18382,7 @@
                   "via": "fetchHtmlScrape"
                 },
                 {
-                  "line": 813,
+                  "line": 866,
                   "name": "sanitizeScrapedHtml",
                   "target": {
                     "file": "src/fetch-html.ts"
@@ -18367,7 +18390,7 @@
                   "via": "fetchHtmlScrape"
                 },
                 {
-                  "line": 813,
+                  "line": 866,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18375,7 +18398,7 @@
                   "via": "fetchHtmlScrape"
                 },
                 {
-                  "line": 927,
+                  "line": 980,
                   "name": "fetchCatalog",
                   "target": {
                     "file": "src/fetch-mcp-registry.ts"
@@ -18383,7 +18406,7 @@
                   "via": "fetchCatalogStrategy"
                 },
                 {
-                  "line": 929,
+                  "line": 982,
                   "name": "writeCatalog",
                   "target": {
                     "file": "src/fetch-mcp-registry.ts"
@@ -18391,7 +18414,7 @@
                   "via": "fetchCatalogStrategy"
                 },
                 {
-                  "line": 872,
+                  "line": 925,
                   "name": "fetchWindsurfWithPlaywright",
                   "target": {
                     "file": "src/fetch-playwright.ts"
@@ -18399,7 +18422,7 @@
                   "via": "fetchPlaywrightStrategy"
                 },
                 {
-                  "line": 887,
+                  "line": 940,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18407,7 +18430,7 @@
                   "via": "fetchPlaywrightStrategy"
                 },
                 {
-                  "line": 888,
+                  "line": 941,
                   "name": "sanitizeScrapedHtml",
                   "target": {
                     "file": "src/fetch-html.ts"
@@ -18415,7 +18438,7 @@
                   "via": "fetchPlaywrightStrategy"
                 },
                 {
-                  "line": 888,
+                  "line": 941,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18423,7 +18446,7 @@
                   "via": "fetchPlaywrightStrategy"
                 },
                 {
-                  "line": 969,
+                  "line": 1022,
                   "name": "prepare",
                   "target": null,
                   "via": "writeMarker"
@@ -18437,7 +18460,7 @@
             {
               "calls": [
                 {
-                  "line": 492,
+                  "line": 545,
                   "name": "runGhApi",
                   "target": {
                     "file": "src/fetch-utils.ts"
@@ -18445,7 +18468,7 @@
                   "via": "ghReleases"
                 },
                 {
-                  "line": 599,
+                  "line": 652,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18461,7 +18484,7 @@
             {
               "calls": [
                 {
-                  "line": 492,
+                  "line": 545,
                   "name": "runGhApi",
                   "target": {
                     "file": "src/fetch-utils.ts"
@@ -18476,7 +18499,7 @@
             {
               "calls": [
                 {
-                  "line": 599,
+                  "line": 652,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18491,28 +18514,28 @@
             {
               "calls": [
                 {
-                  "line": 627,
+                  "line": 680,
                   "name": "fetchRssReleases",
                   "target": {
                     "file": "src/fetch-rss.ts"
                   }
                 },
                 {
-                  "line": 643,
+                  "line": 696,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
                   }
                 },
                 {
-                  "line": 644,
+                  "line": 697,
                   "name": "sanitizeScrapedHtml",
                   "target": {
                     "file": "src/fetch-html.ts"
                   }
                 },
                 {
-                  "line": 644,
+                  "line": 697,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18527,21 +18550,21 @@
             {
               "calls": [
                 {
-                  "line": 690,
+                  "line": 743,
                   "name": "fetchAiderHistory",
                   "target": {
                     "file": "src/fetch-changelog.ts"
                   }
                 },
                 {
-                  "line": 693,
+                  "line": 746,
                   "name": "fetchKeepAChangelog",
                   "target": {
                     "file": "src/fetch-changelog.ts"
                   }
                 },
                 {
-                  "line": 723,
+                  "line": 776,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18556,28 +18579,28 @@
             {
               "calls": [
                 {
-                  "line": 782,
+                  "line": 835,
                   "name": "fetchHtmlReleases",
                   "target": {
                     "file": "src/fetch-html.ts"
                   }
                 },
                 {
-                  "line": 812,
+                  "line": 865,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
                   }
                 },
                 {
-                  "line": 813,
+                  "line": 866,
                   "name": "sanitizeScrapedHtml",
                   "target": {
                     "file": "src/fetch-html.ts"
                   }
                 },
                 {
-                  "line": 813,
+                  "line": 866,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18592,28 +18615,28 @@
             {
               "calls": [
                 {
-                  "line": 872,
+                  "line": 925,
                   "name": "fetchWindsurfWithPlaywright",
                   "target": {
                     "file": "src/fetch-playwright.ts"
                   }
                 },
                 {
-                  "line": 887,
+                  "line": 940,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
                   }
                 },
                 {
-                  "line": 888,
+                  "line": 941,
                   "name": "sanitizeScrapedHtml",
                   "target": {
                     "file": "src/fetch-html.ts"
                   }
                 },
                 {
-                  "line": 888,
+                  "line": 941,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18628,14 +18651,14 @@
             {
               "calls": [
                 {
-                  "line": 927,
+                  "line": 980,
                   "name": "fetchCatalog",
                   "target": {
                     "file": "src/fetch-mcp-registry.ts"
                   }
                 },
                 {
-                  "line": 929,
+                  "line": 982,
                   "name": "writeCatalog",
                   "target": {
                     "file": "src/fetch-mcp-registry.ts"
@@ -18650,7 +18673,7 @@
             {
               "calls": [
                 {
-                  "line": 946,
+                  "line": 999,
                   "name": "prepare",
                   "target": null
                 }
@@ -18663,7 +18686,7 @@
             {
               "calls": [
                 {
-                  "line": 969,
+                  "line": 1022,
                   "name": "prepare",
                   "target": null
                 }
@@ -18676,7 +18699,7 @@
             {
               "calls": [
                 {
-                  "line": 986,
+                  "line": 1039,
                   "name": "prepare",
                   "target": null
                 }
@@ -18900,55 +18923,55 @@
             {
               "in": "deleteChangeChildren",
               "kind": "catch",
-              "line": 241
+              "line": 243
             },
             {
               "in": "deleteChangeChildren",
               "kind": "throw",
-              "line": 242
+              "line": 244
             },
             {
               "in": "ingestAll",
               "kind": "catch",
-              "line": 302
+              "line": 307
             },
             {
               "in": "ingestAll",
               "kind": "catch",
-              "line": 413
+              "line": 418
             },
             {
               "in": "ingestAll",
               "kind": "catch",
-              "line": 494
-            },
-            {
-              "in": "ingestAll",
-              "kind": "throw",
-              "line": 495
-            },
-            {
-              "in": "ingestAll",
-              "kind": "catch",
-              "line": 575
+              "line": 499
             },
             {
               "in": "ingestAll",
               "kind": "throw",
-              "line": 576
+              "line": 500
+            },
+            {
+              "in": "ingestAll",
+              "kind": "catch",
+              "line": 580
+            },
+            {
+              "in": "ingestAll",
+              "kind": "throw",
+              "line": 581
             },
             {
               "in": "ingestSynergies",
               "kind": "catch",
-              "line": 971
+              "line": 976
             },
             {
               "in": "ingestSynergies",
               "kind": "catch",
-              "line": 1180
+              "line": 1185
             }
           ],
-          "hash": "e8e2fc195fa130c5e9c5b9d66b9b02591c4193524f59b8f11827f2b864a0af6f",
+          "hash": "1406094188990819954588c81373a90a95116276094328dd8d2d0e369ecbb9d9",
           "importNames": [
             {
               "form": "import",
@@ -18998,7 +19021,7 @@
             {
               "calls": [
                 {
-                  "line": 188,
+                  "line": 190,
                   "name": "prepare",
                   "target": null,
                   "via": "hasTable"
@@ -19012,51 +19035,51 @@
             {
               "calls": [
                 {
-                  "line": 283,
+                  "line": 285,
                   "name": "loadProductsConfig",
                   "target": {
                     "file": "src/products-config.ts"
                   }
                 },
                 {
-                  "line": 313,
+                  "line": 318,
                   "name": "prepare",
                   "target": null
                 },
                 {
-                  "line": 438,
+                  "line": 443,
                   "name": "transaction",
                   "target": null
                 },
                 {
-                  "line": 447,
+                  "line": 452,
                   "name": "parseFrontmatter",
                   "target": {
                     "file": "src/frontmatter.ts"
                   }
                 },
                 {
-                  "line": 458,
+                  "line": 463,
                   "name": "deriveReleaseIdentity",
                   "target": {
                     "file": "src/products-config.ts"
                   }
                 },
                 {
-                  "line": 188,
+                  "line": 190,
                   "name": "prepare",
                   "target": null,
                   "via": "hasTable"
                 },
                 {
-                  "line": 555,
+                  "line": 560,
                   "name": "screenVendorText",
                   "target": {
                     "file": "src/screen.ts"
                   }
                 },
                 {
-                  "line": 569,
+                  "line": 574,
                   "name": "extractEntities",
                   "target": {
                     "file": "src/extract.ts"
@@ -19071,17 +19094,17 @@
             {
               "calls": [
                 {
-                  "line": 603,
+                  "line": 608,
                   "name": "prepare",
                   "target": null
                 },
                 {
-                  "line": 617,
+                  "line": 622,
                   "name": "transaction",
                   "target": null
                 },
                 {
-                  "line": 634,
+                  "line": 639,
                   "name": "extractEntities",
                   "target": {
                     "file": "src/extract.ts"
@@ -19096,38 +19119,38 @@
             {
               "calls": [
                 {
-                  "line": 660,
+                  "line": 665,
                   "name": "prepare",
                   "target": null
                 },
                 {
-                  "line": 691,
+                  "line": 696,
                   "name": "transaction",
                   "target": null
                 },
                 {
-                  "line": 696,
+                  "line": 701,
                   "name": "screenVendorText",
                   "target": {
                     "file": "src/screen.ts"
                   }
                 },
                 {
-                  "line": 697,
+                  "line": 702,
                   "name": "parseFlagsJson",
                   "target": {
                     "file": "src/screen.ts"
                   }
                 },
                 {
-                  "line": 718,
+                  "line": 723,
                   "name": "extractEntities",
                   "target": {
                     "file": "src/extract.ts"
                   }
                 },
                 {
-                  "line": 738,
+                  "line": 743,
                   "name": "exec",
                   "target": null
                 }
@@ -19140,17 +19163,17 @@
             {
               "calls": [
                 {
-                  "line": 977,
+                  "line": 982,
                   "name": "prepare",
                   "target": null
                 },
                 {
-                  "line": 1032,
+                  "line": 1037,
                   "name": "transaction",
                   "target": null
                 },
                 {
-                  "line": 1037,
+                  "line": 1042,
                   "name": "parseFrontmatter",
                   "target": {
                     "file": "src/frontmatter.ts"
@@ -19379,30 +19402,30 @@
             {
               "in": "handleSyncNow",
               "kind": "catch",
-              "line": 1432
+              "line": 1436
             },
             {
               "in": "handleCompareVersions",
               "kind": "catch",
-              "line": 1474
+              "line": 1478
             },
             {
               "in": "handleCompareVersions",
               "kind": "throw",
-              "line": 1475
+              "line": 1479
             },
             {
               "in": "handleCompareVersions",
               "kind": "throw",
-              "line": 1476
+              "line": 1480
             },
             {
               "in": "shutdownMcp",
               "kind": "catch",
-              "line": 1495
+              "line": 1499
             }
           ],
-          "hash": "b70d21b82ede4f8a0d0b40fb9d14d3f1acd422299e3680ef066d55b81b0c0506",
+          "hash": "0b6caf13b27de1860274fe23ed88406916c88c08626c15238e26b9b1b7b10307",
           "importNames": [
             {
               "form": "import",
@@ -20324,7 +20347,7 @@
                   }
                 },
                 {
-                  "line": 1417,
+                  "line": 1421,
                   "name": "embedAll",
                   "target": {
                     "file": "src/embed.ts"
@@ -20339,14 +20362,14 @@
             {
               "calls": [
                 {
-                  "line": 1464,
+                  "line": 1468,
                   "name": "loadProductsConfig",
                   "target": {
                     "file": "src/products-config.ts"
                   }
                 },
                 {
-                  "line": 1467,
+                  "line": 1471,
                   "name": "compareVersions",
                   "target": {
                     "file": "src/query.ts"
@@ -20354,7 +20377,7 @@
                 },
                 {
                   "branch": "results.length === 0",
-                  "line": 1479,
+                  "line": 1483,
                   "name": "formatReleaseLabel",
                   "target": {
                     "file": "src/query.ts"
@@ -20362,7 +20385,7 @@
                 },
                 {
                   "branch": "results.length === 0",
-                  "line": 1481,
+                  "line": 1485,
                   "name": "frameVendorText",
                   "target": {
                     "file": "src/query.ts"
@@ -20385,7 +20408,7 @@
                   "via": "formatChangesSinceResults"
                 },
                 {
-                  "line": 1483,
+                  "line": 1487,
                   "name": "frameVendorText",
                   "target": {
                     "file": "src/query.ts"
@@ -20400,21 +20423,21 @@
             {
               "calls": [
                 {
-                  "line": 1487,
+                  "line": 1491,
                   "name": "evaluateWorkspaceRelevance",
                   "target": {
                     "file": "src/relevance.ts"
                   }
                 },
                 {
-                  "line": 1488,
+                  "line": 1492,
                   "name": "formatRelevanceReport",
                   "target": {
                     "file": "src/relevance.ts"
                   }
                 },
                 {
-                  "line": 1488,
+                  "line": 1492,
                   "name": "frameVendorText",
                   "target": {
                     "file": "src/query.ts"
@@ -20430,6 +20453,7 @@
         },
         {
           "exports": [
+            "clearProductsConfigCache",
             "deriveReleaseIdentity",
             "extractVersionFromNotesPath",
             "getCanonicalPackages",
@@ -20444,117 +20468,107 @@
             {
               "in": "loadProductsConfig",
               "kind": "catch",
-              "line": 147
-            },
-            {
-              "in": "loadProductsConfig",
-              "kind": "catch",
-              "line": 158
-            },
-            {
-              "in": "loadProductsConfig",
-              "kind": "throw",
-              "line": 159
-            },
-            {
-              "in": "loadProductsConfig",
-              "kind": "throw",
               "line": 163
             },
             {
               "in": "loadProductsConfig",
-              "kind": "throw",
-              "line": 171
+              "kind": "catch",
+              "line": 170
+            },
+            {
+              "in": "loadProductsConfig",
+              "kind": "catch",
+              "line": 181
             },
             {
               "in": "loadProductsConfig",
               "kind": "throw",
-              "line": 174
+              "line": 182
             },
             {
               "in": "loadProductsConfig",
               "kind": "throw",
-              "line": 196
+              "line": 186
+            },
+            {
+              "in": "loadProductsConfig",
+              "kind": "throw",
+              "line": 194
+            },
+            {
+              "in": "loadProductsConfig",
+              "kind": "throw",
+              "line": 197
+            },
+            {
+              "in": "loadProductsConfig",
+              "kind": "throw",
+              "line": 219
             },
             {
               "in": "validateProductPackages",
               "kind": "throw",
-              "line": 220
+              "line": 247
             },
             {
               "in": "validateProductPackages",
               "kind": "throw",
-              "line": 233
+              "line": 260
             },
             {
               "in": "validateProductPackages",
               "kind": "throw",
-              "line": 243
+              "line": 270
             },
             {
               "in": "validateProductPackages",
               "kind": "throw",
-              "line": 253
+              "line": 280
             },
             {
               "in": "validateProductPackages",
               "kind": "throw",
-              "line": 261
+              "line": 288
             },
             {
               "in": "validateProductPackages",
               "kind": "throw",
-              "line": 273
+              "line": 300
             },
             {
               "in": "validateProductPackages",
               "kind": "throw",
-              "line": 295
+              "line": 322
             },
             {
               "in": "buildFetchTarget",
               "kind": "throw",
-              "line": 447
+              "line": 474
             },
             {
               "in": "buildFetchTarget",
               "kind": "throw",
-              "line": 453
+              "line": 480
             },
             {
               "in": "buildFetchTarget",
               "kind": "catch",
-              "line": 458
+              "line": 485
             },
             {
               "in": "buildFetchTarget",
               "kind": "throw",
-              "line": 459
+              "line": 486
             },
             {
               "in": "buildFetchTarget",
               "kind": "throw",
-              "line": 465
+              "line": 492
             },
             {
               "in": "buildFetchTarget",
               "kind": "throw",
-              "line": 466
-            },
-            {
-              "in": "buildFetchTarget",
-              "kind": "throw",
-              "line": 470
-            },
-            {
-              "in": "buildFetchTarget",
-              "kind": "throw",
-              "line": 479
-            },
-            {
-              "in": "buildFetchTarget",
-              "kind": "throw",
-              "line": 488
+              "line": 493
             },
             {
               "in": "buildFetchTarget",
@@ -20564,15 +20578,25 @@
             {
               "in": "buildFetchTarget",
               "kind": "throw",
-              "line": 508
+              "line": 506
             },
             {
-              "in": "resolveYamlPath",
-              "kind": "catch",
-              "line": 526
+              "in": "buildFetchTarget",
+              "kind": "throw",
+              "line": 515
+            },
+            {
+              "in": "buildFetchTarget",
+              "kind": "throw",
+              "line": 524
+            },
+            {
+              "in": "buildFetchTarget",
+              "kind": "throw",
+              "line": 535
             }
           ],
-          "hash": "0796d8b680bd572a11cc98fcad19fb19777bb4af18ca55573622aa513e805594",
+          "hash": "4661d708e8c718f5b161cedc528a8a7e61f05488d765584b8630c34e493e62c1",
           "importNames": [
             {
               "form": "import",
@@ -23704,7 +23728,7 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 67,
+          "reads": 70,
           "where": [
             "caller"
           ],
@@ -23726,7 +23750,7 @@
           "writes": 0
         },
         {
-          "reads": 3,
+          "reads": 5,
           "where": [
             "cwd:products.yaml"
           ],
@@ -23747,13 +23771,13 @@
           "writes": 0
         }
       ],
-      "outsideReads": 76,
+      "outsideReads": 81,
       "outsideWrites": 8,
       "role": "code",
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 55,
+      "testedBy": 56,
       "unresolvedSites": 0
     },
     {
@@ -26735,6 +26759,53 @@
           "testFramework": "vitest"
         },
         {
+          "hash": "7b05a40a385a2641244d35385787cc49cd868f8118070b3c35705a01f1701ddb",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "src/products-config.ts",
+            "src/db.ts",
+            "src/ingest.ts"
+          ],
+          "importsFiles": [
+            "src/db.ts",
+            "src/ingest.ts",
+            "src/products-config.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "test/unit/wave-g36-perf.test.ts",
+          "testFramework": "vitest"
+        },
+        {
           "hash": "fc9ee504841debd4941e5ff84b78d19ad3120d3400395dc6f0c4613886904707",
           "importNames": [
             {
@@ -27159,7 +27230,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 63
+          "files": 64
         },
         {
           "boundary": "scripts",
@@ -27258,7 +27329,7 @@
       "tests": [
         {
           "config": "vitest.config.ts",
-          "files": 55,
+          "files": 56,
           "job": "publish-npm",
           "runner": "vitest",
           "step": "Run tests",
@@ -27775,7 +27846,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 63
+          "files": 64
         }
       ],
       "readers": [],
@@ -27862,7 +27933,7 @@
         {
           "config": "vitest.config.ts",
           "coverage": true,
-          "files": 55,
+          "files": 56,
           "job": "test-matrix",
           "runner": "vitest",
           "step": "Run tests with coverage",
@@ -28063,8 +28134,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "aaa2ca854c3b53ce3776638e0e9eeb970d1475cb",
-    "tracked": 3930
+    "commit": "da1353e95428e9a3307ae584b9a51ad4a8f340de",
+    "tracked": 3931
   },
   "landings": [
     {
@@ -28404,7 +28475,17 @@
         },
         {
           "by": "src/products-config.ts",
+          "call": "get",
+          "confidence": "ast"
+        },
+        {
+          "by": "src/products-config.ts",
           "call": "readFileSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "src/products-config.ts",
+          "call": "statSync",
           "confidence": "ast"
         },
         {
@@ -29022,7 +29103,7 @@
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 94,
+  "testFiles": 95,
   "testsLeftOut": [
     {
       "config": "vitest.config.ts",
