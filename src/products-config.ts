@@ -6,7 +6,7 @@
 //   - src/fetch.ts (TARGETS array — only products with a `fetch:` block)
 //   - src/ingest.ts (PRODUCT_META map — all products including catalog-only)
 
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, statSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as parseYaml } from 'yaml';
@@ -126,10 +126,21 @@ interface RawYaml {
 }
 
 let warnedAboutMissingYaml = false;
+const productsConfigCache = new Map<
+  string,
+  { mtimeMs: number; size: number; config: ProductsConfig }
+>();
+
+/** Clear the in-memory products.yaml cache (primarily for tests). */
+export function clearProductsConfigCache(): void {
+  productsConfigCache.clear();
+}
 
 /**
  * Load products config. Tries products.yaml at the repo root; on absence,
  * returns null so callers can fall back to hardcoded defaults.
+ * Results are cached by (resolvedPath, mtimeMs, size) to avoid re-reading
+ * and re-parsing products.yaml on every query or MCP formatter call.
  */
 export function loadProductsConfig(yamlPath?: string): ProductsConfig | null {
   const resolved = yamlPath ?? resolveYamlPath();
@@ -139,6 +150,18 @@ export function loadProductsConfig(yamlPath?: string): ProductsConfig | null {
       warnedAboutMissingYaml = true;
     }
     return null;
+  }
+
+  let st: { mtimeMs: number; size: number } | null = null;
+  try {
+    const stat = statSync(resolved);
+    st = { mtimeMs: stat.mtimeMs, size: stat.size };
+    const cached = productsConfigCache.get(resolved);
+    if (cached && cached.mtimeMs === st.mtimeMs && cached.size === st.size) {
+      return cached.config;
+    }
+  } catch {
+    // Fall through to readFileSync error handling below
   }
 
   let raw: string;
@@ -202,7 +225,11 @@ export function loadProductsConfig(yamlPath?: string): ProductsConfig | null {
     }
   }
 
-  return { productMeta, fetchTargets };
+  const result: ProductsConfig = { productMeta, fetchTargets };
+  if (st) {
+    productsConfigCache.set(resolved, { mtimeMs: st.mtimeMs, size: st.size, config: result });
+  }
+  return result;
 }
 
 function stripGoMajorSuffix(name: string): string {
@@ -520,17 +547,15 @@ function resolveYamlPath(): string | null {
     join(process.cwd(), 'products.yaml'),
   ];
   for (const p of candidates) {
-    try {
-      readFileSync(p);
+    if (existsSync(p)) {
       return p;
-    } catch {
-      // continue
     }
   }
   return candidates[0]; // return first as the "where we looked" path
 }
 
-/** Test helper: clear the one-shot warned-flag so tests can verify the warn fires. */
+/** Test helper: clear the one-shot warned-flag and config cache so tests stay isolated. */
 export function resetWarnedFlag(): void {
   warnedAboutMissingYaml = false;
+  productsConfigCache.clear();
 }

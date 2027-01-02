@@ -1400,7 +1400,11 @@ async function handleSyncNow(args: SyncNowArgs): Promise<string> {
       let ingestSummary = '';
       if (includeIngest) {
         const { ingestAll } = await import('./ingest.js');
-        const ingestStats = ingestAll(db, PRODUCTS_ROOT);
+        const ingestStats = ingestAll(
+          db,
+          PRODUCTS_ROOT,
+          args.product ? { products: [args.product] } : {}
+        );
         ingestSummary = `ingested: +${ingestStats.releasesAdded} releases, +${ingestStats.changesAdded} changes, +${ingestStats.entitiesAdded} entities`;
       }
 

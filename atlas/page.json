@@ -61,9 +61,9 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 1,
       "assigned": 0,
-      "changed": 3,
+      "changed": 4,
       "moved": 0,
       "parts": 2,
       "removed": 0,
@@ -72,13 +72,13 @@
     "items": [
       {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2027-01-02; 3 files changed content.",
+        "sentence": "Nothing structural changed since 2027-01-02; 1 file added and 4 changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "0772cfa30522f8c58276fb29339674c1077ac0a2",
-      "generatedAt": "2027-01-02T12:51:18.033Z"
+      "commit": "aaa2ca854c3b53ce3776638e0e9eeb970d1475cb",
+      "generatedAt": "2027-01-02T14:01:22.184Z"
     },
     "unchanged": true
   },
@@ -104,9 +104,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "aaa2ca854c3b53ce3776638e0e9eeb970d1475cb",
+  "commit": "da1353e95428e9a3307ae584b9a51ad4a8f340de",
   "defaultBranch": "main",
-  "derived": "10 parts, mostly Markdown (3466 files); code in TypeScript (102), JavaScript (13), HTML (3), Astro (2), CSS (2), Python (2) and shell (1). Work enters through 8 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.",
+  "derived": "10 parts, mostly Markdown (3466 files); code in TypeScript (103), JavaScript (13), HTML (3), Astro (2), CSS (2), Python (2) and shell (1). Work enters through 8 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.",
   "doors": [
     {
       "builds": [
@@ -137,7 +137,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 63
+          "files": 64
         }
       ],
       "runs": [
@@ -149,7 +149,7 @@
         "test/unit/"
       ],
       "runsCount": 6,
-      "runsMore": 46,
+      "runsMore": 47,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -184,7 +184,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 63
+          "files": 64
         },
         {
           "boundary": "scripts",
@@ -200,7 +200,7 @@
         "test/unit/"
       ],
       "runsCount": 5,
-      "runsMore": 45,
+      "runsMore": 46,
       "sends": [
         "publishes to npm",
         "creates a GitHub release"
@@ -485,12 +485,12 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-02T14:01:22.184Z",
+  "generatedAt": "2027-01-02T15:24:26.514Z",
   "limits": [
     "1 file uses syntax the parser cannot read (test/unit/db.binding.test.ts), so what it imports is not known.",
     "1 write and 6 reads use paths built at run time and are not named here.",
-    "9 writes and 67 reads go to a path their caller passes, not to this repository.",
-    "9 reads go to the directory the command is run in, not to this repository.",
+    "9 writes and 70 reads go to a path their caller passes, not to this repository.",
+    "11 reads go to the directory the command is run in, not to this repository.",
     "1 read goes to the directory the command is run in (data/) or a path its caller passes, not to this repository.",
     "1 command is built at run time and not followed, and it is in tests.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
@@ -533,10 +533,10 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 94,
+  "testFiles": 95,
   "testedBy": {
     "scripts": 2,
-    "src": 55
+    "src": 56
   },
   "testedCodeParts": 2,
   "unnamedWrites": 1,

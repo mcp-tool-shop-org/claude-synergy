@@ -169,6 +169,8 @@ const PRODUCT_META: Record<string, { tier: number; strategy: string; url: string
 export interface IngestOptions {
   productsConfig?: ProductsConfig | null;
   yamlPath?: string;
+  /** Optional list of product slugs to scope ingestion (avoids scanning all directories). */
+  products?: string[];
 }
 
 /**
@@ -296,7 +298,10 @@ export function ingestAll(
       )
     : PRODUCT_META;
 
+  const productFilter =
+    opts.products && opts.products.length > 0 ? new Set(opts.products) : null;
   const productDirs = readdirSync(productsRoot).filter((name) => {
+    if (productFilter && !productFilter.has(name)) return false;
     try {
       return statSync(join(productsRoot, name)).isDirectory();
     } catch {

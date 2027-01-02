@@ -194,7 +194,14 @@ export type FetchAllResult = FetchStats[] & { summary: FetchAllSummary };
 export async function fetchAll(
   db: Database.Database,
   productsRoot: string,
-  opts: { product?: string; sinceOverride?: string; timeoutMs?: number; signal?: AbortSignal; onProgress?: OnProgress } = {}
+  opts: {
+    product?: string;
+    sinceOverride?: string;
+    timeoutMs?: number;
+    signal?: AbortSignal;
+    onProgress?: OnProgress;
+    concurrency?: number;
+  } = {}
 ): Promise<FetchAllResult> {
   const targets = opts.product ? TARGETS.filter((t) => t.product === opts.product) : TARGETS;
   if (targets.length === 0) {
@@ -203,6 +210,8 @@ export async function fetchAll(
 
   const total = targets.length;
   const onProgress = opts.onProgress;
+  const rawConcurrency = opts.concurrency ?? 4;
+  const workerCount = Math.max(1, Math.min(Math.floor(rawConcurrency) || 1, total));
 
   // H-2: Global timeout for the entire fetchAll run. Propagates AbortSignal to all
   // individual fetches so they bail if the parent is cancelled (timeout or SIGINT).
@@ -211,33 +220,45 @@ export async function fetchAll(
   const { controller, signal: localSignal, cleanup } = createFetchAllController(globalTimeoutMs);
   const signal = opts.signal ? AbortSignal.any([localSignal, opts.signal]) : localSignal;
 
-  const results: FetchStats[] = [];
-  try {
-    for (let i = 0; i < targets.length; i++) {
+  const results: FetchStats[] = new Array(total);
+  let nextIdx = 0;
+
+  const runWorker = async (): Promise<void> => {
+    while (true) {
+      const i = nextIdx++;
+      if (i >= total) return;
       const target = targets[i];
 
       if (signal.aborted || Date.now() >= deadlineMs) {
         onProgress?.({ type: 'skip', product: target.product, index: i, total, error: 'global timeout exceeded' });
-        results.push({
+        results[i] = {
           product: target.product,
           fetched: 0,
           newSince: opts.sinceOverride ?? '',
           latest: null,
           errors: ['skipped: global timeout exceeded'],
-        });
+        };
         continue;
       }
 
       onProgress?.({ type: 'start', product: target.product, index: i, total });
 
       const stats = await fetchOne(db, productsRoot, target, opts.sinceOverride, signal, deadlineMs);
-      results.push(stats);
+      results[i] = stats;
 
       if (stats.errors.length > 0) {
         onProgress?.({ type: 'error', product: target.product, index: i, total, error: stats.errors[0] });
       } else {
         onProgress?.({ type: 'done', product: target.product, index: i, total });
       }
+    }
+  };
+
+  try {
+    if (workerCount === 1) {
+      await runWorker();
+    } else {
+      await Promise.all(Array.from({ length: workerCount }, () => runWorker()));
     }
   } finally {
     // Clean up the global timeout timer
@@ -326,6 +347,38 @@ export function resolveEffectiveSince(
   return existingMarker && existingMarker < diskNewest ? existingMarker : diskNewest;
 }
 
+function resolveDiskOrDbReleaseBounds(
+  db: Database.Database,
+  product: string,
+  outDir: string
+): { oldest: string | null; newest: string | null } {
+  if (!existsSync(outDir)) return { oldest: null, newest: null };
+  let mdCount = 0;
+  try {
+    for (const entry of readdirSync(outDir)) {
+      if (entry.endsWith('.md')) mdCount++;
+    }
+  } catch {
+    return { oldest: null, newest: null };
+  }
+  if (mdCount === 0) return { oldest: null, newest: null };
+  try {
+    const row = db
+      .prepare(
+        `SELECT COUNT(*) AS n, MIN(released_at) AS oldest, MAX(released_at) AS newest
+         FROM releases
+         WHERE product = ? AND released_at IS NOT NULL`
+      )
+      .get(product) as { n: number; oldest: string | null; newest: string | null } | undefined;
+    if (row && row.n === mdCount && row.oldest && row.newest) {
+      return { oldest: row.oldest, newest: row.newest };
+    }
+  } catch {
+    // DB table may be absent in minimal unit tests; fall back to disk scan
+  }
+  return scanDiskReleaseBounds(outDir);
+}
+
 async function fetchOne(
   db: Database.Database,
   productsRoot: string,
@@ -345,7 +398,7 @@ async function fetchOne(
   }
   const diskBounds = target.strategy === 'catalog'
     ? { oldest: null, newest: null }
-    : scanDiskReleaseBounds(outDir);
+    : resolveDiskOrDbReleaseBounds(db, target.product, outDir);
   const since = resolveEffectiveSince(target.strategy, existingMarker, diskBounds.newest, sinceOverride);
   const floorSince = sinceOverride ?? (diskBounds.oldest && diskBounds.oldest < since ? diskBounds.oldest : since);
 
