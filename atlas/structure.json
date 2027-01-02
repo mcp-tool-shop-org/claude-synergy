@@ -15489,7 +15489,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "969c0fba36031dd01e14af4d390c773806de8006782ed8596203cda0a5b879b9",
+          "hash": "13250abaa975fe7e6b3565576210defe8f2dd439f691af13d3a7ba4e99d4b1a2",
           "importNames": [
             {
               "form": "import",
@@ -15557,6 +15557,30 @@
           "path": "site/src/assets/logo.png"
         },
         {
+          "hash": "b4ed0442ede3def6631b32fad822483ad5fa674349d648a6f218d8ca482dd5a3",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/components/Search.astro",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            }
+          ],
+          "path": "site/src/components/Search.astro"
+        },
+        {
           "constantOnly": true,
           "hash": "ee756dfba4122d2acc94a39b2555d9f200fff56a87a8c0b10f9cd01df26a8b62",
           "importNames": [
@@ -15602,7 +15626,7 @@
           "path": "site/src/content/docs/handbook/cli-reference.md"
         },
         {
-          "hash": "0244444a6eda6154d938f8e2527e0ff1abad80a920426e30c0e4ad3d3d732a02",
+          "hash": "b2405bbc9b5bde8b69a3cd79818f66ee10bc68329306658840b62305e0a999d4",
           "path": "site/src/content/docs/handbook/cs-actions-v1.md"
         },
         {
@@ -15622,7 +15646,7 @@
           "path": "site/src/content/docs/handbook/security.md"
         },
         {
-          "hash": "391533713539035d3c92282579d43de0f137067867fdb502d7eaea3c74601d2a",
+          "hash": "43cad6fcfc21a2a42d4e8a48b251ee6a05d9474b306d4341098656cacbb8aab9",
           "importNames": [
             {
               "form": "import",
@@ -15752,11 +15776,11 @@
           "path": "site/src/site-config.ts"
         },
         {
-          "hash": "29ee8df91833e694bdba973126b34a6177de4cf01dab6d9ef7d3126e8e2b67fb",
+          "hash": "34499e26f40c08424403d569e0165b029d58aec53dc729c2521e8090ba789c38",
           "path": "site/src/styles/global.css"
         },
         {
-          "hash": "2a311a0a90b692f20eb2577cd9d486b807b87c41b6ee478dd3341f94f43028da",
+          "hash": "f1d69d68fa070bbcd18f04807afc7119a2c56690d01e927840e2ba2433c481ce",
           "path": "site/src/styles/starlight-custom.css"
         },
         {
@@ -15873,7 +15897,7 @@
               "line": 1570
             }
           ],
-          "hash": "fe9df3cc6958650b468937dc930aba64f9db70c6c48a5a74ffe606c86cf93f2a",
+          "hash": "dbf817cc8e003bae769013728947c210e4cc89891e0a95646a56a59137de0371",
           "importNames": [
             {
               "form": "import",
@@ -17302,15 +17326,15 @@
             {
               "in": "makeContextProvider",
               "kind": "throw",
-              "line": 380
+              "line": 395
             },
             {
               "in": "makeEmbeddingProvider",
               "kind": "throw",
-              "line": 406
+              "line": 421
             }
           ],
-          "hash": "6844b9b0a062645709408b5cc749a23ebf77b717932aa43bca8bc0b34ee3ad43",
+          "hash": "e19757062ce43f2988f84a0475891390096bf8f96fe0a82eb8a9c36746f80b42",
           "importNames": [
             {
               "form": "import",
@@ -17391,14 +17415,19 @@
             {
               "calls": [
                 {
-                  "line": 135,
+                  "line": 138,
+                  "name": "prepare",
+                  "target": null
+                },
+                {
+                  "line": 150,
                   "name": "getEmbeddingDim",
                   "target": {
                     "file": "src/db.ts"
                   }
                 },
                 {
-                  "line": 143,
+                  "line": 158,
                   "name": "setEmbeddingDim",
                   "target": {
                     "file": "src/db.ts"
@@ -17437,17 +17466,17 @@
                   "via": "initVecSchema"
                 },
                 {
-                  "line": 166,
+                  "line": 181,
                   "name": "prepare",
                   "target": null
                 },
                 {
-                  "line": 303,
+                  "line": 318,
                   "name": "transaction",
                   "target": null
                 },
                 {
-                  "line": 333,
+                  "line": 348,
                   "name": "onProgress",
                   "target": null
                 }
@@ -24650,6 +24679,40 @@
           "testFramework": "vitest"
         },
         {
+          "hash": "ef25634985ed722b1e9b2b7dfd3638f4958278dbd240eabec4cdf951af321511",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "names": [
+            "site/astro.config.mjs"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "test/site-a11y.test.ts",
+          "testFramework": "vitest"
+        },
+        {
           "hash": "fdbb0f5d68a44889ccfe564aae5b5a2227a7eb06a29277eb0be9790c52aae98d",
           "importNames": [
             {
@@ -24857,7 +24920,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "25c9661024d399c413c989412a247766ec6ecd6e708e3d8fc5b2a3b8fd9ed414",
+          "hash": "0e5e670ae57a15fa355980b7389c5f2e3cfb76a8661a9087ff26712285d43709",
           "importNames": [
             {
               "form": "import",
@@ -24886,12 +24949,14 @@
           ],
           "importOrder": [
             "src/embed.ts",
+            "src/db.ts",
             "test/helpers/temp-db.ts",
             "test/helpers/seed-corpus.ts",
             "test/helpers/fetch-mock.ts",
             "test/helpers/golden-vectors.ts"
           ],
           "importsFiles": [
+            "src/db.ts",
             "src/embed.ts",
             "test/helpers/fetch-mock.ts",
             "test/helpers/golden-vectors.ts",
@@ -26751,7 +26816,7 @@
         {
           "boundary": "site",
           "depth": 0,
-          "files": 5
+          "files": 6
         }
       ],
       "readers": [],
@@ -27011,7 +27076,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 61
+          "files": 62
         },
         {
           "boundary": "scripts",
@@ -27070,6 +27135,13 @@
           "via": "vitest vitest.config.ts"
         },
         {
+          "job": "publish-npm",
+          "matched": true,
+          "path": "test/site-a11y.test.ts",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
           "directory": true,
           "job": "publish-npm",
           "matched": true,
@@ -27078,7 +27150,7 @@
           "via": "vitest vitest.config.ts"
         }
       ],
-      "runsCount": 7,
+      "runsCount": 8,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -27103,7 +27175,7 @@
       "tests": [
         {
           "config": "vitest.config.ts",
-          "files": 53,
+          "files": 54,
           "job": "publish-npm",
           "runner": "vitest",
           "step": "Run tests",
@@ -27618,7 +27690,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 61
+          "files": 62
         }
       ],
       "readers": [],
@@ -27673,6 +27745,13 @@
           "via": "vitest vitest.config.ts"
         },
         {
+          "job": "test-matrix",
+          "matched": true,
+          "path": "test/site-a11y.test.ts",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
           "directory": true,
           "job": "test-matrix",
           "matched": true,
@@ -27681,7 +27760,7 @@
           "via": "vitest vitest.config.ts"
         }
       ],
-      "runsCount": 8,
+      "runsCount": 9,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -27698,7 +27777,7 @@
         {
           "config": "vitest.config.ts",
           "coverage": true,
-          "files": 53,
+          "files": 54,
           "job": "test-matrix",
           "runner": "vitest",
           "step": "Run tests with coverage",
@@ -27899,8 +27978,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "38fcb0d3f61deecd57889c51675d972923780165",
-    "tracked": 3926
+    "commit": "2416bd62dbd47037dd959ce6d28dd02381f89790",
+    "tracked": 3928
   },
   "landings": [
     {
@@ -28858,7 +28937,7 @@
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 92,
+  "testFiles": 93,
   "testsLeftOut": [
     {
       "config": "vitest.config.ts",

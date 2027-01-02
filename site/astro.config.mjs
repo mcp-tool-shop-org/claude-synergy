@@ -14,7 +14,7 @@ export default defineConfig({
       disable404Route: true,
       logo: {
         src: './src/assets/logo.png',
-        alt: 'Claude Synergy',
+        alt: '',
         href: '/claude-synergy/',
         replacesTitle: false,
       },
@@ -28,6 +28,9 @@ export default defineConfig({
         },
       ],
       customCss: ['./src/styles/starlight-custom.css'],
+      components: {
+        Search: './src/components/Search.astro',
+      },
     }),
   ],
   vite: {

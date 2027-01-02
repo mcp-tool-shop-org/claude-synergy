@@ -1,5 +1,14 @@
-:root {
+/* Dark mode (default): bright emerald accent on dark surfaces. */
+:root,
+:root[data-theme='dark'] {
   --sl-color-accent-low: #022c22;
   --sl-color-accent: #34d399;
   --sl-color-accent-high: #6ee7b7;
+}
+
+/* Light mode: deep emerald accent on light surfaces (>= 4.5:1 WCAG 2.2 AA contrast). */
+:root[data-theme='light'] {
+  --sl-color-accent-low: #d1fae5;
+  --sl-color-accent: #047857;
+  --sl-color-accent-high: #064e3b;
 }
