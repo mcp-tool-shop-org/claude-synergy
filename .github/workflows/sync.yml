@@ -35,6 +35,8 @@ jobs:
       issues: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
@@ -171,7 +173,8 @@ jobs:
           day=$(date -u +%F)
           git commit -q -m "Sync $day"
           git switch -c sync/daily
-          git push --force origin sync/daily
+          auth_header=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${auth_header}" push --force origin sync/daily
 
           marker='<!-- claude-synergy:sync-tracking -->'
           compare_url="${{ github.server_url }}/${{ github.repository }}/compare/main...sync/daily"

@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
 import { join, relative, basename } from 'node:path';
 import { createHash } from 'node:crypto';
-import matter from 'gray-matter';
+import { parseFrontmatter } from './frontmatter.js';
 import TurndownService from 'turndown';
 import type Database from 'better-sqlite3';
 import { AppError } from './errors.js';
@@ -444,7 +444,7 @@ export function ingestAll(
           stats.total++;
           const path = join(releasesDir, file);
           const raw = readFileSync(path, 'utf-8');
-          const { data: fm, content } = matter(raw);
+          const { data: fm, content } = parseFrontmatter(raw);
           const fmTyped = fm as Frontmatter;
 
           // For multi-product feeds (anthropic-apps) compose version with sub_product
@@ -1034,7 +1034,7 @@ export function ingestSynergies(
       try {
         const path = join(synergyDir, file);
         const raw = readFileSync(path, 'utf-8');
-        const parsed = matter(raw);
+        const parsed = parseFrontmatter(raw);
         const fm = parsed.data as SynergyFrontmatter;
         const body = parsed.content;
 
