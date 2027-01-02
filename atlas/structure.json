@@ -25,7 +25,7 @@
           "path": ".github/workflows/scorecard.yml"
         },
         {
-          "hash": "b1d972b80ade251adfa987ef29a34064af769412a4ca3b3e7d2be56f97eba3e6",
+          "hash": "419f9d814af0e517442c5a88a2b771dd3a99067b7bdf9594bbeafd7cabd3b6ca",
           "path": ".github/workflows/sync.yml"
         },
         {
@@ -27468,7 +27468,8 @@
             "head",
             "jq",
             "node",
-            "printf"
+            "printf",
+            "trap"
           ],
           "step": "Open or refresh the sync tracking issue"
         }
@@ -28062,7 +28063,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "26e95a5804f8fae21a51f52f6a0e1baca18260c5",
+    "commit": "0772cfa30522f8c58276fb29339674c1077ac0a2",
     "tracked": 3930
   },
   "landings": [

@@ -1,14 +1,14 @@
 # claude-synergy: how it works
 
-Mapped at 2027-01-02 from commit 26e95a5 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 0772cfa by Atlas 1.28.0.
 
 ## What this is
 
 10 parts, mostly Markdown (3466 files); code in TypeScript (102), JavaScript (13), HTML (3), Astro (2), CSS (2), Python (2) and shell (1). Work enters through 8 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.
 
-## What changed since 2027-01-02 (2416bd6)
+## What changed since 2027-01-02 (26e95a5)
 
-Nothing structural changed since 2027-01-02; 2 files added and 3 changed content.
+Nothing structural changed since 2027-01-02; 1 file changed content.
 
 ## What comes in
 
@@ -56,7 +56,7 @@ Tests writes nothing in the files this map could read; 1 file could not be.
 
 ## What tends to change together
 
-- **src/cli.ts** and **src/mcp-server.ts** changed together in 4 of 7 commits, inside the src part.
+- **src/cli.ts** and **src/mcp-server.ts** changed together in 4 of 8 commits, inside the src part.
 
 Confidence is low: fewer than 25 source files reach 10 revisions in the window.
 

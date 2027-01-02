@@ -174,7 +174,10 @@ jobs:
           git commit -q -m "Sync $day"
           git switch -c sync/daily
           auth_header=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
-          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${auth_header}" push --force origin sync/daily
+          trap 'git config --local --unset-all "http.https://github.com/.extraheader" || true' EXIT
+          git config --local "http.https://github.com/.extraheader" "AUTHORIZATION: basic ${auth_header}"
+          git push --force origin sync/daily
+          git config --local --unset-all "http.https://github.com/.extraheader" || true
 
           marker='<!-- claude-synergy:sync-tracking -->'
           compare_url="${{ github.server_url }}/${{ github.repository }}/compare/main...sync/daily"
