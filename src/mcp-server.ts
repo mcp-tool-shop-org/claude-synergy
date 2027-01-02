@@ -27,7 +27,7 @@ import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join, dirname, basename, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import matter from 'gray-matter';
+import { parseFrontmatter } from './frontmatter.js';
 import { openDb, initSchema, isReadonlyDbError } from './db.js';
 import { AppError, formatError } from './errors.js';
 import { isMultiPackageProduct, loadProductsConfig } from './products-config.js';
@@ -1070,7 +1070,7 @@ function listSynergiesFromDisk(productFilter?: string): string {
   for (const f of files) {
     try {
       const raw = readFileSync(join(SYNERGIES_DIR, f), 'utf-8');
-      const { data } = matter(raw);
+      const { data } = parseFrontmatter(raw);
       const products = Array.isArray(data.products) ? (data.products as string[]) : [];
       if (productFilter && !products.includes(productFilter)) continue;
       const name = (data.name as string) ?? f.replace(/\.md$/, '');
@@ -1117,7 +1117,7 @@ function handleReadSynergy(args: { name: string }): string {
   for (const f of files) {
     try {
       const raw = readFileSync(join(SYNERGIES_DIR, f), 'utf-8');
-      const { data } = matter(raw);
+      const { data } = parseFrontmatter(raw);
       if (data.name === args.name) return raw;
     } catch {}
   }

@@ -1,21 +1,19 @@
 # claude-synergy: how it works
 
-Mapped at 2027-01-02 from commit 2416bd6 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 0772cfa by Atlas 1.28.0.
 
 ## What this is
 
-10 parts, mostly Markdown (3466 files); code in TypeScript (100), JavaScript (13), HTML (3), Astro (2), CSS (2), Python (2) and shell (1). Work enters through 8 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.
+10 parts, mostly Markdown (3466 files); code in TypeScript (102), JavaScript (13), HTML (3), Astro (2), CSS (2), Python (2) and shell (1). Work enters through 8 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.
 
-## What changed since 2027-01-02 (38fcb0d)
+## What changed since 2027-01-02 (26e95a5)
 
-- Release now also runs test/site-a11y.test.ts.
-- Tests now also runs test/site-a11y.test.ts.
-- 2 files added and 8 changed content, across 3 parts.
+Nothing structural changed since 2027-01-02; 1 file changed content.
 
 ## What comes in
 
-1. **Tests.** On a pull request to main; on a push to main except when only **.md, LICENSE or docs/** change; or by hand. Runs scripts/lint.mjs, test/fuzz/, test/integration/ and 45 more; builds src/cli.ts and src/mcp-server.ts; checks src/.
-2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs test/fuzz/, test/integration/, test/regression/ and 44 more; builds src/cli.ts and src/mcp-server.ts; checks src/.
+1. **Tests.** On a pull request to main; on a push to main except when only **.md, LICENSE or docs/** change; or by hand. Runs scripts/lint.mjs, test/fuzz/, test/integration/ and 46 more; builds src/cli.ts and src/mcp-server.ts; checks src/.
+2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs test/fuzz/, test/integration/, test/regression/ and 45 more; builds src/cli.ts and src/mcp-server.ts; checks src/.
 3. **Daily sync.** On a schedule (`0 12 * * 1`), Monday at 12:00 UTC; or by hand. Runs scripts/check-stale-sync-pr.mjs, scripts/sync-cache-key.mjs and src/cli.ts; builds src/mcp-server.ts.
 4. **Deploy site to GitHub Pages.** On a pull request to main touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 5. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`47 1 * * 3`), Wednesday at 01:47 UTC; or by hand. Runs no file this map can see.
@@ -25,7 +23,7 @@ Mapped at 2027-01-02 from commit 2416bd6 by Atlas 1.28.0.
 
 ## What happens through Tests
 
-1. The workflow runs scripts/lint.mjs in scripts and 54 files in test; it builds src/cli.ts and src/mcp-server.ts in src; it checks src/ in src.
+1. The workflow runs scripts/lint.mjs in scripts and 55 files in test; it builds src/cli.ts and src/mcp-server.ts in src; it checks src/ in src.
 2. It uploads coverage to Codecov.
 
 ## Who reads the results
@@ -34,7 +32,7 @@ Tests writes nothing in the files this map could read; 1 file could not be.
 
 ## The other doors
 
-**Release** runs test/fuzz/, test/integration/, test/regression/ and 44 more, builds src/cli.ts and src/mcp-server.ts, checks src/, reaches scripts, publishes to npm, and creates a GitHub release.
+**Release** runs test/fuzz/, test/integration/, test/regression/ and 45 more, builds src/cli.ts and src/mcp-server.ts, checks src/, reaches scripts, publishes to npm, and creates a GitHub release.
 
 **Daily sync** runs scripts/check-stale-sync-pr.mjs, scripts/sync-cache-key.mjs and src/cli.ts, builds src/mcp-server.ts, writes to LATEST.txt and PRODUCTS.txt, commits LATEST.txt, PRODUCTS.txt, SOURCES.md (written by people), URGENT_FINDINGS.md (written by people), data/ and products/ (written by people), then pushes to a branch for review, never to main, runs gh and git, and opens an issue.
 
@@ -58,7 +56,7 @@ Tests writes nothing in the files this map could read; 1 file could not be.
 
 ## What tends to change together
 
-- **src/cli.ts** and **src/mcp-server.ts** changed together in 4 of 7 commits, inside the src part.
+- **src/cli.ts** and **src/mcp-server.ts** changed together in 4 of 8 commits, inside the src part.
 
 Confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
@@ -107,7 +105,7 @@ People write .github/, products/, site/ and synergies/. The data in docs/ is wri
 
 Read those in order to follow one pull request end to end.
 
-Beside the path, src/ingest.ts also calls src/screen.ts and src/extract.ts.
+Beside the path, src/ingest.ts also calls src/frontmatter.ts, src/screen.ts and src/extract.ts.
 
 ## What this map cannot see
 

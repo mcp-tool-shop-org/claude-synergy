@@ -25,7 +25,7 @@
           "path": ".github/workflows/scorecard.yml"
         },
         {
-          "hash": "826ac3abb816d9275c9e5cd78dfd8bc8bfa3c1f0bfb6760830f337070c5e6a70",
+          "hash": "419f9d814af0e517442c5a88a2b771dd3a99067b7bdf9594bbeafd7cabd3b6ca",
           "path": ".github/workflows/sync.yml"
         },
         {
@@ -18689,6 +18689,40 @@
           ]
         },
         {
+          "exports": [
+            "parseFrontmatter"
+          ],
+          "failurePaths": [
+            {
+              "in": "rejectJavaScriptEngine",
+              "kind": "throw",
+              "line": 4
+            }
+          ],
+          "hash": "2710a145123bc03a0bbc7fd3294e0095b98dac5b74ba552c229ce36c39a3c691",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/gray-matter",
+              "specifier": "gray-matter",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/gray-matter"
+            }
+          ],
+          "path": "src/frontmatter.ts"
+        },
+        {
           "entry": "hybridSearch",
           "entryRule": 4,
           "exports": [
@@ -18914,20 +18948,8 @@
               "line": 1180
             }
           ],
-          "hash": "37be9c2b971a32676f1cf5507e4fb5b6665225c10ea4ce762ea557c58dc3cc6e",
+          "hash": "e8e2fc195fa130c5e9c5b9d66b9b02591c4193524f59b8f11827f2b864a0af6f",
           "importNames": [
-            {
-              "form": "import",
-              "line": 4,
-              "names": [
-                {
-                  "name": "default"
-                }
-              ],
-              "purl": "pkg:npm/gray-matter",
-              "specifier": "gray-matter",
-              "typeOnly": false
-            },
             {
               "form": "import",
               "line": 5,
@@ -18957,6 +18979,7 @@
           "importsFiles": [
             "src/errors.ts",
             "src/extract.ts",
+            "src/frontmatter.ts",
             "src/products-config.ts",
             "src/screen.ts"
           ],
@@ -18964,10 +18987,6 @@
             {
               "manifest": "package.json",
               "purl": "pkg:npm/better-sqlite3"
-            },
-            {
-              "manifest": "package.json",
-              "purl": "pkg:npm/gray-matter"
             },
             {
               "manifest": "package.json",
@@ -19008,6 +19027,13 @@
                   "line": 438,
                   "name": "transaction",
                   "target": null
+                },
+                {
+                  "line": 447,
+                  "name": "parseFrontmatter",
+                  "target": {
+                    "file": "src/frontmatter.ts"
+                  }
                 },
                 {
                   "line": 458,
@@ -19122,6 +19148,13 @@
                   "line": 1032,
                   "name": "transaction",
                   "target": null
+                },
+                {
+                  "line": 1037,
+                  "name": "parseFrontmatter",
+                  "target": {
+                    "file": "src/frontmatter.ts"
+                  }
                 }
               ],
               "exported": true,
@@ -19369,7 +19402,7 @@
               "line": 1495
             }
           ],
-          "hash": "874041070fe1efc0ab832e5f7918e56b86297697f487f2cc76e53f720dbf1ec1",
+          "hash": "b70d21b82ede4f8a0d0b40fb9d14d3f1acd422299e3680ef066d55b81b0c0506",
           "importNames": [
             {
               "form": "import",
@@ -19415,21 +19448,10 @@
               "purl": "pkg:npm/%40modelcontextprotocol/sdk",
               "specifier": "@modelcontextprotocol/sdk/types.js",
               "typeOnly": false
-            },
-            {
-              "form": "import",
-              "line": 30,
-              "names": [
-                {
-                  "name": "default"
-                }
-              ],
-              "purl": "pkg:npm/gray-matter",
-              "specifier": "gray-matter",
-              "typeOnly": false
             }
           ],
           "importOrder": [
+            "src/frontmatter.ts",
             "src/db.ts",
             "src/errors.ts",
             "src/products-config.ts",
@@ -19447,6 +19469,7 @@
             "src/embed.ts",
             "src/errors.ts",
             "src/fetch.ts",
+            "src/frontmatter.ts",
             "src/hybrid.ts",
             "src/ingest.ts",
             "src/products-config.ts",
@@ -19459,10 +19482,6 @@
             {
               "manifest": "package.json",
               "purl": "pkg:npm/%40modelcontextprotocol/sdk"
-            },
-            {
-              "manifest": "package.json",
-              "purl": "pkg:npm/gray-matter"
             }
           ],
           "path": "src/mcp-server.ts",
@@ -19917,6 +19936,14 @@
                   "target": {
                     "file": "src/query.ts"
                   }
+                },
+                {
+                  "line": 1073,
+                  "name": "parseFrontmatter",
+                  "target": {
+                    "file": "src/frontmatter.ts"
+                  },
+                  "via": "listSynergiesFromDisk"
                 }
               ],
               "exported": false,
@@ -19927,10 +19954,32 @@
             {
               "calls": [
                 {
+                  "line": 1073,
+                  "name": "parseFrontmatter",
+                  "target": {
+                    "file": "src/frontmatter.ts"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "listSynergiesFromDisk"
+            },
+            {
+              "calls": [
+                {
                   "line": 1102,
                   "name": "getSynergy",
                   "target": {
                     "file": "src/query.ts"
+                  }
+                },
+                {
+                  "line": 1120,
+                  "name": "parseFrontmatter",
+                  "target": {
+                    "file": "src/frontmatter.ts"
                   }
                 }
               ],
@@ -23704,7 +23753,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 54,
+      "testedBy": 55,
       "unresolvedSites": 0
     },
     {
@@ -25373,6 +25422,40 @@
             }
           ],
           "path": "test/unit/fetch.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "4a5ae71efbe31113297b5b9e8d08fd2bc36794c42f1a72e90f9baad0001142a8",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "src/frontmatter.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "test/unit/frontmatter.test.ts",
           "testFramework": "vitest"
         },
         {
@@ -27071,12 +27154,12 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 34
+          "files": 35
         },
         {
           "boundary": "test",
           "depth": 0,
-          "files": 62
+          "files": 63
         },
         {
           "boundary": "scripts",
@@ -27175,7 +27258,7 @@
       "tests": [
         {
           "config": "vitest.config.ts",
-          "files": 54,
+          "files": 55,
           "job": "publish-npm",
           "runner": "vitest",
           "step": "Run tests",
@@ -27375,6 +27458,7 @@
           "job": "sync",
           "programs": [
             "2",
+            "base64",
             "cat",
             "date",
             "echo",
@@ -27384,7 +27468,8 @@
             "head",
             "jq",
             "node",
-            "printf"
+            "printf",
+            "trap"
           ],
           "step": "Open or refresh the sync tracking issue"
         }
@@ -27457,7 +27542,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 33
+          "files": 34
         }
       ],
       "readers": [],
@@ -27685,12 +27770,12 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 34
+          "files": 35
         },
         {
           "boundary": "test",
           "depth": 0,
-          "files": 62
+          "files": 63
         }
       ],
       "readers": [],
@@ -27777,7 +27862,7 @@
         {
           "config": "vitest.config.ts",
           "coverage": true,
-          "files": 54,
+          "files": 55,
           "job": "test-matrix",
           "runner": "vitest",
           "step": "Run tests with coverage",
@@ -27834,7 +27919,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 33
+          "files": 34
         }
       ],
       "readers": [],
@@ -27884,7 +27969,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 32
+          "files": 33
         }
       ],
       "readers": [],
@@ -27929,7 +28014,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 32
+          "files": 33
         }
       ],
       "readers": [],
@@ -27978,8 +28063,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "2416bd62dbd47037dd959ce6d28dd02381f89790",
-    "tracked": 3928
+    "commit": "0772cfa30522f8c58276fb29339674c1077ac0a2",
+    "tracked": 3930
   },
   "landings": [
     {
@@ -28937,7 +29022,7 @@
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 93,
+  "testFiles": 94,
   "testsLeftOut": [
     {
       "config": "vitest.config.ts",

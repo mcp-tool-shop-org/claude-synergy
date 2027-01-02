@@ -61,48 +61,32 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 2,
+      "added": 0,
       "assigned": 0,
-      "changed": 8,
+      "changed": 1,
       "moved": 0,
-      "parts": 3,
+      "parts": 1,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "Release now also runs test/site-a11y.test.ts.",
-        "subjects": [
-          ".github/workflows/release.yml",
-          "test/site-a11y.test.ts"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Tests now also runs test/site-a11y.test.ts.",
-        "subjects": [
-          ".github/workflows/test.yml",
-          "test/site-a11y.test.ts"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "2 files added and 8 changed content, across 3 parts.",
+        "sentence": "Nothing structural changed since 2027-01-02; 1 file changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "38fcb0d3f61deecd57889c51675d972923780165",
-      "generatedAt": "2027-01-02T05:04:59.366Z"
+      "commit": "26e95a5804f8fae21a51f52f6a0e1baca18260c5",
+      "generatedAt": "2027-01-02T12:37:14.248Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [
     {
       "a": "src/cli.ts",
       "b": "src/mcp-server.ts",
-      "either": 7,
+      "either": 8,
       "partLabels": [
         "src",
         "src"
@@ -120,9 +104,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "2416bd62dbd47037dd959ce6d28dd02381f89790",
+  "commit": "0772cfa30522f8c58276fb29339674c1077ac0a2",
   "defaultBranch": "main",
-  "derived": "10 parts, mostly Markdown (3466 files); code in TypeScript (100), JavaScript (13), HTML (3), Astro (2), CSS (2), Python (2) and shell (1). Work enters through 8 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.",
+  "derived": "10 parts, mostly Markdown (3466 files); code in TypeScript (102), JavaScript (13), HTML (3), Astro (2), CSS (2), Python (2) and shell (1). Work enters through 8 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.",
   "doors": [
     {
       "builds": [
@@ -148,12 +132,12 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 34
+          "files": 35
         },
         {
           "boundary": "test",
           "depth": 0,
-          "files": 62
+          "files": 63
         }
       ],
       "runs": [
@@ -165,7 +149,7 @@
         "test/unit/"
       ],
       "runsCount": 6,
-      "runsMore": 45,
+      "runsMore": 46,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -195,12 +179,12 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 34
+          "files": 35
         },
         {
           "boundary": "test",
           "depth": 0,
-          "files": 62
+          "files": 63
         },
         {
           "boundary": "scripts",
@@ -216,7 +200,7 @@
         "test/unit/"
       ],
       "runsCount": 5,
-      "runsMore": 44,
+      "runsMore": 45,
       "sends": [
         "publishes to npm",
         "creates a GitHub release"
@@ -256,7 +240,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 33
+          "files": 34
         }
       ],
       "runs": [
@@ -356,7 +340,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 33
+          "files": 34
         }
       ],
       "runs": [
@@ -387,7 +371,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 32
+          "files": 33
         }
       ],
       "runs": [
@@ -416,7 +400,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 32
+          "files": 33
         }
       ],
       "runs": [
@@ -501,7 +485,7 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-02T09:53:27.894Z",
+  "generatedAt": "2027-01-02T12:51:18.033Z",
   "limits": [
     "1 file uses syntax the parser cannot read (test/unit/db.binding.test.ts), so what it imports is not known.",
     "1 write and 6 reads use paths built at run time and are not named here.",
@@ -531,6 +515,7 @@
   "startBeside": [
     {
       "files": [
+        "src/frontmatter.ts",
         "src/screen.ts",
         "src/extract.ts"
       ],
@@ -548,10 +533,10 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 93,
+  "testFiles": 94,
   "testedBy": {
     "scripts": 2,
-    "src": 54
+    "src": 55
   },
   "testedCodeParts": 2,
   "unnamedWrites": 1,
