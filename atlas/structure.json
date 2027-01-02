@@ -13,7 +13,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "c3f1fdfe82835712a8adb224d965961ea1705b09fce252e80c7174d871aed35f",
+          "hash": "8090d51d2eeee2f376eac1cc61b7224e18d092e719df57d62f186d81428c2438",
           "path": ".github/workflows/pages.yml"
         },
         {
@@ -29,7 +29,7 @@
           "path": ".github/workflows/sync.yml"
         },
         {
-          "hash": "c24e4e6a1eb9db7bb757b4e9859a9defa3203ac4860b72a8014cbd5310541f0d",
+          "hash": "e8becefffeb5e66b2f612bdc67e1d4fcf7588dbe9629f5064c505a3a1dbadc17",
           "path": ".github/workflows/test.yml"
         }
       ],
@@ -64,7 +64,7 @@
           "path": "dataset/changelog-actions/STYLE.md"
         },
         {
-          "hash": "146872dcef2768b7ef499c489f83926b4fab82bea6a85a8f74ac4e63e5340d6a",
+          "hash": "688b372d75c0a5c9019fde6da7312ff912e9bcd4289dc09495cf4ac6096f4305",
           "path": "dataset/changelog-actions/schema.v1.json"
         },
         {
@@ -28063,7 +28063,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "0772cfa30522f8c58276fb29339674c1077ac0a2",
+    "commit": "aaa2ca854c3b53ce3776638e0e9eeb970d1475cb",
     "tracked": 3930
   },
   "landings": [

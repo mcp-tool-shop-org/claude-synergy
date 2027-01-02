@@ -1,14 +1,14 @@
 # claude-synergy: how it works
 
-Mapped at 2027-01-02 from commit 0772cfa by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit aaa2ca8 by Atlas 1.28.0.
 
 ## What this is
 
 10 parts, mostly Markdown (3466 files); code in TypeScript (102), JavaScript (13), HTML (3), Astro (2), CSS (2), Python (2) and shell (1). Work enters through 8 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.
 
-## What changed since 2027-01-02 (26e95a5)
+## What changed since 2027-01-02 (0772cfa)
 
-Nothing structural changed since 2027-01-02; 1 file changed content.
+Nothing structural changed since 2027-01-02; 3 files changed content.
 
 ## What comes in
 
