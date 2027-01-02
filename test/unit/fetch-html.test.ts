@@ -12,7 +12,9 @@ import {
   fetchClaudeApiReleaseNotes,
   fetchAnthropicAppsReleaseNotes,
   fetchHtmlReleases,
+  resolveVscodeMaxMinor,
   sanitizeScrapedHtml,
+  vscodeVersionToMonth,
 } from '../../src/fetch-html.js';
 import { AppError } from '../../src/errors.js';
 import { ingestAll } from '../../src/ingest.js';
@@ -216,6 +218,48 @@ describe('fetchVscodeUpdates', () => {
       'all returned items should have pubDate after the since cutoff'
     ).toBe(true);
   });
+
+  it('probes 2027+ releases dynamically beyond v1_120 instead of stopping at Dec 2026', async () => {
+    expect(vscodeVersionToMonth(100)).toEqual([2025, 3]);
+    expect(vscodeVersionToMonth(120)).toEqual([2026, 11]);
+    expect(vscodeVersionToMonth(121)).toEqual([2027, 0]);
+    expect(vscodeVersionToMonth(122)).toEqual([2027, 1]);
+    expect(resolveVscodeMaxMinor(new Date('2027-02-10T00:00:00Z'))).toBe(124);
+
+    handle = mockFetch([
+      {
+        urlPattern: /v1_121/,
+        response: () =>
+          htmlResponse(
+            `<html><body><main><h1>Visual Studio Code 1.121</h1><em>Release date: January 28, 2027</em>${'<p>January 2027 Copilot improvements and agent updates. '.repeat(12)}</p></main></body></html>`
+          ),
+      },
+      {
+        urlPattern: /v1_122/,
+        response: () =>
+          htmlResponse(
+            `<html><body><main><h1>Visual Studio Code 1.122</h1><em>Release date: February 25, 2027</em>${'<p>February 2027 Copilot improvements and agent updates. '.repeat(12)}</p></main></body></html>`
+          ),
+      },
+      {
+        urlPattern: /code\.visualstudio\.com\/updates/,
+        response: () => htmlResponse('not found', 404),
+      },
+    ]);
+
+    const items = await fetchVscodeUpdates('2026-12-31T00:00:00Z', undefined, {
+      now: new Date('2027-03-01T00:00:00Z'),
+    });
+    expect(items.map((i) => i.slug)).toEqual(['v1_121', 'v1_122']);
+  });
+
+  it('propagates AbortSignal cancellation instead of swallowing it', async () => {
+    const controller = new AbortController();
+    controller.abort(new Error('budget exhausted'));
+    await expect(
+      fetchVscodeUpdates('2025-01-01', controller.signal)
+    ).rejects.toThrow(/aborted.*budget exhausted/i);
+  });
 });
 
 // ─── Dispatcher ─────────────────────────────────────────────────────────────
@@ -397,6 +441,13 @@ describe('fetchAnthropicAppsReleaseNotes', () => {
     expect(narrow.map((i) => i.slug)).toEqual(full.slice(0, 2).map((i) => i.slug));
     expect(narrow[0].slug).toBe('2026-04-17-claude-design');
     expect(narrow[1].slug).toBe('2026-04-17-claude-cowork');
+
+    // Same-day sinceIso with synthetic noon UTC timestamp must still return same-day entries
+    const sameDay = await fetchAnthropicAppsReleaseNotes('2026-04-17T12:00:00.000Z');
+    expect(sameDay.map((i) => i.slug)).toEqual([
+      '2026-04-17-claude-design',
+      '2026-04-17-claude-cowork',
+    ]);
   });
 
   it('strips dangerous elements and attributes while serializing escaped text nodes safely (Items 15, FIX-2 Item 7, FIX-3 Item 1)', async () => {

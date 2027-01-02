@@ -11,6 +11,7 @@ import {
   LAST_SYNC_PARTIAL_META_KEY,
   LEGACY_FIRST_USE_PARTIAL_META_KEY,
   readPartialSyncState,
+  reconcilePartialSyncState,
   writePartialSyncState,
 } from '../../src/store.js';
 import { createTempDb, type TempDb } from '../helpers/temp-db.js';
@@ -258,5 +259,105 @@ describe('getCorpusFreshness & formatFreshnessStamp', () => {
     } finally {
       uninit.cleanup();
     }
+  });
+});
+
+describe('reconcilePartialSyncState', () => {
+  it('clears partial state after a scoped single-product failure recovers', () => {
+    const failed = reconcilePartialSyncState(
+      temp.db,
+      [{ product: 'windsurf', errors: ['timeout'] }],
+      { scopedProduct: 'windsurf', now: new Date('2026-11-26T12:00:00Z') }
+    );
+    expect(failed?.skipped).toEqual([{ product: 'windsurf', reason: 'timeout' }]);
+    expect(readPartialSyncState(temp.db)?.skipped).toHaveLength(1);
+
+    const recovered = reconcilePartialSyncState(
+      temp.db,
+      [{ product: 'windsurf', errors: [] }],
+      { scopedProduct: 'windsurf', now: new Date('2026-11-26T12:05:00Z') }
+    );
+    expect(recovered).toBeNull();
+    expect(readPartialSyncState(temp.db)).toBeNull();
+  });
+
+  it('merges scoped failures without clobbering unrelated partial products and clears when last recovers', () => {
+    const initial = reconcilePartialSyncState(
+      temp.db,
+      [
+        { product: 'claude-code', errors: [] },
+        { product: 'cursor', errors: ['http 503'] },
+      ],
+      { now: new Date('2026-11-26T12:00:00Z') }
+    );
+    expect(initial).toMatchObject({
+      succeeded: 1,
+      total: 2,
+      skipped: [{ product: 'cursor', reason: 'http 503' }],
+    });
+
+    // Unrelated scoped success leaves existing partial state intact
+    const unrelatedOk = reconcilePartialSyncState(
+      temp.db,
+      [{ product: 'claude-code', errors: [] }],
+      { scopedProduct: 'claude-code', now: new Date('2026-11-26T12:01:00Z') }
+    );
+    expect(unrelatedOk?.skipped).toEqual([{ product: 'cursor', reason: 'http 503' }]);
+
+    // Scoped failure on another product merges instead of overwriting cursor
+    const merged = reconcilePartialSyncState(
+      temp.db,
+      [{ product: 'windsurf', errors: ['playwright timeout'] }],
+      { scopedProduct: 'windsurf', now: new Date('2026-11-26T12:02:00Z') }
+    );
+    expect(merged?.total).toBe(2);
+    expect(merged?.succeeded).toBe(0);
+    expect(merged?.skipped).toEqual([
+      { product: 'cursor', reason: 'http 503' },
+      { product: 'windsurf', reason: 'playwright timeout' },
+    ]);
+
+    // Recover windsurf — cursor remains skipped
+    const afterWindsurf = reconcilePartialSyncState(
+      temp.db,
+      [{ product: 'windsurf', errors: [] }],
+      { scopedProduct: 'windsurf', now: new Date('2026-11-26T12:03:00Z') }
+    );
+    expect(afterWindsurf).toMatchObject({
+      succeeded: 1,
+      total: 2,
+      skipped: [{ product: 'cursor', reason: 'http 503' }],
+    });
+
+    // Recover cursor — partial state clears completely
+    const afterCursor = reconcilePartialSyncState(
+      temp.db,
+      [{ product: 'cursor', errors: [] }],
+      { scopedProduct: 'cursor', now: new Date('2026-11-26T12:04:00Z') }
+    );
+    expect(afterCursor).toBeNull();
+    expect(readPartialSyncState(temp.db)).toBeNull();
+  });
+
+  it('clears partial state on full sync success and returns null on clean scoped sync', () => {
+    expect(
+      reconcilePartialSyncState(
+        temp.db,
+        [{ product: 'claude-code', errors: [] }],
+        { scopedProduct: 'claude-code' }
+      )
+    ).toBeNull();
+
+    writePartialSyncState(temp.db, {
+      succeeded: 0,
+      total: 1,
+      skipped: [{ product: 'cursor', reason: 'timeout' }],
+    });
+    const cleared = reconcilePartialSyncState(temp.db, [
+      { product: 'cursor', errors: [] },
+      { product: 'claude-code', errors: [] },
+    ]);
+    expect(cleared).toBeNull();
+    expect(readPartialSyncState(temp.db)).toBeNull();
   });
 });

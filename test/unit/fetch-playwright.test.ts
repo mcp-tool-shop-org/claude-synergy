@@ -163,4 +163,45 @@ describe('fetchWindsurfWithPlaywright — lifecycle invariants', () => {
     expect(calls.close).toBe(1);
     expect(module.chromium.launch).toHaveBeenCalledWith({ headless: true });
   });
+
+  it('aborts immediately without launching Chromium when signal is already aborted', async () => {
+    const { module, calls } = makePlaywrightMock({ entries: [sample()] });
+    vi.doMock('playwright', () => module);
+    const { fetchWindsurfWithPlaywright } = await import('../../src/fetch-playwright.js');
+    const controller = new AbortController();
+    controller.abort(new Error('global timeout'));
+    await expect(
+      fetchWindsurfWithPlaywright('2025-01-01T00:00:00Z', { signal: controller.signal })
+    ).rejects.toThrow(/aborted.*global timeout/i);
+    expect(calls.launch).toBe(0);
+  });
+
+  it('aborts an in-flight Playwright page.goto and closes browser when signal fires', async () => {
+    const { module, calls } = makePlaywrightMock({ entries: [sample()] });
+    const origLaunch = module.chromium.launch;
+    module.chromium.launch = vi.fn(async (opts: any) => {
+      const browser = await origLaunch(opts);
+      const origNewContext = browser.newContext;
+      browser.newContext = vi.fn(async (ctxOpts: any) => {
+        const ctx = await origNewContext(ctxOpts);
+        const origNewPage = ctx.newPage;
+        ctx.newPage = vi.fn(async () => {
+          const page = await origNewPage();
+          page.goto = vi.fn(() => new Promise(() => {})); // hangs until aborted
+          return page;
+        });
+        return ctx;
+      });
+      return browser;
+    });
+    vi.doMock('playwright', () => module);
+    const { fetchWindsurfWithPlaywright } = await import('../../src/fetch-playwright.js');
+    const controller = new AbortController();
+    const promise = fetchWindsurfWithPlaywright('2025-01-01T00:00:00Z', {
+      signal: controller.signal,
+    });
+    setTimeout(() => controller.abort(new Error('sync_now timeout')), 20);
+    await expect(promise).rejects.toThrow(/aborted.*sync_now timeout/i);
+    expect(calls.close).toBe(1);
+  });
 });

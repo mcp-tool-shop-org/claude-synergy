@@ -1,19 +1,21 @@
 # claude-synergy: how it works
 
-Mapped at 2027-01-01 from commit 9a2b7db by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 38fcb0d by Atlas 1.28.0.
 
 ## What this is
 
-10 parts, mostly Markdown (3466 files); code in TypeScript (99), JavaScript (12), HTML (3), CSS (2), Python (2), Astro (1) and shell (1). Work enters through 8 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.
+10 parts, mostly Markdown (3466 files); code in TypeScript (99), JavaScript (13), HTML (3), CSS (2), Python (2), Astro (1) and shell (1). Work enters through 8 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.
 
-## What changed since 2027-01-01 (c64a6a1)
+## What changed since 2027-01-01 (9a2b7db)
 
-- scripts/ is now read by test/integration/dataset-citations.test.ts.
-- 2 files added and 5 changed content, across 3 parts.
+- Tests now also runs scripts/lint.mjs.
+- src/ is now also read by scripts/lint.mjs.
+- src/mcp-server.ts is now also read by scripts/lint.mjs.
+- 1 file added and 18 changed content, across 5 parts.
 
 ## What comes in
 
-1. **Tests.** On a pull request to main; on a push to main except when only **.md, LICENSE or docs/** change; or by hand. Runs test/fuzz/, test/integration/, test/regression/ and 43 more; builds src/cli.ts and src/mcp-server.ts; checks src/.
+1. **Tests.** On a pull request to main; on a push to main except when only **.md, LICENSE or docs/** change; or by hand. Runs scripts/lint.mjs, test/fuzz/, test/integration/ and 44 more; builds src/cli.ts and src/mcp-server.ts; checks src/.
 2. **Release.** When a tag matching `v*` is pushed; or by hand. Runs test/fuzz/, test/integration/, test/regression/ and 43 more; builds src/cli.ts and src/mcp-server.ts; checks src/.
 3. **Daily sync.** On a schedule (`0 12 * * 1`), Monday at 12:00 UTC; or by hand. Runs scripts/check-stale-sync-pr.mjs, scripts/sync-cache-key.mjs and src/cli.ts; builds src/mcp-server.ts.
 4. **Deploy site to GitHub Pages.** On a pull request to main touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
@@ -24,9 +26,8 @@ Mapped at 2027-01-01 from commit 9a2b7db by Atlas 1.28.0.
 
 ## What happens through Tests
 
-1. The workflow runs 53 files in test; it builds src/cli.ts and src/mcp-server.ts in src; it checks src/ in src.
-2. That reaches scripts (2 files).
-3. It uploads coverage to Codecov.
+1. The workflow runs scripts/lint.mjs in scripts and 53 files in test; it builds src/cli.ts and src/mcp-server.ts in src; it checks src/ in src.
+2. It uploads coverage to Codecov.
 
 ## Who reads the results
 
@@ -110,7 +111,7 @@ Beside the path, src/ingest.ts also calls src/screen.ts and src/extract.ts.
 ## What this map cannot see
 
 - 1 file uses syntax the parser cannot read (test/unit/db.binding.test.ts), so what it imports is not known.
-- 1 write and 5 reads use paths built at run time and are not named here.
+- 1 write and 6 reads use paths built at run time and are not named here.
 - 9 writes and 67 reads go to a path their caller passes, not to this repository.
 - 9 reads go to the directory the command is run in, not to this repository.
 - 1 read goes to the directory the command is run in (data/) or a path its caller passes, not to this repository.

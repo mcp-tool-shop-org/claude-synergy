@@ -67,15 +67,13 @@ import { hybridSearch } from './hybrid.js';
 import {
   FIRST_USE_SYNC_TIMEOUT_MS,
   FirstUseSyncCoordinator,
-  clearPartialSyncState,
   formatFirstUseNotice,
   hasAnyReleases,
   isAutoSyncDisabled,
   needsAutoSync,
   printStoreResolutionOnce,
-  readPartialSyncState,
+  reconcilePartialSyncState,
   resolveStorePaths,
-  writePartialSyncState,
 } from './store.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -1368,76 +1366,97 @@ async function handleSyncNow(args: SyncNowArgs): Promise<string> {
   return await syncCoordinator.runManualSync(async () => {
     const { fetchAll } = await import('./fetch.js');
     const t0 = Date.now();
-    if (!db) {
-      db = openDb(DB_PATH);
+    const deadlineMs = t0 + timeoutMs;
+    const syncController = new AbortController();
+    const syncTimer = setTimeout(() => {
+      syncController.abort(new Error(`sync_now timeout exceeded (${timeoutMs}ms)`));
+    }, timeoutMs);
+    if (typeof syncTimer === 'object' && 'unref' in syncTimer) {
+      (syncTimer as NodeJS.Timeout).unref();
     }
-    initSchema(db);
 
-    // === fetch ===
-    const fetchStats = await fetchAll(db, PRODUCTS_ROOT, {
-      product: args.product,
-      timeoutMs,
-    });
-    const fetched = fetchStats.summary;
-    if (fetched.failed === 0 && fetched.skipped === 0) {
-      if (!args.product) {
-        clearPartialSyncState(db);
+    try {
+      if (!db) {
+        db = openDb(DB_PATH);
+      }
+      initSchema(db);
+
+      // === fetch ===
+      const fetchStats = await fetchAll(db, PRODUCTS_ROOT, {
+        product: args.product,
+        timeoutMs,
+        signal: syncController.signal,
+      });
+      const fetched = fetchStats.summary;
+      const remainingPartial = reconcilePartialSyncState(db, fetchStats, {
+        scopedProduct: args.product,
+      });
+      if (remainingPartial === null) {
         syncCoordinator.clearPartialNote();
         syncCoordinator.resetCooldown();
       }
-    } else {
-      const skipped = fetchStats
-        .filter((r) => r.errors.length > 0)
-        .map((r) => ({ product: r.product, reason: r.errors.join('; ') }));
-      writePartialSyncState(db, {
-        succeeded: fetched.succeeded,
-        total: fetched.total,
-        skipped,
-      });
-    }
 
-    // === ingest ===
-    let ingestSummary = '';
-    if (includeIngest) {
-      const { ingestAll } = await import('./ingest.js');
-      const ingestStats = ingestAll(db, PRODUCTS_ROOT);
-      ingestSummary = `ingested: +${ingestStats.releasesAdded} releases, +${ingestStats.changesAdded} changes, +${ingestStats.entitiesAdded} entities`;
-    }
-
-    // === embed === (best-effort — Ollama may be unreachable)
-    let embedSummary = '';
-    let embedError = '';
-    if (includeEmbed) {
-      try {
-        const { embedAll } = await import('./embed.js');
-        const embedStats = await embedAll(db, {
-          contextProviderName: 'structured',
-          embeddingProviderName: 'ollama',
-        });
-        embedSummary = `embedded: +${embedStats.chunksCreated} chunks via ${embedStats.contextProvider} + ${embedStats.embeddingProvider}`;
-      } catch (e: any) {
-        embedError = `embed skipped: ${e.message ?? String(e)}`;
+      // === ingest ===
+      let ingestSummary = '';
+      if (includeIngest) {
+        const { ingestAll } = await import('./ingest.js');
+        const ingestStats = ingestAll(db, PRODUCTS_ROOT);
+        ingestSummary = `ingested: +${ingestStats.releasesAdded} releases, +${ingestStats.changesAdded} changes, +${ingestStats.entitiesAdded} entities`;
       }
-    }
 
-    const elapsedMs = Date.now() - t0;
-    const lines = [
-      `sync_now complete in ${(elapsedMs / 1000).toFixed(1)}s`,
-      '',
-      `fetched: ${fetched.succeeded}/${fetched.total} products ok, ${fetched.failed} failed, ${fetched.skipped} skipped, +${fetched.newChanges} new releases`,
-    ];
-    if (fetched.errors.length > 0) {
-      lines.push('');
-      lines.push('fetch errors:');
-      for (const e of fetched.errors.slice(0, 10)) {
-        lines.push(`  ${e.product}: ${e.error}`);
+      // === embed === (best-effort — Ollama may be unreachable; bounded by remaining sync_now budget)
+      let embedSummary = '';
+      let embedError = '';
+      if (includeEmbed) {
+        const remainingEmbedMs = deadlineMs - Date.now();
+        if (syncController.signal.aborted || remainingEmbedMs <= 0) {
+          embedError = `embed skipped: sync_now timeout exceeded (${timeoutMs}ms)`;
+        } else {
+          try {
+            const { embedAll } = await import('./embed.js');
+            const embedPromise = embedAll(db, {
+              contextProviderName: 'structured',
+              embeddingProviderName: 'ollama',
+              signal: syncController.signal,
+            });
+            embedPromise.catch(() => {});
+            const embedStats = await withTimeout(
+              embedPromise,
+              remainingEmbedMs,
+              `sync_now embed timed out (${timeoutMs}ms budget exhausted)`
+            );
+            embedSummary = `embedded: +${embedStats.chunksCreated} chunks via ${embedStats.contextProvider} + ${embedStats.embeddingProvider}`;
+            if (embedStats.stoppedEarly && embedStats.stopReason === 'cancelled') {
+              embedError = `embed stopped early: sync_now timeout exceeded (${timeoutMs}ms)`;
+            }
+          } catch (e: any) {
+            embedError = `embed skipped: ${e.message ?? String(e)}`;
+          }
+        }
       }
-      if (fetched.errors.length > 10) lines.push(`  … ${fetched.errors.length - 10} more`);
+
+      const elapsedMs = Date.now() - t0;
+      const lines = [
+        `sync_now complete in ${(elapsedMs / 1000).toFixed(1)}s`,
+        '',
+        `fetched: ${fetched.succeeded}/${fetched.total} products ok, ${fetched.failed} failed, ${fetched.skipped} skipped, +${fetched.newChanges} new releases`,
+      ];
+      if (fetched.errors.length > 0) {
+        lines.push('');
+        lines.push('fetch errors:');
+        for (const e of fetched.errors.slice(0, 10)) {
+          lines.push(`  ${e.product}: ${e.error}`);
+        }
+        if (fetched.errors.length > 10) lines.push(`  … ${fetched.errors.length - 10} more`);
+      }
+      if (ingestSummary) lines.push(ingestSummary);
+      if (embedSummary) lines.push(embedSummary);
+      if (embedError) lines.push(embedError);
+      return lines.join('\n');
+    } finally {
+      clearTimeout(syncTimer);
+      syncController.abort();
     }
-    if (ingestSummary) lines.push(ingestSummary);
-    if (embedSummary) lines.push(embedSummary);
-    if (embedError) lines.push(embedError);
-    return lines.join('\n');
   }, () => db);
 }
 

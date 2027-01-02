@@ -88,7 +88,8 @@ export async function fetchGithubCopilotBlog(sinceIso: string, signal?: AbortSig
         link: url,
         body: body.trim(),
       });
-    } catch {
+    } catch (e) {
+      if (signal?.aborted) throw e;
       continue;
     }
   }
@@ -189,32 +190,41 @@ function findChangelogEntries(obj: unknown, depth = 0): any[] | null {
 // ─── vscode-updates ─────────────────────────────────────────────────────────
 // Source: https://code.visualstudio.com/updates/v1_NNN (monthly pages)
 // VS Code H1 is just "Visual Studio Code 1.115" — no date — so we map version→month.
-// Cadence: v1_X ships roughly one minor version per month. v1_110 = Feb 2026.
+// Cadence: v1_X ships roughly one minor version per month. v1_100 = April 2025,
+// v1_110 = Feb 2026, v1_121 = Jan 2027, etc. Computing the month linearly from
+// v1_100 avoids any hardcoded year-end ceiling.
 
-const VSCODE_V_TO_MONTH: Record<number, [number, number]> = {
-  // version → [year, month-1 (0-indexed)]
-  100: [2025, 3],   // April 2025
-  101: [2025, 4],   // May 2025
-  102: [2025, 5],   // June 2025
-  103: [2025, 6],   // July 2025
-  104: [2025, 7],   // August 2025
-  105: [2025, 8],   // September 2025
-  106: [2025, 9],   // October 2025
-  107: [2025, 10],  // November 2025
-  108: [2025, 11],  // December 2025
-  109: [2026, 0],   // January 2026
-  110: [2026, 1],   // February 2026
-  111: [2026, 2],   // March 2026
-  112: [2026, 3],   // April 2026
-  113: [2026, 4],   // May 2026
-  114: [2026, 5],   // June 2026 (future / Insiders)
-  115: [2026, 6],   // July 2026 (future / Insiders)
-  116: [2026, 7],
-  117: [2026, 8],
-  118: [2026, 9],
-  119: [2026, 10],
-  120: [2026, 11],
-};
+const VSCODE_BASE_MINOR = 100;
+const VSCODE_BASE_MONTH_INDEX = 2025 * 12 + 3; // April 2025 (0-indexed month)
+const VSCODE_MIN_MAX_MINOR = 120; // Always probe at least through Dec 2026
+const VSCODE_LOOKAHEAD_MONTHS = 2; // Cover early/Insiders monthly pages
+
+/** Map a VS Code minor version (>= 100) to its approximate `[year, monthIdx]` (0-indexed). */
+export function vscodeVersionToMonth(minor: number): [number, number] {
+  const totalMonths = VSCODE_BASE_MONTH_INDEX + (minor - VSCODE_BASE_MINOR);
+  const year = Math.floor(totalMonths / 12);
+  const monthIdx = ((totalMonths % 12) + 12) % 12;
+  return [year, monthIdx];
+}
+
+/**
+ * Compute the highest VS Code minor version to probe for the given clock so
+ * monthly updates continue seamlessly into 2027+ without a hardcoded table cap.
+ */
+export function resolveVscodeMaxMinor(now?: Date): number {
+  let effectiveNow = now;
+  if (!effectiveNow) {
+    const envNow = process.env.CLAUDE_SYNERGY_NOW?.trim();
+    if (envNow) {
+      const parsed = Date.parse(envNow);
+      if (!Number.isNaN(parsed)) effectiveNow = new Date(parsed);
+    }
+  }
+  const dt = effectiveNow ?? new Date();
+  const currentMonthIdx = dt.getUTCFullYear() * 12 + dt.getUTCMonth();
+  const expectedMinor = VSCODE_BASE_MINOR + (currentMonthIdx - VSCODE_BASE_MONTH_INDEX);
+  return Math.max(VSCODE_MIN_MAX_MINOR, expectedMinor + VSCODE_LOOKAHEAD_MONTHS);
+}
 
 /**
  * F-008: extract the actual Release-date from the VS Code updates page HTML.
@@ -257,11 +267,19 @@ function parseVscodeReleaseDate(html: string, $: cheerio.CheerioAPI): string | n
   return null;
 }
 
-export async function fetchVscodeUpdates(sinceIso: string, signal?: AbortSignal): Promise<HtmlItem[]> {
+export async function fetchVscodeUpdates(
+  sinceIso: string,
+  signal?: AbortSignal,
+  opts: { now?: Date } = {}
+): Promise<HtmlItem[]> {
   const items: HtmlItem[] = [];
-  for (const [vStr, [year, monthIdx]] of Object.entries(VSCODE_V_TO_MONTH)) {
-    const v = parseInt(vStr, 10);
-    // F-008: keep the version→month table as a FALLBACK only. Primary path reads
+  const maxMinor = resolveVscodeMaxMinor(opts.now);
+  for (let v = VSCODE_BASE_MINOR; v <= maxMinor; v++) {
+    if (signal?.aborted) {
+      throw new Error(`fetch aborted: ${(signal.reason as any)?.message ?? 'signal aborted'}`);
+    }
+    const [year, monthIdx] = vscodeVersionToMonth(v);
+    // F-008: keep the version→month formula as a FALLBACK only. Primary path reads
     // the actual `Release date:` line from the page below.
     const fallbackIsoDate = new Date(Date.UTC(year, monthIdx, 15, 12)).toISOString();
 
@@ -305,7 +323,8 @@ export async function fetchVscodeUpdates(sinceIso: string, signal?: AbortSignal)
         link: url,
         body,
       });
-    } catch {
+    } catch (e) {
+      if (signal?.aborted) throw e;
       continue;
     }
   }
@@ -611,9 +630,13 @@ async function fetchDatedH3ReleaseNotes(
 
   const items: HtmlItem[] = [];
   const usedSlugs = new Set<string>();
+  // Date-only headings carry a synthetic UTC noon timestamp; comparing by calendar
+  // day keeps same-day releases eligible when `sinceIso` is already on that day
+  // (e.g. `2026-04-17T12:00:00.000Z` from an earlier sync the same day).
+  const sinceDay = /^\d{4}-\d{2}-\d{2}/.test(sinceIso) ? sinceIso.slice(0, 10) : null;
 
   for (const entry of datedSections) {
-    if (entry.parsed.iso <= sinceIso) continue;
+    if (sinceDay ? entry.parsed.dateStr < sinceDay : entry.parsed.iso <= sinceIso) continue;
 
     const sectionNodes = collectSectionNodes($, entry.el);
     const body = sanitizeScrapedHtml(renderSectionHtml($, sectionNodes)).trim();

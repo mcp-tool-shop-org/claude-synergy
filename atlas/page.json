@@ -61,32 +61,48 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 2,
+      "added": 1,
       "assigned": 0,
-      "changed": 5,
+      "changed": 18,
       "moved": 0,
-      "parts": 3,
+      "parts": 5,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "landing",
-        "sentence": "scripts/ is now read by test/integration/dataset-citations.test.ts.",
+        "kind": "door",
+        "sentence": "Tests now also runs scripts/lint.mjs.",
         "subjects": [
-          "scripts/",
-          "test/integration/dataset-citations.test.ts"
+          ".github/workflows/test.yml",
+          "scripts/lint.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "src/ is now also read by scripts/lint.mjs.",
+        "subjects": [
+          "src/",
+          "scripts/lint.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "src/mcp-server.ts is now also read by scripts/lint.mjs.",
+        "subjects": [
+          "src/mcp-server.ts",
+          "scripts/lint.mjs"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "2 files added and 5 changed content, across 3 parts.",
+        "sentence": "1 file added and 18 changed content, across 5 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "c64a6a1c91deac6061bbc2fb607d93a6f3333c36",
-      "generatedAt": "2027-01-01T10:37:14.347Z"
+      "commit": "9a2b7db01c3e93c97514f77afb51ab8ba1e5f385",
+      "generatedAt": "2027-01-01T10:56:50.242Z"
     },
     "unchanged": false
   },
@@ -95,9 +111,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "9a2b7db01c3e93c97514f77afb51ab8ba1e5f385",
+  "commit": "38fcb0d3f61deecd57889c51675d972923780165",
   "defaultBranch": "main",
-  "derived": "10 parts, mostly Markdown (3466 files); code in TypeScript (99), JavaScript (12), HTML (3), CSS (2), Python (2), Astro (1) and shell (1). Work enters through 8 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.",
+  "derived": "10 parts, mostly Markdown (3466 files); code in TypeScript (99), JavaScript (13), HTML (3), CSS (2), Python (2), Astro (1) and shell (1). Work enters through 8 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.",
   "doors": [
     {
       "builds": [
@@ -116,6 +132,11 @@
       "pushes": false,
       "reach": [
         {
+          "boundary": "scripts",
+          "depth": 0,
+          "files": 3
+        },
+        {
           "boundary": "src",
           "depth": 0,
           "files": 34
@@ -124,21 +145,17 @@
           "boundary": "test",
           "depth": 0,
           "files": 61
-        },
-        {
-          "boundary": "scripts",
-          "depth": 1,
-          "files": 2
         }
       ],
       "runs": [
+        "scripts/lint.mjs",
         "test/fuzz/",
         "test/integration/",
         "test/regression/",
         "test/unit/"
       ],
-      "runsCount": 4,
-      "runsMore": 43,
+      "runsCount": 5,
+      "runsMore": 44,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -473,10 +490,10 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-01T10:56:50.242Z",
+  "generatedAt": "2027-01-02T05:04:59.366Z",
   "limits": [
     "1 file uses syntax the parser cannot read (test/unit/db.binding.test.ts), so what it imports is not known.",
-    "1 write and 5 reads use paths built at run time and are not named here.",
+    "1 write and 6 reads use paths built at run time and are not named here.",
     "9 writes and 67 reads go to a path their caller passes, not to this repository.",
     "9 reads go to the directory the command is run in, not to this repository.",
     "1 read goes to the directory the command is run in (data/) or a path its caller passes, not to this repository.",

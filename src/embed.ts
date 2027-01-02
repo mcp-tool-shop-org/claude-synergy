@@ -288,7 +288,7 @@ export async function embedAll(db: Database.Database, opts: EmbedOptions): Promi
       return prefix ? `${prefix}\n\n${c.text}` : c.text;
     });
     const t0 = Date.now();
-    const vectors = await emb.embed(texts);
+    const vectors = await emb.embed(texts, opts.signal);
     embedMs += Date.now() - t0;
 
     // Track usage from provider instance

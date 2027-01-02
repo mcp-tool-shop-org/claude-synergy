@@ -913,4 +913,47 @@ describe('multi-package release tag naming (vertex-sdk-v...)', () => {
     expect(stats[0].fetched).toBe(0);
     expect(existsSync(join(outDir, 'vertex-sdk-0.17.0.md'))).toBe(false);
   });
+
+  it('saves later same-day Anthropic release notes without duplicating existing anchored entry', async () => {
+    const relDir = join(productsRoot, 'anthropic-apps', 'releases');
+    mkdirSync(relDir, { recursive: true });
+    // Earlier sync saved the single entry for 2026-04-17 as bare 2026-04-17.md with #h_001
+    writeFileSync(
+      join(relDir, '2026-04-17.md'),
+      `---\nproduct: anthropic-apps\nversion: "2026-04-17"\nreleased_at: "2026-04-17"\nsource_url: "https://support.claude.com/en/articles/12138966-release-notes#h_001"\nfetched_at: "2026-04-17"\n---\n\n- Launched Claude Design\n`,
+      'utf-8'
+    );
+
+    const html = `<!doctype html><html><body><article>
+      <div class="intercom-interblocks-subheading3"><h3 id="h_001">April 17, 2026</h3></div>
+      <div class="intercom-interblocks-paragraph"><p><b>Claude Design</b></p><p>Launched Design workspace.</p></div>
+      <div class="intercom-interblocks-subheading3"><h3 id="h_002">April 17, 2026</h3></div>
+      <div class="intercom-interblocks-paragraph"><p><b>Claude Cowork</b></p><p>Added Cowork folders.</p></div>
+    </article></body></html>`;
+
+    const fetchHandle = mockFetch([
+      { urlPattern: /support\.claude\.com\/en\/articles\/12138966/, response: () => htmlResponse(html) },
+    ]);
+    try {
+      const { fetchAll: fetchAllReal } = await import('../../src/fetch.js');
+      const stats = await fetchAllReal(temp.db, productsRoot, { product: 'anthropic-apps' });
+      expect(stats[0].fetched).toBe(1);
+      expect(existsSync(join(relDir, '2026-04-17-claude-cowork.md'))).toBe(true);
+      expect(existsSync(join(relDir, '2026-04-17-claude-design.md'))).toBe(false);
+    } finally {
+      fetchHandle.restore();
+    }
+  });
+
+  it('skips remaining targets when external AbortSignal is already aborted', async () => {
+    const controller = new AbortController();
+    controller.abort(new Error('sync_now timeout'));
+    const { fetchAll: fetchAllReal } = await import('../../src/fetch.js');
+    const stats = await fetchAllReal(temp.db, productsRoot, {
+      product: 'claude-api',
+      signal: controller.signal,
+    });
+    expect(stats.summary.skipped).toBe(1);
+    expect(stats[0].errors[0]).toMatch(/skipped: global timeout exceeded/i);
+  });
 });

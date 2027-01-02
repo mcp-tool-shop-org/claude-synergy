@@ -136,6 +136,104 @@ export function clearPartialSyncState(db: Database.Database | null): void {
 }
 
 /**
+ * Reconcile `last_sync_partial` after a full or single-product sync.
+ *
+ * - Full sync (`scopedProduct` omitted): clears partial state when all products
+ *   succeeded, or replaces it with the new failed/skipped summary.
+ * - Scoped sync (`scopedProduct` set): merges failures into any existing partial
+ *   state without clobbering unrelated products, and removes recovered products
+ *   when the scoped sync succeeds — clearing `last_sync_partial` once no skipped
+ *   products remain.
+ */
+export function reconcilePartialSyncState(
+  db: Database.Database,
+  results: ReadonlyArray<{ product: string; errors: readonly string[] }>,
+  opts: { scopedProduct?: string; now?: ClockInput } = {}
+): PartialSyncState | null {
+  const failedEntries: SkippedProductInfo[] = [];
+  const succeededProducts = new Set<string>();
+
+  for (const r of results) {
+    if (r.errors.length > 0) {
+      failedEntries.push({ product: r.product, reason: r.errors.join('; ') });
+    } else {
+      succeededProducts.add(r.product);
+    }
+  }
+
+  if (!opts.scopedProduct) {
+    if (failedEntries.length === 0) {
+      clearPartialSyncState(db);
+      return null;
+    }
+    const state: PartialSyncState = {
+      succeeded: results.length - failedEntries.length,
+      total: results.length,
+      skipped: failedEntries,
+    };
+    writePartialSyncState(db, state, { now: opts.now });
+    return readPartialSyncState(db);
+  }
+
+  const existing = readPartialSyncState(db);
+  if (failedEntries.length === 0) {
+    succeededProducts.add(opts.scopedProduct);
+    if (!existing) return null;
+    const remainingSkipped = existing.skipped.filter((s) => !succeededProducts.has(s.product));
+    if (remainingSkipped.length === 0) {
+      clearPartialSyncState(db);
+      return null;
+    }
+    if (remainingSkipped.length === existing.skipped.length) {
+      return existing;
+    }
+    const nextTotal = Math.max(existing.total, remainingSkipped.length);
+    const nextSucceeded = Math.max(0, nextTotal - remainingSkipped.length);
+    writePartialSyncState(
+      db,
+      { succeeded: nextSucceeded, total: nextTotal, skipped: remainingSkipped },
+      { now: opts.now }
+    );
+    return readPartialSyncState(db);
+  }
+
+  if (!existing) {
+    writePartialSyncState(
+      db,
+      {
+        succeeded: results.length - failedEntries.length,
+        total: results.length,
+        skipped: failedEntries,
+      },
+      { now: opts.now }
+    );
+    return readPartialSyncState(db);
+  }
+
+  const skippedMap = new Map<string, string>();
+  for (const s of existing.skipped) {
+    if (!succeededProducts.has(s.product)) {
+      skippedMap.set(s.product, s.reason);
+    }
+  }
+  for (const f of failedEntries) {
+    skippedMap.set(f.product, f.reason);
+  }
+  const mergedSkipped: SkippedProductInfo[] = Array.from(skippedMap, ([product, reason]) => ({
+    product,
+    reason,
+  }));
+  const nextTotal = Math.max(existing.total, mergedSkipped.length);
+  const nextSucceeded = Math.max(0, nextTotal - mergedSkipped.length);
+  writePartialSyncState(
+    db,
+    { succeeded: nextSucceeded, total: nextTotal, skipped: mergedSkipped },
+    { now: opts.now }
+  );
+  return readPartialSyncState(db);
+}
+
+/**
  * Read any persisted `last_sync_partial` marker from `schema_meta`, migrating
  * the legacy `first_use_partial` key once if present.
  */
