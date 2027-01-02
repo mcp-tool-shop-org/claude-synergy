@@ -130,9 +130,24 @@ function resolveSchemaVecPath(): string {
 export async function embedAll(db: Database.Database, opts: EmbedOptions): Promise<EmbedStats> {
   // Resolve provider first so we can lock the dim before creating chunks_vec.
   const ctx = makeContextProvider(opts.contextProviderName);
-  // If the DB already has a configured dim, pass it through so providers that
-  // support truncation (OpenAI) align with the existing vector index.
-  const existingDim = getEmbeddingDim(db);
+  // Only constrain providers with an existing DB dim once embeddings actually
+  // exist (either `chunks_vec` has been created or `chunks` has rows). On a
+  // fresh DB, leave `dim` unset so providers like OpenAI negotiate their native
+  // dimension (1536 / 3072) instead of silently clamping to the 768 default.
+  const hasVecTable = Boolean(
+    db
+      .prepare(`SELECT name FROM sqlite_master WHERE type='table' AND name='chunks_vec'`)
+      .get(),
+  );
+  const hasChunksTable = Boolean(
+    db
+      .prepare(`SELECT name FROM sqlite_master WHERE type='table' AND name='chunks'`)
+      .get(),
+  );
+  const existingChunkCount = hasChunksTable
+    ? (db.prepare(`SELECT COUNT(*) AS n FROM chunks`).get() as { n: number }).n
+    : 0;
+  const existingDim = hasVecTable || existingChunkCount > 0 ? getEmbeddingDim(db) : null;
   const emb = makeEmbeddingProvider(opts.embeddingProviderName, {
     dim: existingDim ?? undefined,
   });

@@ -207,7 +207,7 @@ function resolveDateOrExit(name: string, raw: string | undefined): string | unde
 }
 
 const CONTEXT_PROVIDERS = ['none', 'structured', 'ollama', 'claude-haiku'] as const;
-const EMBED_PROVIDERS = ['ollama', 'voyage'] as const;
+const EMBED_PROVIDERS = ['ollama', 'voyage', 'openai'] as const;
 const RERANK_PROVIDERS = ['none', 'ollama-judge', 'voyage', 'cohere'] as const;
 type ContextProviderName = (typeof CONTEXT_PROVIDERS)[number];
 type EmbedProviderName = (typeof EMBED_PROVIDERS)[number];
