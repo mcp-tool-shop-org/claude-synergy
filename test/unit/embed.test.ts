@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { embedAll, initVecSchema } from '../../src/embed.js';
+import { getEmbeddingDim } from '../../src/db.js';
 import { createTempDb, type TempDb } from '../helpers/temp-db.js';
 import { seedSampleProducts } from '../helpers/seed-corpus.js';
 import { mockFetch, jsonResponse, type FetchMockHandle } from '../helpers/fetch-mock.js';
@@ -203,5 +204,45 @@ describe('embedAll — structured context + mocked ollama embed', () => {
     });
     expect(stats.chunksCreated).toBe(0);
     expect(fm.calls.length).toBe(0);
+  });
+
+  it('negotiates native 1536-d dimension for OpenAI on a fresh DB instead of clamping to 768', async () => {
+    fm.restore();
+    const prevKey = process.env.OPENAI_API_KEY;
+    const prevModel = process.env.OPENAI_EMBED_MODEL;
+    process.env.OPENAI_API_KEY = 'test-openai-placeholder-key';
+    delete process.env.OPENAI_EMBED_MODEL;
+
+    const openaiMock = mockFetch([
+      {
+        method: 'POST',
+        urlPattern: '/embeddings',
+        response: (req) => {
+          const inputs = (req.body?.input ?? []) as string[];
+          const dim = Number(req.body?.dimensions ?? 1536);
+          return jsonResponse({
+            data: inputs.map((s, index) => ({
+              index,
+              embedding: goldenVectorArray(s, dim),
+            })),
+          });
+        },
+      },
+    ]);
+    try {
+      const stats = await embedAll(temp.db, {
+        contextProviderName: 'none',
+        embeddingProviderName: 'openai',
+        limit: 2,
+      });
+      expect(stats.chunksCreated).toBe(2);
+      expect(getEmbeddingDim(temp.db)).toBe(1536);
+    } finally {
+      openaiMock.restore();
+      if (prevKey === undefined) delete process.env.OPENAI_API_KEY;
+      else process.env.OPENAI_API_KEY = prevKey;
+      if (prevModel === undefined) delete process.env.OPENAI_EMBED_MODEL;
+      else process.env.OPENAI_EMBED_MODEL = prevModel;
+    }
   });
 });
