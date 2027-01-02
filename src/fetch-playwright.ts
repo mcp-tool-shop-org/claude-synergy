@@ -25,8 +25,14 @@ import type { HtmlItem } from './fetch-html.js';
  */
 export async function fetchWindsurfWithPlaywright(
   sinceIso: string,
-  opts: { timeoutMs?: number } = {}
+  opts: { timeoutMs?: number; signal?: AbortSignal } = {}
 ): Promise<HtmlItem[]> {
+  if (opts.signal?.aborted) {
+    throw new Error(
+      `[fetch-playwright] aborted: ${(opts.signal.reason as any)?.message ?? 'signal aborted'}`
+    );
+  }
+
   let chromium: any;
   try {
     ({ chromium } = await import('playwright'));
@@ -38,10 +44,30 @@ export async function fetchWindsurfWithPlaywright(
   }
 
   const timeoutMs = opts.timeoutMs ?? 30_000;
+  const signal = opts.signal;
   const url = 'https://windsurf.com/changelog';
 
-  const browser = await chromium.launch({ headless: true });
-  try {
+  let browser: any = null;
+  let browserClosed = false;
+  const closeBrowserOnce = async (): Promise<void> => {
+    if (browser && !browserClosed) {
+      browserClosed = true;
+      await browser.close();
+    }
+  };
+
+  const runSession = async (): Promise<HtmlItem[]> => {
+    if (signal?.aborted) {
+      throw new Error(
+        `[fetch-playwright] aborted: ${(signal.reason as any)?.message ?? 'signal aborted'}`
+      );
+    }
+    browser = await chromium.launch({ headless: true });
+    if (signal?.aborted) {
+      throw new Error(
+        `[fetch-playwright] aborted: ${(signal.reason as any)?.message ?? 'signal aborted'}`
+      );
+    }
     const context = await browser.newContext({
       userAgent: 'claude-synergy/0.1.0 (+https://github.com/mcp-tool-shop-org/claude-synergy)',
     });
@@ -126,7 +152,36 @@ export async function fetchWindsurfWithPlaywright(
     }
 
     return items;
+  };
+
+  let onAbort: (() => void) | null = null;
+  try {
+    if (!signal) {
+      return await runSession();
+    }
+    const abortPromise = new Promise<never>((_, reject) => {
+      onAbort = () => {
+        void closeBrowserOnce().catch(() => {});
+        reject(
+          new Error(
+            `[fetch-playwright] aborted: ${(signal.reason as any)?.message ?? 'signal aborted'}`
+          )
+        );
+      };
+      if (signal.aborted) {
+        onAbort();
+      } else {
+        signal.addEventListener('abort', onAbort, { once: true });
+      }
+    });
+    const sessionPromise = runSession();
+    // Prevent unhandled rejection if abortPromise wins first
+    sessionPromise.catch(() => {});
+    return await Promise.race([sessionPromise, abortPromise]);
   } finally {
-    await browser.close();
+    if (signal && onAbort) {
+      signal.removeEventListener('abort', onAbort);
+    }
+    await closeBrowserOnce();
   }
 }

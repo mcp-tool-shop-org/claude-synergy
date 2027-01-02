@@ -29,7 +29,7 @@
           "path": ".github/workflows/sync.yml"
         },
         {
-          "hash": "89fbf0142d50c8c0fea0237e2cf6ee7a07273388b200bf8d6be56feee1608a2a",
+          "hash": "c24e4e6a1eb9db7bb757b4e9859a9defa3203ac4860b72a8014cbd5310541f0d",
           "path": ".github/workflows/test.yml"
         }
       ],
@@ -15057,7 +15057,7 @@
           "path": "model-families.yaml"
         },
         {
-          "hash": "641c11d45592f7b5fd0d0b55ea76bae3223b6835d4370e80af9ecceed365c353",
+          "hash": "5673924de3a567ca9b3428db477f2185391f225914b2f6eeb3c9a59edba8e1f6",
           "path": "package.json"
         },
         {
@@ -15142,7 +15142,7 @@
       "unresolvedSites": 0
     },
     {
-      "dynamicReads": 0,
+      "dynamicReads": 1,
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 0,
@@ -15309,6 +15309,13 @@
           ],
           "hash": "36e1add753d571fb55b10d12d451c5c7bc2f01df221b3a0fd2e9984aac2dd554",
           "path": "scripts/judge-dataset.mjs"
+        },
+        {
+          "entry": "collectTsFiles",
+          "entryRule": 1,
+          "hash": "c68288fdf72130b2cb247ff3d6aad6f2e5c6936904ac7679edebbf39b9d2e766",
+          "path": "scripts/lint.mjs",
+          "sequences": []
         },
         {
           "exports": [
@@ -15788,85 +15795,85 @@
             {
               "in": "shutdown",
               "kind": "catch",
-              "line": 91
+              "line": 90
             },
             {
               "in": "parseRelativeDate",
               "kind": "throw",
-              "line": 150
+              "line": 149
             },
             {
               "in": "parseRelativeDate",
               "kind": "throw",
-              "line": 162
+              "line": 161
             },
             {
               "in": "parseRelativeDate",
               "kind": "throw",
-              "line": 180
+              "line": 179
             },
             {
               "in": "resolveDateOrExit",
               "kind": "catch",
-              "line": 196
+              "line": 195
             },
             {
               "in": "openQueryDbOrFirstUse",
               "kind": "catch",
-              "line": 248
+              "line": 247
             },
             {
               "in": "openQueryDbOrFirstUse",
               "kind": "catch",
-              "line": 250
+              "line": 249
             },
             {
               "in": "openQueryDbOrFirstUse",
               "kind": "throw",
-              "line": 254
+              "line": 253
             },
             {
               "kind": "catch",
-              "line": 472
+              "line": 471
             },
             {
               "kind": "catch",
-              "line": 585
+              "line": 584
             },
             {
               "kind": "catch",
-              "line": 885
+              "line": 864
             },
             {
               "kind": "catch",
-              "line": 965
+              "line": 944
             },
             {
               "kind": "catch",
-              "line": 1116
+              "line": 1095
             },
             {
               "kind": "catch",
-              "line": 1195
+              "line": 1174
             },
             {
               "kind": "catch",
-              "line": 1302
+              "line": 1281
             },
             {
               "kind": "catch",
-              "line": 1425
+              "line": 1404
             },
             {
               "kind": "catch",
-              "line": 1532
+              "line": 1511
             },
             {
               "kind": "catch",
-              "line": 1591
+              "line": 1570
             }
           ],
-          "hash": "6529612a5719aa9e17f38c5724757aaa984b3551a3fdd556d27775c373f146e9",
+          "hash": "fe9df3cc6958650b468937dc930aba64f9db70c6c48a5a74ffe606c86cf93f2a",
           "importNames": [
             {
               "form": "import",
@@ -15885,7 +15892,7 @@
             },
             {
               "form": "import",
-              "line": 57,
+              "line": 56,
               "names": [
                 {
                   "name": "default",
@@ -15938,14 +15945,14 @@
             {
               "calls": [
                 {
-                  "line": 103,
+                  "line": 102,
                   "name": "resolveStorePaths",
                   "target": {
                     "file": "src/store.ts"
                   }
                 },
                 {
-                  "line": 107,
+                  "line": 106,
                   "name": "printStoreResolutionOnce",
                   "target": {
                     "file": "src/store.ts"
@@ -15960,7 +15967,7 @@
             {
               "calls": [
                 {
-                  "line": 132,
+                  "line": 131,
                   "name": "openDb",
                   "target": {
                     "file": "src/db.ts"
@@ -15975,7 +15982,7 @@
             {
               "calls": [
                 {
-                  "line": 201,
+                  "line": 200,
                   "name": "formatError",
                   "target": {
                     "file": "src/errors.ts"
@@ -15990,7 +15997,7 @@
             {
               "calls": [
                 {
-                  "line": 103,
+                  "line": 102,
                   "name": "resolveStorePaths",
                   "target": {
                     "file": "src/store.ts"
@@ -15998,7 +16005,7 @@
                   "via": "resolveCliStore"
                 },
                 {
-                  "line": 107,
+                  "line": 106,
                   "name": "printStoreResolutionOnce",
                   "target": {
                     "file": "src/store.ts"
@@ -16006,7 +16013,7 @@
                   "via": "resolveCliStore"
                 },
                 {
-                  "line": 132,
+                  "line": 131,
                   "name": "openDb",
                   "target": {
                     "file": "src/db.ts"
@@ -16014,35 +16021,35 @@
                   "via": "openTrackedDb"
                 },
                 {
-                  "line": 247,
+                  "line": 246,
                   "name": "initSchema",
                   "target": {
                     "file": "src/db.ts"
                   }
                 },
                 {
-                  "line": 249,
+                  "line": 248,
                   "name": "isReadonlyDbError",
                   "target": {
                     "file": "src/db.ts"
                   }
                 },
                 {
-                  "line": 251,
+                  "line": 250,
                   "name": "openDb",
                   "target": {
                     "file": "src/db.ts"
                   }
                 },
                 {
-                  "line": 260,
+                  "line": 259,
                   "name": "needsAutoSync",
                   "target": {
                     "file": "src/store.ts"
                   }
                 },
                 {
-                  "line": 264,
+                  "line": 263,
                   "name": "isAutoSyncDisabled",
                   "target": {
                     "file": "src/store.ts"
@@ -16050,14 +16057,14 @@
                 },
                 {
                   "branch": "isAutoSyncDisabled()",
-                  "line": 265,
+                  "line": 264,
                   "name": "hasAnyReleases",
                   "target": {
                     "file": "src/store.ts"
                   }
                 },
                 {
-                  "line": 274,
+                  "line": 273,
                   "name": "ensureSynced",
                   "receiver": "FirstUseSyncCoordinator",
                   "target": {
@@ -16066,7 +16073,7 @@
                 },
                 {
                   "branch": "synced.cooledDown",
-                  "line": 282,
+                  "line": 281,
                   "name": "hasAnyReleases",
                   "target": {
                     "file": "src/store.ts"
@@ -16074,7 +16081,7 @@
                 },
                 {
                   "branch": "!hasAnyReleases(synced.db)",
-                  "line": 284,
+                  "line": 283,
                   "name": "getEmptyCorpusReason",
                   "receiver": "FirstUseSyncCoordinator",
                   "target": {
@@ -16082,21 +16089,21 @@
                   }
                 },
                 {
-                  "line": 296,
+                  "line": 295,
                   "name": "formatFirstUseNotice",
                   "target": {
                     "file": "src/store.ts"
                   }
                 },
                 {
-                  "line": 302,
+                  "line": 301,
                   "name": "hasAnyReleases",
                   "target": {
                     "file": "src/store.ts"
                   }
                 },
                 {
-                  "line": 303,
+                  "line": 302,
                   "name": "formatPartialNote",
                   "target": {
                     "file": "src/store.ts"
@@ -16111,7 +16118,7 @@
             {
               "calls": [
                 {
-                  "line": 313,
+                  "line": 312,
                   "name": "getCorpusFreshness",
                   "target": {
                     "file": "src/query.ts"
@@ -16126,14 +16133,14 @@
             {
               "calls": [
                 {
-                  "line": 328,
+                  "line": 327,
                   "name": "getCorpusFreshness",
                   "target": {
                     "file": "src/query.ts"
                   }
                 },
                 {
-                  "line": 329,
+                  "line": 328,
                   "name": "formatFreshnessStamp",
                   "target": {
                     "file": "src/query.ts"
@@ -16148,7 +16155,7 @@
             {
               "calls": [
                 {
-                  "line": 313,
+                  "line": 312,
                   "name": "getCorpusFreshness",
                   "target": {
                     "file": "src/query.ts"
@@ -16156,7 +16163,7 @@
                   "via": "emitArrayJson"
                 },
                 {
-                  "line": 329,
+                  "line": 328,
                   "name": "formatFreshnessStamp",
                   "target": {
                     "file": "src/query.ts"
@@ -16172,7 +16179,7 @@
             {
               "calls": [
                 {
-                  "line": 353,
+                  "line": 352,
                   "name": "toLocaleString",
                   "target": null
                 }
@@ -16185,7 +16192,7 @@
             {
               "calls": [
                 {
-                  "line": 353,
+                  "line": 352,
                   "name": "toLocaleString",
                   "target": null,
                   "via": "fmtNum"
@@ -16199,7 +16206,7 @@
             {
               "calls": [
                 {
-                  "line": 103,
+                  "line": 102,
                   "name": "resolveStorePaths",
                   "target": {
                     "file": "src/store.ts"
@@ -16207,7 +16214,7 @@
                   "via": "resolveCliStore"
                 },
                 {
-                  "line": 107,
+                  "line": 106,
                   "name": "printStoreResolutionOnce",
                   "target": {
                     "file": "src/store.ts"
@@ -16215,7 +16222,7 @@
                   "via": "resolveCliStore"
                 },
                 {
-                  "line": 132,
+                  "line": 131,
                   "name": "openDb",
                   "target": {
                     "file": "src/db.ts"
@@ -16223,7 +16230,7 @@
                   "via": "openTrackedDb"
                 },
                 {
-                  "line": 247,
+                  "line": 246,
                   "name": "initSchema",
                   "target": {
                     "file": "src/db.ts"
@@ -16231,7 +16238,7 @@
                   "via": "openQueryDbOrFirstUse"
                 },
                 {
-                  "line": 249,
+                  "line": 248,
                   "name": "isReadonlyDbError",
                   "target": {
                     "file": "src/db.ts"
@@ -16239,7 +16246,7 @@
                   "via": "openQueryDbOrFirstUse"
                 },
                 {
-                  "line": 251,
+                  "line": 250,
                   "name": "openDb",
                   "target": {
                     "file": "src/db.ts"
@@ -16247,7 +16254,7 @@
                   "via": "openQueryDbOrFirstUse"
                 },
                 {
-                  "line": 260,
+                  "line": 259,
                   "name": "needsAutoSync",
                   "target": {
                     "file": "src/store.ts"
@@ -16255,7 +16262,7 @@
                   "via": "openQueryDbOrFirstUse"
                 },
                 {
-                  "line": 264,
+                  "line": 263,
                   "name": "isAutoSyncDisabled",
                   "target": {
                     "file": "src/store.ts"
@@ -16264,7 +16271,7 @@
                 },
                 {
                   "branch": "isAutoSyncDisabled()",
-                  "line": 265,
+                  "line": 264,
                   "name": "hasAnyReleases",
                   "target": {
                     "file": "src/store.ts"
@@ -16272,7 +16279,7 @@
                   "via": "openQueryDbOrFirstUse"
                 },
                 {
-                  "line": 274,
+                  "line": 273,
                   "name": "ensureSynced",
                   "receiver": "FirstUseSyncCoordinator",
                   "target": {
@@ -16282,7 +16289,7 @@
                 },
                 {
                   "branch": "synced.cooledDown",
-                  "line": 282,
+                  "line": 281,
                   "name": "hasAnyReleases",
                   "target": {
                     "file": "src/store.ts"
@@ -16291,7 +16298,7 @@
                 },
                 {
                   "branch": "!hasAnyReleases(synced.db)",
-                  "line": 284,
+                  "line": 283,
                   "name": "getEmptyCorpusReason",
                   "receiver": "FirstUseSyncCoordinator",
                   "target": {
@@ -16300,7 +16307,7 @@
                   "via": "openQueryDbOrFirstUse"
                 },
                 {
-                  "line": 296,
+                  "line": 295,
                   "name": "formatFirstUseNotice",
                   "target": {
                     "file": "src/store.ts"
@@ -16308,7 +16315,7 @@
                   "via": "openQueryDbOrFirstUse"
                 },
                 {
-                  "line": 302,
+                  "line": 301,
                   "name": "hasAnyReleases",
                   "target": {
                     "file": "src/store.ts"
@@ -16316,7 +16323,7 @@
                   "via": "openQueryDbOrFirstUse"
                 },
                 {
-                  "line": 303,
+                  "line": 302,
                   "name": "formatPartialNote",
                   "target": {
                     "file": "src/store.ts"
@@ -16325,7 +16332,7 @@
                 },
                 {
                   "branch": "session.emptyOptOut || !session.db",
-                  "line": 313,
+                  "line": 312,
                   "name": "getCorpusFreshness",
                   "target": {
                     "file": "src/query.ts"
@@ -16334,7 +16341,7 @@
                 },
                 {
                   "branch": "session.emptyOptOut || !session.db",
-                  "line": 329,
+                  "line": 328,
                   "name": "formatFreshnessStamp",
                   "target": {
                     "file": "src/query.ts"
@@ -16342,14 +16349,14 @@
                   "via": "emitTextStamp"
                 },
                 {
-                  "line": 661,
+                  "line": 660,
                   "name": "lookupEntity",
                   "target": {
                     "file": "src/query.ts"
                   }
                 },
                 {
-                  "line": 1580,
+                  "line": 1559,
                   "name": "formatFlagMarker",
                   "target": {
                     "file": "src/query.ts"
@@ -16357,7 +16364,7 @@
                   "via": "printEntityResults"
                 },
                 {
-                  "line": 1582,
+                  "line": 1561,
                   "name": "formatReleaseLabel",
                   "target": {
                     "file": "src/query.ts"
@@ -16373,14 +16380,14 @@
             {
               "calls": [
                 {
-                  "line": 1580,
+                  "line": 1559,
                   "name": "formatFlagMarker",
                   "target": {
                     "file": "src/query.ts"
                   }
                 },
                 {
-                  "line": 1582,
+                  "line": 1561,
                   "name": "formatReleaseLabel",
                   "target": {
                     "file": "src/query.ts"
@@ -17303,7 +17310,7 @@
               "line": 406
             }
           ],
-          "hash": "17f38898e02ed047c95b467fd219e6cbded6909349b98ac72b21f8590b2d9cf5",
+          "hash": "6844b9b0a062645709408b5cc749a23ebf77b717932aa43bca8bc0b34ee3ad43",
           "importNames": [
             {
               "form": "import",
@@ -17573,7 +17580,9 @@
             "fetchHtmlReleases",
             "fetchVscodeUpdates",
             "fetchWindsurfChangelog",
-            "sanitizeScrapedHtml"
+            "resolveVscodeMaxMinor",
+            "sanitizeScrapedHtml",
+            "vscodeVersionToMonth"
           ],
           "failurePaths": [
             {
@@ -17602,42 +17611,57 @@
               "line": 91
             },
             {
+              "in": "fetchGithubCopilotBlog",
+              "kind": "throw",
+              "line": 92
+            },
+            {
               "in": "fetchWindsurfChangelog",
               "kind": "throw",
-              "line": 112
+              "line": 113
             },
             {
               "in": "fetchWindsurfChangelog",
               "kind": "catch",
-              "line": 128
-            },
-            {
-              "in": "fetchWindsurfChangelog",
-              "kind": "throw",
               "line": 129
             },
             {
               "in": "fetchWindsurfChangelog",
               "kind": "throw",
-              "line": 140
+              "line": 130
+            },
+            {
+              "in": "fetchWindsurfChangelog",
+              "kind": "throw",
+              "line": 141
+            },
+            {
+              "in": "fetchVscodeUpdates",
+              "kind": "throw",
+              "line": 279
             },
             {
               "in": "fetchVscodeUpdates",
               "kind": "catch",
-              "line": 308
+              "line": 326
+            },
+            {
+              "in": "fetchVscodeUpdates",
+              "kind": "throw",
+              "line": 327
             },
             {
               "in": "fetchDatedH3ReleaseNotes",
               "kind": "throw",
-              "line": 572
+              "line": 591
             },
             {
               "in": "fetchDatedH3ReleaseNotes",
               "kind": "throw",
-              "line": 605
+              "line": 624
             }
           ],
-          "hash": "9dad4edb1d305035f88e47dd2d6fd9f8784c6e1e08f2450ff1717d8098c053ae",
+          "hash": "87a523f77549fb7173faecb9ef45c74d0ef2dc3832789363b4db3a2a54728623",
           "importNames": [
             {
               "form": "import",
@@ -17697,20 +17721,35 @@
           "failurePaths": [
             {
               "in": "fetchWindsurfWithPlaywright",
+              "kind": "throw",
+              "line": 31
+            },
+            {
+              "in": "fetchWindsurfWithPlaywright",
               "kind": "catch",
-              "line": 33
+              "line": 39
             },
             {
               "in": "fetchWindsurfWithPlaywright",
               "kind": "throw",
-              "line": 34
+              "line": 40
+            },
+            {
+              "in": "runSession",
+              "kind": "throw",
+              "line": 61
+            },
+            {
+              "in": "runSession",
+              "kind": "throw",
+              "line": 67
             }
           ],
-          "hash": "c345ced74aed3358da17cdb23b84753971fc4c1055fe7ba15acc98dfe0d406bd",
+          "hash": "26760f7da08a51c6c937497e5a1a9410b7f67b8f4d0b51e1addf5d5685a1a10f",
           "importNames": [
             {
               "form": "dynamic",
-              "line": 32,
+              "line": 38,
               "names": [
                 {
                   "name": "*"
@@ -17834,15 +17873,15 @@
             {
               "in": "runGhApi",
               "kind": "throw",
-              "line": 240
+              "line": 245
             },
             {
               "in": "runGhApi",
               "kind": "throw",
-              "line": 248
+              "line": 253
             }
           ],
-          "hash": "013f478e577095ad522830ab17cf077283de5b4d60dfcb31fad700e69d6c52c6",
+          "hash": "29cabd3c44f30729f82319402335059a7de3d18353805006b7dbda2712df5694",
           "path": "src/fetch-utils.ts"
         },
         {
@@ -17885,85 +17924,95 @@
             {
               "in": "fetchOne",
               "kind": "catch",
-              "line": 372
+              "line": 374
             },
             {
               "in": "fetchGhReleases",
               "kind": "throw",
-              "line": 434
+              "line": 436
             },
             {
               "in": "fetchGhReleases",
               "kind": "catch",
-              "line": 457
+              "line": 459
             },
             {
               "in": "ghReleases",
               "kind": "catch",
-              "line": 491
+              "line": 493
             },
             {
               "in": "ghReleases",
               "kind": "throw",
-              "line": 499
+              "line": 501
             },
             {
               "in": "ghReleases",
               "kind": "throw",
-              "line": 505
+              "line": 507
             },
             {
               "in": "ghReleases",
               "kind": "catch",
-              "line": 511
+              "line": 513
             },
             {
               "in": "fetchRss",
               "kind": "throw",
-              "line": 623
+              "line": 625
             },
             {
               "in": "fetchRss",
               "kind": "catch",
-              "line": 661
+              "line": 663
             },
             {
               "in": "fetchRawChangelog",
               "kind": "throw",
-              "line": 680
+              "line": 682
             },
             {
               "in": "fetchRawChangelog",
               "kind": "throw",
-              "line": 694
+              "line": 696
             },
             {
               "in": "fetchRawChangelog",
               "kind": "catch",
-              "line": 727
+              "line": 729
             },
             {
               "in": "fetchHtmlScrape",
               "kind": "throw",
-              "line": 766
+              "line": 780
             },
             {
               "in": "fetchHtmlScrape",
               "kind": "catch",
-              "line": 808
+              "line": 832
+            },
+            {
+              "in": "fetchPlaywrightStrategy",
+              "kind": "throw",
+              "line": 852
+            },
+            {
+              "in": "fetchPlaywrightStrategy",
+              "kind": "throw",
+              "line": 858
             },
             {
               "in": "fetchPlaywrightStrategy",
               "kind": "catch",
-              "line": 863
+              "line": 907
             },
             {
               "in": "fetchCatalogStrategy",
               "kind": "throw",
-              "line": 881
+              "line": 925
             }
           ],
-          "hash": "514d19e538adcc55b006cb8c998da7fb641874e87c24d8ec174ae54490c1093c",
+          "hash": "cc0edf6522f2aae48c51dc60cdf4e094fec8026d82dc10ad960f82159c92a8eb",
           "importNames": [
             {
               "form": "import",
@@ -18015,13 +18064,13 @@
                   }
                 },
                 {
-                  "line": 902,
+                  "line": 946,
                   "name": "prepare",
                   "target": null,
                   "via": "readMarker"
                 },
                 {
-                  "line": 490,
+                  "line": 492,
                   "name": "runGhApi",
                   "target": {
                     "file": "src/fetch-utils.ts"
@@ -18029,7 +18078,7 @@
                   "via": "ghReleases"
                 },
                 {
-                  "line": 597,
+                  "line": 599,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18037,7 +18086,7 @@
                   "via": "renderGhRelease"
                 },
                 {
-                  "line": 625,
+                  "line": 627,
                   "name": "fetchRssReleases",
                   "target": {
                     "file": "src/fetch-rss.ts"
@@ -18045,7 +18094,7 @@
                   "via": "fetchRss"
                 },
                 {
-                  "line": 641,
+                  "line": 643,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18053,7 +18102,7 @@
                   "via": "fetchRss"
                 },
                 {
-                  "line": 642,
+                  "line": 644,
                   "name": "sanitizeScrapedHtml",
                   "target": {
                     "file": "src/fetch-html.ts"
@@ -18061,7 +18110,7 @@
                   "via": "fetchRss"
                 },
                 {
-                  "line": 642,
+                  "line": 644,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18069,7 +18118,7 @@
                   "via": "fetchRss"
                 },
                 {
-                  "line": 688,
+                  "line": 690,
                   "name": "fetchAiderHistory",
                   "target": {
                     "file": "src/fetch-changelog.ts"
@@ -18077,7 +18126,7 @@
                   "via": "fetchRawChangelog"
                 },
                 {
-                  "line": 691,
+                  "line": 693,
                   "name": "fetchKeepAChangelog",
                   "target": {
                     "file": "src/fetch-changelog.ts"
@@ -18085,7 +18134,7 @@
                   "via": "fetchRawChangelog"
                 },
                 {
-                  "line": 721,
+                  "line": 723,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18093,7 +18142,7 @@
                   "via": "fetchRawChangelog"
                 },
                 {
-                  "line": 768,
+                  "line": 782,
                   "name": "fetchHtmlReleases",
                   "target": {
                     "file": "src/fetch-html.ts"
@@ -18101,7 +18150,7 @@
                   "via": "fetchHtmlScrape"
                 },
                 {
-                  "line": 788,
+                  "line": 812,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18109,7 +18158,7 @@
                   "via": "fetchHtmlScrape"
                 },
                 {
-                  "line": 789,
+                  "line": 813,
                   "name": "sanitizeScrapedHtml",
                   "target": {
                     "file": "src/fetch-html.ts"
@@ -18117,7 +18166,7 @@
                   "via": "fetchHtmlScrape"
                 },
                 {
-                  "line": 789,
+                  "line": 813,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18125,7 +18174,7 @@
                   "via": "fetchHtmlScrape"
                 },
                 {
-                  "line": 883,
+                  "line": 927,
                   "name": "fetchCatalog",
                   "target": {
                     "file": "src/fetch-mcp-registry.ts"
@@ -18133,7 +18182,7 @@
                   "via": "fetchCatalogStrategy"
                 },
                 {
-                  "line": 885,
+                  "line": 929,
                   "name": "writeCatalog",
                   "target": {
                     "file": "src/fetch-mcp-registry.ts"
@@ -18141,7 +18190,7 @@
                   "via": "fetchCatalogStrategy"
                 },
                 {
-                  "line": 828,
+                  "line": 872,
                   "name": "fetchWindsurfWithPlaywright",
                   "target": {
                     "file": "src/fetch-playwright.ts"
@@ -18149,7 +18198,7 @@
                   "via": "fetchPlaywrightStrategy"
                 },
                 {
-                  "line": 843,
+                  "line": 887,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18157,7 +18206,7 @@
                   "via": "fetchPlaywrightStrategy"
                 },
                 {
-                  "line": 844,
+                  "line": 888,
                   "name": "sanitizeScrapedHtml",
                   "target": {
                     "file": "src/fetch-html.ts"
@@ -18165,7 +18214,7 @@
                   "via": "fetchPlaywrightStrategy"
                 },
                 {
-                  "line": 844,
+                  "line": 888,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18173,7 +18222,7 @@
                   "via": "fetchPlaywrightStrategy"
                 },
                 {
-                  "line": 925,
+                  "line": 969,
                   "name": "prepare",
                   "target": null,
                   "via": "writeMarker"
@@ -18187,13 +18236,13 @@
             {
               "calls": [
                 {
-                  "line": 902,
+                  "line": 946,
                   "name": "prepare",
                   "target": null,
                   "via": "readMarker"
                 },
                 {
-                  "line": 490,
+                  "line": 492,
                   "name": "runGhApi",
                   "target": {
                     "file": "src/fetch-utils.ts"
@@ -18201,7 +18250,7 @@
                   "via": "ghReleases"
                 },
                 {
-                  "line": 597,
+                  "line": 599,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18209,7 +18258,7 @@
                   "via": "renderGhRelease"
                 },
                 {
-                  "line": 625,
+                  "line": 627,
                   "name": "fetchRssReleases",
                   "target": {
                     "file": "src/fetch-rss.ts"
@@ -18217,7 +18266,7 @@
                   "via": "fetchRss"
                 },
                 {
-                  "line": 641,
+                  "line": 643,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18225,7 +18274,7 @@
                   "via": "fetchRss"
                 },
                 {
-                  "line": 642,
+                  "line": 644,
                   "name": "sanitizeScrapedHtml",
                   "target": {
                     "file": "src/fetch-html.ts"
@@ -18233,7 +18282,7 @@
                   "via": "fetchRss"
                 },
                 {
-                  "line": 642,
+                  "line": 644,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18241,7 +18290,7 @@
                   "via": "fetchRss"
                 },
                 {
-                  "line": 688,
+                  "line": 690,
                   "name": "fetchAiderHistory",
                   "target": {
                     "file": "src/fetch-changelog.ts"
@@ -18249,7 +18298,7 @@
                   "via": "fetchRawChangelog"
                 },
                 {
-                  "line": 691,
+                  "line": 693,
                   "name": "fetchKeepAChangelog",
                   "target": {
                     "file": "src/fetch-changelog.ts"
@@ -18257,7 +18306,7 @@
                   "via": "fetchRawChangelog"
                 },
                 {
-                  "line": 721,
+                  "line": 723,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18265,7 +18314,7 @@
                   "via": "fetchRawChangelog"
                 },
                 {
-                  "line": 768,
+                  "line": 782,
                   "name": "fetchHtmlReleases",
                   "target": {
                     "file": "src/fetch-html.ts"
@@ -18273,7 +18322,7 @@
                   "via": "fetchHtmlScrape"
                 },
                 {
-                  "line": 788,
+                  "line": 812,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18281,7 +18330,7 @@
                   "via": "fetchHtmlScrape"
                 },
                 {
-                  "line": 789,
+                  "line": 813,
                   "name": "sanitizeScrapedHtml",
                   "target": {
                     "file": "src/fetch-html.ts"
@@ -18289,7 +18338,7 @@
                   "via": "fetchHtmlScrape"
                 },
                 {
-                  "line": 789,
+                  "line": 813,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18297,7 +18346,7 @@
                   "via": "fetchHtmlScrape"
                 },
                 {
-                  "line": 883,
+                  "line": 927,
                   "name": "fetchCatalog",
                   "target": {
                     "file": "src/fetch-mcp-registry.ts"
@@ -18305,7 +18354,7 @@
                   "via": "fetchCatalogStrategy"
                 },
                 {
-                  "line": 885,
+                  "line": 929,
                   "name": "writeCatalog",
                   "target": {
                     "file": "src/fetch-mcp-registry.ts"
@@ -18313,7 +18362,7 @@
                   "via": "fetchCatalogStrategy"
                 },
                 {
-                  "line": 828,
+                  "line": 872,
                   "name": "fetchWindsurfWithPlaywright",
                   "target": {
                     "file": "src/fetch-playwright.ts"
@@ -18321,7 +18370,7 @@
                   "via": "fetchPlaywrightStrategy"
                 },
                 {
-                  "line": 843,
+                  "line": 887,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18329,7 +18378,7 @@
                   "via": "fetchPlaywrightStrategy"
                 },
                 {
-                  "line": 844,
+                  "line": 888,
                   "name": "sanitizeScrapedHtml",
                   "target": {
                     "file": "src/fetch-html.ts"
@@ -18337,7 +18386,7 @@
                   "via": "fetchPlaywrightStrategy"
                 },
                 {
-                  "line": 844,
+                  "line": 888,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18345,7 +18394,7 @@
                   "via": "fetchPlaywrightStrategy"
                 },
                 {
-                  "line": 925,
+                  "line": 969,
                   "name": "prepare",
                   "target": null,
                   "via": "writeMarker"
@@ -18359,7 +18408,7 @@
             {
               "calls": [
                 {
-                  "line": 490,
+                  "line": 492,
                   "name": "runGhApi",
                   "target": {
                     "file": "src/fetch-utils.ts"
@@ -18367,7 +18416,7 @@
                   "via": "ghReleases"
                 },
                 {
-                  "line": 597,
+                  "line": 599,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18383,7 +18432,7 @@
             {
               "calls": [
                 {
-                  "line": 490,
+                  "line": 492,
                   "name": "runGhApi",
                   "target": {
                     "file": "src/fetch-utils.ts"
@@ -18398,7 +18447,7 @@
             {
               "calls": [
                 {
-                  "line": 597,
+                  "line": 599,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18413,28 +18462,28 @@
             {
               "calls": [
                 {
-                  "line": 625,
+                  "line": 627,
                   "name": "fetchRssReleases",
                   "target": {
                     "file": "src/fetch-rss.ts"
                   }
                 },
                 {
-                  "line": 641,
+                  "line": 643,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
                   }
                 },
                 {
-                  "line": 642,
+                  "line": 644,
                   "name": "sanitizeScrapedHtml",
                   "target": {
                     "file": "src/fetch-html.ts"
                   }
                 },
                 {
-                  "line": 642,
+                  "line": 644,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18449,21 +18498,21 @@
             {
               "calls": [
                 {
-                  "line": 688,
+                  "line": 690,
                   "name": "fetchAiderHistory",
                   "target": {
                     "file": "src/fetch-changelog.ts"
                   }
                 },
                 {
-                  "line": 691,
+                  "line": 693,
                   "name": "fetchKeepAChangelog",
                   "target": {
                     "file": "src/fetch-changelog.ts"
                   }
                 },
                 {
-                  "line": 721,
+                  "line": 723,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18478,28 +18527,28 @@
             {
               "calls": [
                 {
-                  "line": 768,
+                  "line": 782,
                   "name": "fetchHtmlReleases",
                   "target": {
                     "file": "src/fetch-html.ts"
                   }
                 },
                 {
-                  "line": 788,
+                  "line": 812,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
                   }
                 },
                 {
-                  "line": 789,
+                  "line": 813,
                   "name": "sanitizeScrapedHtml",
                   "target": {
                     "file": "src/fetch-html.ts"
                   }
                 },
                 {
-                  "line": 789,
+                  "line": 813,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18514,28 +18563,28 @@
             {
               "calls": [
                 {
-                  "line": 828,
+                  "line": 872,
                   "name": "fetchWindsurfWithPlaywright",
                   "target": {
                     "file": "src/fetch-playwright.ts"
                   }
                 },
                 {
-                  "line": 843,
+                  "line": 887,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
                   }
                 },
                 {
-                  "line": 844,
+                  "line": 888,
                   "name": "sanitizeScrapedHtml",
                   "target": {
                     "file": "src/fetch-html.ts"
                   }
                 },
                 {
-                  "line": 844,
+                  "line": 888,
                   "name": "redactVendorPii",
                   "target": {
                     "file": "src/screen.ts"
@@ -18550,14 +18599,14 @@
             {
               "calls": [
                 {
-                  "line": 883,
+                  "line": 927,
                   "name": "fetchCatalog",
                   "target": {
                     "file": "src/fetch-mcp-registry.ts"
                   }
                 },
                 {
-                  "line": 885,
+                  "line": 929,
                   "name": "writeCatalog",
                   "target": {
                     "file": "src/fetch-mcp-registry.ts"
@@ -18572,7 +18621,7 @@
             {
               "calls": [
                 {
-                  "line": 902,
+                  "line": 946,
                   "name": "prepare",
                   "target": null
                 }
@@ -18585,7 +18634,7 @@
             {
               "calls": [
                 {
-                  "line": 925,
+                  "line": 969,
                   "name": "prepare",
                   "target": null
                 }
@@ -18598,7 +18647,7 @@
             {
               "calls": [
                 {
-                  "line": 942,
+                  "line": 986,
                   "name": "prepare",
                   "target": null
                 }
@@ -19059,239 +19108,239 @@
           "failurePaths": [
             {
               "kind": "catch",
+              "line": 123
+            },
+            {
+              "kind": "catch",
               "line": 125
             },
             {
-              "kind": "catch",
-              "line": 127
-            },
-            {
               "kind": "throw",
-              "line": 130
+              "line": 128
             },
             {
               "kind": "catch",
-              "line": 135
+              "line": 133
             },
             {
               "in": "getDbOrThrow",
               "kind": "throw",
-              "line": 154
+              "line": 152
             },
             {
               "in": "getHasChunks",
               "kind": "catch",
-              "line": 165
+              "line": 163
             },
             {
               "in": "asRecord",
               "kind": "throw",
-              "line": 446
+              "line": 444
             },
             {
               "in": "requireString",
               "kind": "throw",
-              "line": 454
+              "line": 452
             },
             {
               "in": "optString",
               "kind": "throw",
-              "line": 463
+              "line": 461
             },
             {
               "in": "optInt",
               "kind": "throw",
-              "line": 478
+              "line": 476
             },
             {
               "in": "optBool",
               "kind": "throw",
-              "line": 490
+              "line": 488
             },
             {
               "in": "optEnum",
               "kind": "throw",
-              "line": 504
+              "line": 502
             },
             {
               "in": "runTool",
               "kind": "throw",
-              "line": 627
+              "line": 625
             },
             {
               "in": "runTool",
               "kind": "throw",
-              "line": 664
+              "line": 662
             },
             {
               "in": "runTool",
               "kind": "throw",
-              "line": 683
+              "line": 681
             },
             {
               "in": "runTool",
               "kind": "throw",
-              "line": 731
+              "line": 729
             },
             {
               "in": "runTool",
               "kind": "catch",
-              "line": 740
+              "line": 738
             },
             {
               "in": "runTool",
               "kind": "throw",
-              "line": 741
+              "line": 739
             },
             {
               "in": "runTool",
               "kind": "throw",
-              "line": 749
+              "line": 747
             },
             {
               "kind": "catch",
-              "line": 786
+              "line": 784
             },
             {
               "kind": "throw",
-              "line": 787
+              "line": 785
             },
             {
               "kind": "throw",
-              "line": 794
+              "line": 792
             },
             {
               "in": "dbSynergiesEmpty",
               "kind": "catch",
-              "line": 1029
+              "line": 1027
             },
             {
               "in": "handleListSynergies",
               "kind": "catch",
-              "line": 1058
+              "line": 1056
             },
             {
               "in": "listSynergiesFromDisk",
               "kind": "catch",
-              "line": 1086
+              "line": 1084
             },
             {
               "in": "handleReadSynergy",
               "kind": "catch",
-              "line": 1108
+              "line": 1106
             },
             {
               "in": "handleReadSynergy",
               "kind": "catch",
-              "line": 1124
+              "line": 1122
             },
             {
               "in": "handleGetChangesSince",
               "kind": "catch",
+              "line": 1165
+            },
+            {
+              "in": "handleGetChangesSince",
+              "kind": "throw",
+              "line": 1166
+            },
+            {
+              "in": "handleGetChangesSince",
+              "kind": "throw",
               "line": 1167
             },
             {
               "in": "handleGetChangesSince",
-              "kind": "throw",
-              "line": 1168
-            },
-            {
-              "in": "handleGetChangesSince",
-              "kind": "throw",
-              "line": 1169
-            },
-            {
-              "in": "handleGetChangesSince",
               "kind": "catch",
+              "line": 1186
+            },
+            {
+              "in": "handleGetChangesSince",
+              "kind": "throw",
+              "line": 1187
+            },
+            {
+              "in": "handleGetChangesSince",
+              "kind": "throw",
               "line": 1188
-            },
-            {
-              "in": "handleGetChangesSince",
-              "kind": "throw",
-              "line": 1189
-            },
-            {
-              "in": "handleGetChangesSince",
-              "kind": "throw",
-              "line": 1190
             },
             {
               "in": "handleSearchBreakingChanges",
               "kind": "catch",
+              "line": 1221
+            },
+            {
+              "in": "handleSearchBreakingChanges",
+              "kind": "throw",
+              "line": 1222
+            },
+            {
+              "in": "handleSearchBreakingChanges",
+              "kind": "throw",
               "line": 1223
             },
             {
               "in": "handleSearchBreakingChanges",
-              "kind": "throw",
-              "line": 1224
-            },
-            {
-              "in": "handleSearchBreakingChanges",
-              "kind": "throw",
-              "line": 1225
-            },
-            {
-              "in": "handleSearchBreakingChanges",
               "kind": "catch",
+              "line": 1242
+            },
+            {
+              "in": "handleSearchBreakingChanges",
+              "kind": "throw",
+              "line": 1243
+            },
+            {
+              "in": "handleSearchBreakingChanges",
+              "kind": "throw",
               "line": 1244
-            },
-            {
-              "in": "handleSearchBreakingChanges",
-              "kind": "throw",
-              "line": 1245
-            },
-            {
-              "in": "handleSearchBreakingChanges",
-              "kind": "throw",
-              "line": 1246
             },
             {
               "in": "handleSyncStatus",
               "kind": "catch",
-              "line": 1281
+              "line": 1279
             },
             {
               "in": "handleSyncNow",
               "kind": "throw",
-              "line": 1328
+              "line": 1326
             },
             {
               "in": "handleSyncNow",
               "kind": "throw",
-              "line": 1346
-            },
-            {
-              "in": "handleSyncNow",
-              "kind": "catch",
-              "line": 1357
+              "line": 1344
             },
             {
               "in": "handleSyncNow",
               "kind": "catch",
-              "line": 1418
+              "line": 1355
+            },
+            {
+              "in": "handleSyncNow",
+              "kind": "catch",
+              "line": 1432
             },
             {
               "in": "handleCompareVersions",
               "kind": "catch",
-              "line": 1455
+              "line": 1474
             },
             {
               "in": "handleCompareVersions",
               "kind": "throw",
-              "line": 1456
+              "line": 1475
             },
             {
               "in": "handleCompareVersions",
               "kind": "throw",
-              "line": 1457
+              "line": 1476
             },
             {
               "in": "shutdownMcp",
               "kind": "catch",
-              "line": 1476
+              "line": 1495
             }
           ],
-          "hash": "807cf64690ff60d7b614f4a1961b7643883b979b2fc385c57137e1834250ed92",
+          "hash": "874041070fe1efc0ab832e5f7918e56b86297697f487f2cc76e53f720dbf1ec1",
           "importNames": [
             {
               "form": "import",
@@ -19392,7 +19441,7 @@
             {
               "calls": [
                 {
-                  "line": 163,
+                  "line": 161,
                   "name": "prepare",
                   "target": null
                 }
@@ -19405,14 +19454,14 @@
             {
               "calls": [
                 {
-                  "line": 538,
+                  "line": 536,
                   "name": "getCorpusFreshness",
                   "target": {
                     "file": "src/query.ts"
                   }
                 },
                 {
-                  "line": 539,
+                  "line": 537,
                   "name": "getPartialNote",
                   "receiver": "FirstUseSyncCoordinator",
                   "target": {
@@ -19420,14 +19469,14 @@
                   }
                 },
                 {
-                  "line": 540,
+                  "line": 538,
                   "name": "formatFreshnessStamp",
                   "target": {
                     "file": "src/query.ts"
                   }
                 },
                 {
-                  "line": 545,
+                  "line": 543,
                   "name": "formatManualFeedWarning",
                   "target": {
                     "file": "src/query.ts"
@@ -19442,21 +19491,21 @@
             {
               "calls": [
                 {
-                  "line": 552,
+                  "line": 550,
                   "name": "needsAutoSync",
                   "target": {
                     "file": "src/store.ts"
                   }
                 },
                 {
-                  "line": 553,
+                  "line": 551,
                   "name": "isAutoSyncDisabled",
                   "target": {
                     "file": "src/store.ts"
                   }
                 },
                 {
-                  "line": 556,
+                  "line": 554,
                   "name": "ensureSynced",
                   "receiver": "FirstUseSyncCoordinator",
                   "target": {
@@ -19465,7 +19514,7 @@
                 },
                 {
                   "branch": "res.performedByThisCall && res.report",
-                  "line": 567,
+                  "line": 565,
                   "name": "formatFirstUseNotice",
                   "target": {
                     "file": "src/store.ts"
@@ -19480,7 +19529,7 @@
             {
               "calls": [
                 {
-                  "line": 800,
+                  "line": 798,
                   "name": "loadProductsConfig",
                   "target": {
                     "file": "src/products-config.ts"
@@ -19488,7 +19537,7 @@
                 },
                 {
                   "branch": "mode === 'fts'",
-                  "line": 805,
+                  "line": 803,
                   "name": "isMultiPackageProduct",
                   "target": {
                     "file": "src/products-config.ts"
@@ -19496,7 +19545,7 @@
                 },
                 {
                   "branch": "args.product && !args.package && isMultiPackageProduct(cfg?…",
-                  "line": 806,
+                  "line": 804,
                   "name": "searchChangesByPackage",
                   "target": {
                     "file": "src/query.ts"
@@ -19504,7 +19553,7 @@
                 },
                 {
                   "branch": "groups.length === 0",
-                  "line": 814,
+                  "line": 812,
                   "name": "frameVendorText",
                   "target": {
                     "file": "src/query.ts"
@@ -19512,7 +19561,7 @@
                 },
                 {
                   "branch": "args.product && !args.package && isMultiPackageProduct(cfg?…",
-                  "line": 906,
+                  "line": 904,
                   "name": "formatFlagMarker",
                   "target": {
                     "file": "src/query.ts"
@@ -19521,7 +19570,7 @@
                 },
                 {
                   "branch": "args.product && !args.package && isMultiPackageProduct(cfg?…",
-                  "line": 909,
+                  "line": 907,
                   "name": "formatReleaseLabel",
                   "target": {
                     "file": "src/query.ts"
@@ -19530,7 +19579,7 @@
                 },
                 {
                   "branch": "args.product && !args.package && isMultiPackageProduct(cfg?…",
-                  "line": 828,
+                  "line": 826,
                   "name": "frameVendorText",
                   "target": {
                     "file": "src/query.ts"
@@ -19538,7 +19587,7 @@
                 },
                 {
                   "branch": "mode === 'fts'",
-                  "line": 830,
+                  "line": 828,
                   "name": "searchChanges",
                   "target": {
                     "file": "src/query.ts"
@@ -19546,41 +19595,41 @@
                 },
                 {
                   "branch": "mode === 'fts'",
-                  "line": 840,
+                  "line": 838,
                   "name": "frameVendorText",
                   "target": {
                     "file": "src/query.ts"
                   }
                 },
                 {
-                  "line": 163,
+                  "line": 161,
                   "name": "prepare",
                   "target": null,
                   "via": "getHasChunks"
                 },
                 {
-                  "line": 862,
+                  "line": 860,
                   "name": "hybridSearch",
                   "target": {
                     "file": "src/hybrid.ts"
                   }
                 },
                 {
-                  "line": 874,
+                  "line": 872,
                   "name": "isMultiPackageProduct",
                   "target": {
                     "file": "src/products-config.ts"
                   }
                 },
                 {
-                  "line": 874,
+                  "line": 872,
                   "name": "formatPackageName",
                   "target": {
                     "file": "src/query.ts"
                   }
                 },
                 {
-                  "line": 885,
+                  "line": 883,
                   "name": "isMultiPackageProduct",
                   "target": {
                     "file": "src/products-config.ts"
@@ -19588,7 +19637,7 @@
                 },
                 {
                   "branch": "formattedRows.length === 0",
-                  "line": 886,
+                  "line": 884,
                   "name": "frameVendorText",
                   "target": {
                     "file": "src/query.ts"
@@ -19596,7 +19645,7 @@
                 },
                 {
                   "branch": "args.product && !args.package && isMultiPackageProduct(cfg?…",
-                  "line": 887,
+                  "line": 885,
                   "name": "listProductPackageOrder",
                   "target": {
                     "file": "src/query.ts"
@@ -19604,7 +19653,7 @@
                 },
                 {
                   "branch": "args.product && !args.package && isMultiPackageProduct(cfg?…",
-                  "line": 892,
+                  "line": 890,
                   "name": "formatPackageName",
                   "target": {
                     "file": "src/query.ts"
@@ -19612,14 +19661,14 @@
                 },
                 {
                   "branch": "args.product && !args.package && isMultiPackageProduct(cfg?…",
-                  "line": 895,
+                  "line": 893,
                   "name": "frameVendorText",
                   "target": {
                     "file": "src/query.ts"
                   }
                 },
                 {
-                  "line": 898,
+                  "line": 896,
                   "name": "frameVendorText",
                   "target": {
                     "file": "src/query.ts"
@@ -19634,14 +19683,14 @@
             {
               "calls": [
                 {
-                  "line": 906,
+                  "line": 904,
                   "name": "formatFlagMarker",
                   "target": {
                     "file": "src/query.ts"
                   }
                 },
                 {
-                  "line": 909,
+                  "line": 907,
                   "name": "formatReleaseLabel",
                   "target": {
                     "file": "src/query.ts"
@@ -19656,7 +19705,7 @@
             {
               "calls": [
                 {
-                  "line": 919,
+                  "line": 917,
                   "name": "lookupEntity",
                   "target": {
                     "file": "src/query.ts"
@@ -19664,28 +19713,28 @@
                 },
                 {
                   "branch": "results.length === 0",
-                  "line": 920,
+                  "line": 918,
                   "name": "frameVendorText",
                   "target": {
                     "file": "src/query.ts"
                   }
                 },
                 {
-                  "line": 923,
+                  "line": 921,
                   "name": "formatFlagMarker",
                   "target": {
                     "file": "src/query.ts"
                   }
                 },
                 {
-                  "line": 925,
+                  "line": 923,
                   "name": "formatReleaseLabel",
                   "target": {
                     "file": "src/query.ts"
                   }
                 },
                 {
-                  "line": 930,
+                  "line": 928,
                   "name": "frameVendorText",
                   "target": {
                     "file": "src/query.ts"
@@ -19700,14 +19749,14 @@
             {
               "calls": [
                 {
-                  "line": 935,
+                  "line": 933,
                   "name": "loadProductsConfig",
                   "target": {
                     "file": "src/products-config.ts"
                   }
                 },
                 {
-                  "line": 937,
+                  "line": 935,
                   "name": "isMultiPackageProduct",
                   "target": {
                     "file": "src/products-config.ts"
@@ -19715,7 +19764,7 @@
                 },
                 {
                   "branch": "args.product && !args.package && isMultiPackageProduct(cfg?…",
-                  "line": 938,
+                  "line": 936,
                   "name": "recentReleasesByPackage",
                   "target": {
                     "file": "src/query.ts"
@@ -19723,21 +19772,21 @@
                 },
                 {
                   "branch": "args.product && !args.package && isMultiPackageProduct(cfg?…",
-                  "line": 944,
+                  "line": 942,
                   "name": "formatReleaseLabel",
                   "target": {
                     "file": "src/query.ts"
                   }
                 },
                 {
-                  "line": 951,
+                  "line": 949,
                   "name": "recentReleases",
                   "target": {
                     "file": "src/query.ts"
                   }
                 },
                 {
-                  "line": 955,
+                  "line": 953,
                   "name": "formatReleaseLabel",
                   "target": {
                     "file": "src/query.ts"
@@ -19752,14 +19801,14 @@
             {
               "calls": [
                 {
-                  "line": 962,
+                  "line": 960,
                   "name": "loadProductsConfig",
                   "target": {
                     "file": "src/products-config.ts"
                   }
                 },
                 {
-                  "line": 963,
+                  "line": 961,
                   "name": "getRelease",
                   "target": {
                     "file": "src/query.ts"
@@ -19767,7 +19816,7 @@
                 },
                 {
                   "branch": "!release",
-                  "line": 970,
+                  "line": 968,
                   "name": "formatReleaseLabel",
                   "target": {
                     "file": "src/query.ts"
@@ -19775,21 +19824,21 @@
                 },
                 {
                   "branch": "!release",
-                  "line": 971,
+                  "line": 969,
                   "name": "frameVendorText",
                   "target": {
                     "file": "src/query.ts"
                   }
                 },
                 {
-                  "line": 986,
+                  "line": 984,
                   "name": "formatFlagMarker",
                   "target": {
                     "file": "src/query.ts"
                   }
                 },
                 {
-                  "line": 990,
+                  "line": 988,
                   "name": "frameVendorText",
                   "target": {
                     "file": "src/query.ts"
@@ -19804,7 +19853,7 @@
             {
               "calls": [
                 {
-                  "line": 994,
+                  "line": 992,
                   "name": "listProducts",
                   "target": {
                     "file": "src/query.ts"
@@ -19819,7 +19868,7 @@
             {
               "calls": [
                 {
-                  "line": 1008,
+                  "line": 1006,
                   "name": "entityFrequency",
                   "target": {
                     "file": "src/query.ts"
@@ -19834,7 +19883,7 @@
             {
               "calls": [
                 {
-                  "line": 1038,
+                  "line": 1036,
                   "name": "listSynergies",
                   "target": {
                     "file": "src/query.ts"
@@ -19849,7 +19898,7 @@
             {
               "calls": [
                 {
-                  "line": 1104,
+                  "line": 1102,
                   "name": "getSynergy",
                   "target": {
                     "file": "src/query.ts"
@@ -19864,14 +19913,14 @@
             {
               "calls": [
                 {
-                  "line": 1139,
+                  "line": 1137,
                   "name": "formatReleaseLabel",
                   "target": {
                     "file": "src/query.ts"
                   }
                 },
                 {
-                  "line": 1142,
+                  "line": 1140,
                   "name": "formatFlagMarker",
                   "target": {
                     "file": "src/query.ts"
@@ -19886,14 +19935,14 @@
             {
               "calls": [
                 {
-                  "line": 1155,
+                  "line": 1153,
                   "name": "loadProductsConfig",
                   "target": {
                     "file": "src/products-config.ts"
                   }
                 },
                 {
-                  "line": 1156,
+                  "line": 1154,
                   "name": "isMultiPackageProduct",
                   "target": {
                     "file": "src/products-config.ts"
@@ -19901,7 +19950,7 @@
                 },
                 {
                   "branch": "args.product && !args.package && isMultiPackageProduct(cfg?…",
-                  "line": 1159,
+                  "line": 1157,
                   "name": "getChangesSinceByPackage",
                   "target": {
                     "file": "src/query.ts"
@@ -19909,7 +19958,7 @@
                 },
                 {
                   "branch": "groups.length === 0",
-                  "line": 1172,
+                  "line": 1170,
                   "name": "frameVendorText",
                   "target": {
                     "file": "src/query.ts"
@@ -19917,7 +19966,7 @@
                 },
                 {
                   "branch": "args.product && !args.package && isMultiPackageProduct(cfg?…",
-                  "line": 1139,
+                  "line": 1137,
                   "name": "formatReleaseLabel",
                   "target": {
                     "file": "src/query.ts"
@@ -19926,7 +19975,7 @@
                 },
                 {
                   "branch": "args.product && !args.package && isMultiPackageProduct(cfg?…",
-                  "line": 1142,
+                  "line": 1140,
                   "name": "formatFlagMarker",
                   "target": {
                     "file": "src/query.ts"
@@ -19935,21 +19984,21 @@
                 },
                 {
                   "branch": "args.product && !args.package && isMultiPackageProduct(cfg?…",
-                  "line": 1175,
+                  "line": 1173,
                   "name": "frameVendorText",
                   "target": {
                     "file": "src/query.ts"
                   }
                 },
                 {
-                  "line": 1179,
+                  "line": 1177,
                   "name": "getChangesSince",
                   "target": {
                     "file": "src/query.ts"
                   }
                 },
                 {
-                  "line": 1192,
+                  "line": 1190,
                   "name": "frameVendorText",
                   "target": {
                     "file": "src/query.ts"
@@ -19964,14 +20013,14 @@
             {
               "calls": [
                 {
-                  "line": 1198,
+                  "line": 1196,
                   "name": "formatFlagMarker",
                   "target": {
                     "file": "src/query.ts"
                   }
                 },
                 {
-                  "line": 1200,
+                  "line": 1198,
                   "name": "formatReleaseLabel",
                   "target": {
                     "file": "src/query.ts"
@@ -19986,14 +20035,14 @@
             {
               "calls": [
                 {
-                  "line": 1211,
+                  "line": 1209,
                   "name": "loadProductsConfig",
                   "target": {
                     "file": "src/products-config.ts"
                   }
                 },
                 {
-                  "line": 1212,
+                  "line": 1210,
                   "name": "isMultiPackageProduct",
                   "target": {
                     "file": "src/products-config.ts"
@@ -20001,7 +20050,7 @@
                 },
                 {
                   "branch": "args.product && !args.package && isMultiPackageProduct(cfg?…",
-                  "line": 1215,
+                  "line": 1213,
                   "name": "browseChangesByPackage",
                   "target": {
                     "file": "src/query.ts"
@@ -20009,7 +20058,7 @@
                 },
                 {
                   "branch": "groups.length === 0",
-                  "line": 1228,
+                  "line": 1226,
                   "name": "frameVendorText",
                   "target": {
                     "file": "src/query.ts"
@@ -20017,7 +20066,7 @@
                 },
                 {
                   "branch": "args.product && !args.package && isMultiPackageProduct(cfg?…",
-                  "line": 1198,
+                  "line": 1196,
                   "name": "formatFlagMarker",
                   "target": {
                     "file": "src/query.ts"
@@ -20026,7 +20075,7 @@
                 },
                 {
                   "branch": "args.product && !args.package && isMultiPackageProduct(cfg?…",
-                  "line": 1200,
+                  "line": 1198,
                   "name": "formatReleaseLabel",
                   "target": {
                     "file": "src/query.ts"
@@ -20035,14 +20084,14 @@
                 },
                 {
                   "branch": "args.product && !args.package && isMultiPackageProduct(cfg?…",
-                  "line": 1231,
+                  "line": 1229,
                   "name": "frameVendorText",
                   "target": {
                     "file": "src/query.ts"
                   }
                 },
                 {
-                  "line": 1235,
+                  "line": 1233,
                   "name": "browseChanges",
                   "target": {
                     "file": "src/query.ts"
@@ -20050,14 +20099,14 @@
                 },
                 {
                   "branch": "results.length === 0",
-                  "line": 1249,
+                  "line": 1247,
                   "name": "frameVendorText",
                   "target": {
                     "file": "src/query.ts"
                   }
                 },
                 {
-                  "line": 1251,
+                  "line": 1249,
                   "name": "frameVendorText",
                   "target": {
                     "file": "src/query.ts"
@@ -20073,7 +20122,7 @@
               "calls": [
                 {
                   "branch": "h < 48",
-                  "line": 1263,
+                  "line": 1261,
                   "name": "toFixed",
                   "target": null
                 }
@@ -20086,14 +20135,14 @@
             {
               "calls": [
                 {
-                  "line": 1269,
+                  "line": 1267,
                   "name": "openDb",
                   "target": {
                     "file": "src/db.ts"
                   }
                 },
                 {
-                  "line": 1276,
+                  "line": 1274,
                   "name": "getSyncStatus",
                   "target": {
                     "file": "src/query.ts"
@@ -20101,13 +20150,13 @@
                 },
                 {
                   "branch": "h < 48",
-                  "line": 1263,
+                  "line": 1261,
                   "name": "toFixed",
                   "target": null,
                   "via": "formatHours"
                 },
                 {
-                  "line": 1307,
+                  "line": 1305,
                   "name": "formatManualFeedWarning",
                   "target": {
                     "file": "src/query.ts"
@@ -20122,7 +20171,7 @@
             {
               "calls": [
                 {
-                  "line": 1327,
+                  "line": 1325,
                   "name": "isSyncInProgress",
                   "receiver": "FirstUseSyncCoordinator",
                   "target": {
@@ -20131,14 +20180,14 @@
                 },
                 {
                   "branch": "dryRun",
-                  "line": 1343,
+                  "line": 1341,
                   "name": "listFetchTargets",
                   "target": {
                     "file": "src/fetch.ts"
                   }
                 },
                 {
-                  "line": 1368,
+                  "line": 1366,
                   "name": "runManualSync",
                   "receiver": "FirstUseSyncCoordinator",
                   "target": {
@@ -20146,35 +20195,35 @@
                   }
                 },
                 {
-                  "line": 1372,
+                  "line": 1380,
                   "name": "openDb",
                   "target": {
                     "file": "src/db.ts"
                   }
                 },
                 {
-                  "line": 1374,
+                  "line": 1382,
                   "name": "initSchema",
                   "target": {
                     "file": "src/db.ts"
                   }
                 },
                 {
-                  "line": 1377,
+                  "line": 1385,
                   "name": "fetchAll",
                   "target": {
                     "file": "src/fetch.ts"
                   }
                 },
                 {
-                  "line": 1384,
-                  "name": "clearPartialSyncState",
+                  "line": 1391,
+                  "name": "reconcilePartialSyncState",
                   "target": {
                     "file": "src/store.ts"
                   }
                 },
                 {
-                  "line": 1385,
+                  "line": 1395,
                   "name": "clearPartialNote",
                   "receiver": "FirstUseSyncCoordinator",
                   "target": {
@@ -20182,16 +20231,9 @@
                   }
                 },
                 {
-                  "line": 1386,
+                  "line": 1396,
                   "name": "resetCooldown",
                   "receiver": "FirstUseSyncCoordinator",
-                  "target": {
-                    "file": "src/store.ts"
-                  }
-                },
-                {
-                  "line": 1392,
-                  "name": "writePartialSyncState",
                   "target": {
                     "file": "src/store.ts"
                   }
@@ -20204,7 +20246,7 @@
                   }
                 },
                 {
-                  "line": 1413,
+                  "line": 1417,
                   "name": "embedAll",
                   "target": {
                     "file": "src/embed.ts"
@@ -20219,14 +20261,14 @@
             {
               "calls": [
                 {
-                  "line": 1445,
+                  "line": 1464,
                   "name": "loadProductsConfig",
                   "target": {
                     "file": "src/products-config.ts"
                   }
                 },
                 {
-                  "line": 1448,
+                  "line": 1467,
                   "name": "compareVersions",
                   "target": {
                     "file": "src/query.ts"
@@ -20234,7 +20276,7 @@
                 },
                 {
                   "branch": "results.length === 0",
-                  "line": 1460,
+                  "line": 1479,
                   "name": "formatReleaseLabel",
                   "target": {
                     "file": "src/query.ts"
@@ -20242,14 +20284,14 @@
                 },
                 {
                   "branch": "results.length === 0",
-                  "line": 1462,
+                  "line": 1481,
                   "name": "frameVendorText",
                   "target": {
                     "file": "src/query.ts"
                   }
                 },
                 {
-                  "line": 1139,
+                  "line": 1137,
                   "name": "formatReleaseLabel",
                   "target": {
                     "file": "src/query.ts"
@@ -20257,7 +20299,7 @@
                   "via": "formatChangesSinceResults"
                 },
                 {
-                  "line": 1142,
+                  "line": 1140,
                   "name": "formatFlagMarker",
                   "target": {
                     "file": "src/query.ts"
@@ -20265,7 +20307,7 @@
                   "via": "formatChangesSinceResults"
                 },
                 {
-                  "line": 1464,
+                  "line": 1483,
                   "name": "frameVendorText",
                   "target": {
                     "file": "src/query.ts"
@@ -20280,21 +20322,21 @@
             {
               "calls": [
                 {
-                  "line": 1468,
+                  "line": 1487,
                   "name": "evaluateWorkspaceRelevance",
                   "target": {
                     "file": "src/relevance.ts"
                   }
                 },
                 {
-                  "line": 1469,
+                  "line": 1488,
                   "name": "formatRelevanceReport",
                   "target": {
                     "file": "src/relevance.ts"
                   }
                 },
                 {
-                  "line": 1469,
+                  "line": 1488,
                   "name": "frameVendorText",
                   "target": {
                     "file": "src/query.ts"
@@ -20574,31 +20616,41 @@
             },
             {
               "in": "embed",
+              "kind": "throw",
+              "line": 37
+            },
+            {
+              "in": "embed",
               "kind": "catch",
-              "line": 48
+              "line": 55
             },
             {
               "in": "embed",
               "kind": "throw",
-              "line": 50
+              "line": 57
             },
             {
               "in": "embed",
               "kind": "throw",
-              "line": 52
+              "line": 62
             },
             {
               "in": "embed",
               "kind": "throw",
-              "line": 54
+              "line": 64
             },
             {
               "in": "embed",
               "kind": "throw",
-              "line": 58
+              "line": 66
+            },
+            {
+              "in": "embed",
+              "kind": "throw",
+              "line": 70
             }
           ],
-          "hash": "413988e4b2675c8b27fa6f14a60f87c494c5671f0872e7c0d9ad763975b4a323",
+          "hash": "9a2f5f1be6742150652a1ff0a8c8bb70fe5be601b77ff71333a1eb504d4106b0",
           "importsFiles": [
             "src/providers/types.ts"
           ],
@@ -20843,7 +20895,7 @@
           "path": "src/providers/retry.ts"
         },
         {
-          "hash": "9e106d88aecc096fa11eed0769f86e97ced93d81c93e140a85119d87b61eb7f2",
+          "hash": "69e5e1007290f0d3db0a4d75f288ac99a0c1d5eb7417fe636279088b7843c8f9",
           "path": "src/providers/types.ts"
         },
         {
@@ -20875,6 +20927,7 @@
             "readPartialSyncState",
             "recentReleases",
             "recentReleasesByPackage",
+            "reconcilePartialSyncState",
             "requirePackageIfMultiPackage",
             "resolvePackageFilter",
             "resolveRowScreening",
@@ -20893,65 +20946,65 @@
             {
               "in": "readPartialSyncState",
               "kind": "catch",
-              "line": 167
+              "line": 265
             },
             {
               "in": "readPartialSyncState",
               "kind": "catch",
-              "line": 183
+              "line": 281
             },
             {
               "in": "getCorpusFreshness",
               "kind": "catch",
-              "line": 261
+              "line": 359
             },
             {
               "in": "getCorpusFreshness",
               "kind": "catch",
-              "line": 269
+              "line": 367
             },
             {
               "in": "getCorpusFreshness",
               "kind": "catch",
-              "line": 277
+              "line": 375
             },
             {
               "in": "getCorpusFreshness",
               "kind": "catch",
-              "line": 322
+              "line": 420
             },
             {
               "in": "resolvePackageFilter",
               "kind": "throw",
-              "line": 453
+              "line": 551
             },
             {
               "in": "requirePackageIfMultiPackage",
               "kind": "throw",
-              "line": 539
+              "line": 637
             },
             {
               "in": "getChangesSince",
               "kind": "throw",
-              "line": 1318
+              "line": 1416
             },
             {
               "in": "compareVersions",
               "kind": "throw",
-              "line": 1454
+              "line": 1552
             },
             {
               "in": "compareVersions",
               "kind": "throw",
-              "line": 1505
+              "line": 1603
             },
             {
               "in": "compareVersions",
               "kind": "throw",
-              "line": 1585
+              "line": 1683
             }
           ],
-          "hash": "c8c66a0892b04f5a08eee917d0a99fcf0c82fd13c1f0f7ada5110960452fd63e",
+          "hash": "363895091d40e3e9f837612e2c2075f517d967e180eb8e04569fb6662af98359",
           "importNames": [
             {
               "form": "import",
@@ -21038,7 +21091,36 @@
             {
               "calls": [
                 {
-                  "line": 145,
+                  "branch": "failedEntries.length === 0",
+                  "line": 129,
+                  "name": "prepare",
+                  "target": null,
+                  "via": "clearPartialSyncState"
+                },
+                {
+                  "branch": "!opts.scopedProduct",
+                  "line": 107,
+                  "name": "exec",
+                  "target": null,
+                  "via": "writePartialSyncState"
+                },
+                {
+                  "branch": "!opts.scopedProduct",
+                  "line": 119,
+                  "name": "prepare",
+                  "target": null,
+                  "via": "writePartialSyncState"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "reconcilePartialSyncState"
+            },
+            {
+              "calls": [
+                {
+                  "line": 243,
                   "name": "prepare",
                   "target": null
                 }
@@ -21051,17 +21133,17 @@
             {
               "calls": [
                 {
-                  "line": 222,
+                  "line": 320,
                   "name": "getUTCFullYear",
                   "target": null
                 },
                 {
-                  "line": 222,
+                  "line": 320,
                   "name": "getUTCMonth",
                   "target": null
                 },
                 {
-                  "line": 222,
+                  "line": 320,
                   "name": "getUTCDate",
                   "target": null
                 }
@@ -21074,47 +21156,47 @@
             {
               "calls": [
                 {
-                  "line": 252,
+                  "line": 350,
                   "name": "prepare",
                   "target": null
                 },
                 {
-                  "line": 256,
+                  "line": 354,
                   "name": "getSchemaVersion",
                   "target": {
                     "file": "src/db.ts"
                   }
                 },
                 {
-                  "line": 265,
+                  "line": 363,
                   "name": "prepare",
                   "target": null
                 },
                 {
-                  "line": 222,
+                  "line": 320,
                   "name": "getUTCFullYear",
                   "target": null,
                   "via": "utcDaysSince"
                 },
                 {
-                  "line": 222,
+                  "line": 320,
                   "name": "getUTCMonth",
                   "target": null,
                   "via": "utcDaysSince"
                 },
                 {
-                  "line": 222,
+                  "line": 320,
                   "name": "getUTCDate",
                   "target": null,
                   "via": "utcDaysSince"
                 },
                 {
-                  "line": 308,
+                  "line": 406,
                   "name": "prepare",
                   "target": null
                 },
                 {
-                  "line": 328,
+                  "line": 426,
                   "name": "loadProductsConfig",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21129,19 +21211,19 @@
             {
               "calls": [
                 {
-                  "line": 222,
+                  "line": 320,
                   "name": "getUTCFullYear",
                   "target": null,
                   "via": "utcDaysSince"
                 },
                 {
-                  "line": 222,
+                  "line": 320,
                   "name": "getUTCMonth",
                   "target": null,
                   "via": "utcDaysSince"
                 },
                 {
-                  "line": 222,
+                  "line": 320,
                   "name": "getUTCDate",
                   "target": null,
                   "via": "utcDaysSince"
@@ -21155,7 +21237,7 @@
             {
               "calls": [
                 {
-                  "line": 417,
+                  "line": 515,
                   "name": "isMultiPackageProduct",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21171,14 +21253,14 @@
               "calls": [
                 {
                   "branch": "product",
-                  "line": 440,
+                  "line": 538,
                   "name": "getCanonicalPackages",
                   "target": {
                     "file": "src/products-config.ts"
                   }
                 },
                 {
-                  "line": 463,
+                  "line": 561,
                   "name": "getCanonicalPackages",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21193,33 +21275,33 @@
             {
               "calls": [
                 {
-                  "line": 483,
+                  "line": 581,
                   "name": "getCanonicalPackages",
                   "target": {
                     "file": "src/products-config.ts"
                   }
                 },
                 {
-                  "line": 485,
+                  "line": 583,
                   "name": "hasReleasesPackageColumn",
                   "target": {
                     "file": "src/db.ts"
                   }
                 },
                 {
-                  "line": 487,
+                  "line": 585,
                   "name": "prepare",
                   "target": null
                 },
                 {
-                  "line": 496,
+                  "line": 594,
                   "name": "deriveReleaseIdentity",
                   "target": {
                     "file": "src/products-config.ts"
                   }
                 },
                 {
-                  "line": 507,
+                  "line": 605,
                   "name": "UNASSIGNED_PACKAGE",
                   "passed": true,
                   "target": {
@@ -21236,7 +21318,7 @@
               "calls": [
                 {
                   "branch": "requestedPackage !== undefined",
-                  "line": 440,
+                  "line": 538,
                   "name": "getCanonicalPackages",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21244,14 +21326,14 @@
                   "via": "resolvePackageFilter"
                 },
                 {
-                  "line": 531,
+                  "line": 629,
                   "name": "isMultiPackageProduct",
                   "target": {
                     "file": "src/products-config.ts"
                   }
                 },
                 {
-                  "line": 483,
+                  "line": 581,
                   "name": "getCanonicalPackages",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21259,7 +21341,7 @@
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 485,
+                  "line": 583,
                   "name": "hasReleasesPackageColumn",
                   "target": {
                     "file": "src/db.ts"
@@ -21267,13 +21349,13 @@
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 487,
+                  "line": 585,
                   "name": "prepare",
                   "target": null,
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 496,
+                  "line": 594,
                   "name": "deriveReleaseIdentity",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21281,7 +21363,7 @@
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 507,
+                  "line": 605,
                   "name": "UNASSIGNED_PACKAGE",
                   "passed": true,
                   "target": {
@@ -21290,7 +21372,7 @@
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 538,
+                  "line": 636,
                   "name": "getCanonicalPackages",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21305,7 +21387,7 @@
             {
               "calls": [
                 {
-                  "line": 547,
+                  "line": 645,
                   "name": "loadProductsConfig",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21320,7 +21402,7 @@
             {
               "calls": [
                 {
-                  "line": 555,
+                  "line": 653,
                   "name": "isMultiPackageProduct",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21335,7 +21417,7 @@
             {
               "calls": [
                 {
-                  "line": 598,
+                  "line": 696,
                   "name": "formatFlagMarker",
                   "target": {
                     "file": "src/screen.ts"
@@ -21350,7 +21432,7 @@
             {
               "calls": [
                 {
-                  "line": 547,
+                  "line": 645,
                   "name": "loadProductsConfig",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21358,7 +21440,7 @@
                   "via": "resolveCfg"
                 },
                 {
-                  "line": 650,
+                  "line": 748,
                   "name": "hasReleasesPackageColumn",
                   "target": {
                     "file": "src/db.ts"
@@ -21366,7 +21448,7 @@
                 },
                 {
                   "branch": "product",
-                  "line": 440,
+                  "line": 538,
                   "name": "getCanonicalPackages",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21374,7 +21456,7 @@
                   "via": "resolvePackageFilter"
                 },
                 {
-                  "line": 463,
+                  "line": 561,
                   "name": "getCanonicalPackages",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21382,19 +21464,19 @@
                   "via": "resolvePackageFilter"
                 },
                 {
-                  "line": 679,
+                  "line": 777,
                   "name": "hasChangesFlagsColumn",
                   "target": {
                     "file": "src/db.ts"
                   }
                 },
                 {
-                  "line": 700,
+                  "line": 798,
                   "name": "prepare",
                   "target": null
                 },
                 {
-                  "line": 717,
+                  "line": 815,
                   "name": "deriveReleaseIdentity",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21418,7 +21500,7 @@
                   "via": "resolveRowScreening"
                 },
                 {
-                  "line": 555,
+                  "line": 653,
                   "name": "isMultiPackageProduct",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21434,7 +21516,7 @@
             {
               "calls": [
                 {
-                  "line": 547,
+                  "line": 645,
                   "name": "loadProductsConfig",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21442,7 +21524,7 @@
                   "via": "resolveCfg"
                 },
                 {
-                  "line": 483,
+                  "line": 581,
                   "name": "getCanonicalPackages",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21450,7 +21532,7 @@
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 485,
+                  "line": 583,
                   "name": "hasReleasesPackageColumn",
                   "target": {
                     "file": "src/db.ts"
@@ -21458,13 +21540,13 @@
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 487,
+                  "line": 585,
                   "name": "prepare",
                   "target": null,
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 496,
+                  "line": 594,
                   "name": "deriveReleaseIdentity",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21472,7 +21554,7 @@
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 507,
+                  "line": 605,
                   "name": "UNASSIGNED_PACKAGE",
                   "passed": true,
                   "target": {
@@ -21481,7 +21563,7 @@
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 650,
+                  "line": 748,
                   "name": "hasReleasesPackageColumn",
                   "target": {
                     "file": "src/db.ts"
@@ -21490,7 +21572,7 @@
                 },
                 {
                   "branch": "product",
-                  "line": 440,
+                  "line": 538,
                   "name": "getCanonicalPackages",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21498,7 +21580,7 @@
                   "via": "resolvePackageFilter"
                 },
                 {
-                  "line": 463,
+                  "line": 561,
                   "name": "getCanonicalPackages",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21506,7 +21588,7 @@
                   "via": "resolvePackageFilter"
                 },
                 {
-                  "line": 679,
+                  "line": 777,
                   "name": "hasChangesFlagsColumn",
                   "target": {
                     "file": "src/db.ts"
@@ -21514,13 +21596,13 @@
                   "via": "searchChanges"
                 },
                 {
-                  "line": 700,
+                  "line": 798,
                   "name": "prepare",
                   "target": null,
                   "via": "searchChanges"
                 },
                 {
-                  "line": 717,
+                  "line": 815,
                   "name": "deriveReleaseIdentity",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21545,7 +21627,7 @@
                   "via": "resolveRowScreening"
                 },
                 {
-                  "line": 555,
+                  "line": 653,
                   "name": "isMultiPackageProduct",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21561,7 +21643,7 @@
             {
               "calls": [
                 {
-                  "line": 547,
+                  "line": 645,
                   "name": "loadProductsConfig",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21569,26 +21651,26 @@
                   "via": "resolveCfg"
                 },
                 {
-                  "line": 770,
+                  "line": 868,
                   "name": "hasChangesFlagsColumn",
                   "target": {
                     "file": "src/db.ts"
                   }
                 },
                 {
-                  "line": 771,
+                  "line": 869,
                   "name": "hasReleasesPackageColumn",
                   "target": {
                     "file": "src/db.ts"
                   }
                 },
                 {
-                  "line": 786,
+                  "line": 884,
                   "name": "prepare",
                   "target": null
                 },
                 {
-                  "line": 801,
+                  "line": 899,
                   "name": "deriveReleaseIdentity",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21612,7 +21694,7 @@
                   "via": "resolveRowScreening"
                 },
                 {
-                  "line": 555,
+                  "line": 653,
                   "name": "isMultiPackageProduct",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21628,7 +21710,7 @@
             {
               "calls": [
                 {
-                  "line": 547,
+                  "line": 645,
                   "name": "loadProductsConfig",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21636,7 +21718,7 @@
                   "via": "resolveCfg"
                 },
                 {
-                  "line": 837,
+                  "line": 935,
                   "name": "hasReleasesPackageColumn",
                   "target": {
                     "file": "src/db.ts"
@@ -21644,7 +21726,7 @@
                 },
                 {
                   "branch": "product",
-                  "line": 440,
+                  "line": 538,
                   "name": "getCanonicalPackages",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21652,7 +21734,7 @@
                   "via": "resolvePackageFilter"
                 },
                 {
-                  "line": 463,
+                  "line": 561,
                   "name": "getCanonicalPackages",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21660,19 +21742,19 @@
                   "via": "resolvePackageFilter"
                 },
                 {
-                  "line": 870,
+                  "line": 968,
                   "name": "prepare",
                   "target": null
                 },
                 {
-                  "line": 882,
+                  "line": 980,
                   "name": "deriveReleaseIdentity",
                   "target": {
                     "file": "src/products-config.ts"
                   }
                 },
                 {
-                  "line": 555,
+                  "line": 653,
                   "name": "isMultiPackageProduct",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21688,7 +21770,7 @@
             {
               "calls": [
                 {
-                  "line": 547,
+                  "line": 645,
                   "name": "loadProductsConfig",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21696,7 +21778,7 @@
                   "via": "resolveCfg"
                 },
                 {
-                  "line": 483,
+                  "line": 581,
                   "name": "getCanonicalPackages",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21704,7 +21786,7 @@
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 485,
+                  "line": 583,
                   "name": "hasReleasesPackageColumn",
                   "target": {
                     "file": "src/db.ts"
@@ -21712,13 +21794,13 @@
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 487,
+                  "line": 585,
                   "name": "prepare",
                   "target": null,
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 496,
+                  "line": 594,
                   "name": "deriveReleaseIdentity",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21726,7 +21808,7 @@
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 507,
+                  "line": 605,
                   "name": "UNASSIGNED_PACKAGE",
                   "passed": true,
                   "target": {
@@ -21735,7 +21817,7 @@
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 837,
+                  "line": 935,
                   "name": "hasReleasesPackageColumn",
                   "target": {
                     "file": "src/db.ts"
@@ -21744,7 +21826,7 @@
                 },
                 {
                   "branch": "product",
-                  "line": 440,
+                  "line": 538,
                   "name": "getCanonicalPackages",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21752,7 +21834,7 @@
                   "via": "resolvePackageFilter"
                 },
                 {
-                  "line": 463,
+                  "line": 561,
                   "name": "getCanonicalPackages",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21760,13 +21842,13 @@
                   "via": "resolvePackageFilter"
                 },
                 {
-                  "line": 870,
+                  "line": 968,
                   "name": "prepare",
                   "target": null,
                   "via": "recentReleases"
                 },
                 {
-                  "line": 882,
+                  "line": 980,
                   "name": "deriveReleaseIdentity",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21774,7 +21856,7 @@
                   "via": "recentReleases"
                 },
                 {
-                  "line": 555,
+                  "line": 653,
                   "name": "isMultiPackageProduct",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21790,7 +21872,7 @@
             {
               "calls": [
                 {
-                  "line": 547,
+                  "line": 645,
                   "name": "loadProductsConfig",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21799,7 +21881,7 @@
                 },
                 {
                   "branch": "requestedPackage !== undefined",
-                  "line": 440,
+                  "line": 538,
                   "name": "getCanonicalPackages",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21807,7 +21889,7 @@
                   "via": "resolvePackageFilter"
                 },
                 {
-                  "line": 531,
+                  "line": 629,
                   "name": "isMultiPackageProduct",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21815,7 +21897,7 @@
                   "via": "requirePackageIfMultiPackage"
                 },
                 {
-                  "line": 483,
+                  "line": 581,
                   "name": "getCanonicalPackages",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21823,7 +21905,7 @@
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 485,
+                  "line": 583,
                   "name": "hasReleasesPackageColumn",
                   "target": {
                     "file": "src/db.ts"
@@ -21831,13 +21913,13 @@
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 487,
+                  "line": 585,
                   "name": "prepare",
                   "target": null,
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 496,
+                  "line": 594,
                   "name": "deriveReleaseIdentity",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21845,7 +21927,7 @@
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 507,
+                  "line": 605,
                   "name": "UNASSIGNED_PACKAGE",
                   "passed": true,
                   "target": {
@@ -21854,7 +21936,7 @@
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 538,
+                  "line": 636,
                   "name": "getCanonicalPackages",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21862,33 +21944,33 @@
                   "via": "requirePackageIfMultiPackage"
                 },
                 {
-                  "line": 936,
+                  "line": 1034,
                   "name": "hasReleasesPackageColumn",
                   "target": {
                     "file": "src/db.ts"
                   }
                 },
                 {
-                  "line": 937,
+                  "line": 1035,
                   "name": "hasChangesFlagsColumn",
                   "target": {
                     "file": "src/db.ts"
                   }
                 },
                 {
-                  "line": 954,
+                  "line": 1052,
                   "name": "prepare",
                   "target": null
                 },
                 {
-                  "line": 985,
+                  "line": 1083,
                   "name": "deriveReleaseIdentity",
                   "target": {
                     "file": "src/products-config.ts"
                   }
                 },
                 {
-                  "line": 1010,
+                  "line": 1108,
                   "name": "prepare",
                   "target": null
                 },
@@ -21910,7 +21992,7 @@
                   "via": "resolveRowScreening"
                 },
                 {
-                  "line": 555,
+                  "line": 653,
                   "name": "isMultiPackageProduct",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21926,7 +22008,7 @@
             {
               "calls": [
                 {
-                  "line": 1058,
+                  "line": 1156,
                   "name": "prepare",
                   "target": null
                 }
@@ -21939,7 +22021,7 @@
             {
               "calls": [
                 {
-                  "line": 1110,
+                  "line": 1208,
                   "name": "prepare",
                   "target": null
                 }
@@ -21952,14 +22034,14 @@
             {
               "calls": [
                 {
-                  "line": 1130,
+                  "line": 1228,
                   "name": "hasReleasesPackageColumn",
                   "target": {
                     "file": "src/db.ts"
                   }
                 },
                 {
-                  "line": 1145,
+                  "line": 1243,
                   "name": "prepare",
                   "target": null
                 }
@@ -21972,7 +22054,7 @@
             {
               "calls": [
                 {
-                  "line": 547,
+                  "line": 645,
                   "name": "loadProductsConfig",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21980,7 +22062,7 @@
                   "via": "resolveCfg"
                 },
                 {
-                  "line": 1173,
+                  "line": 1271,
                   "name": "hasReleasesPackageColumn",
                   "target": {
                     "file": "src/db.ts"
@@ -21988,7 +22070,7 @@
                 },
                 {
                   "branch": "product",
-                  "line": 440,
+                  "line": 538,
                   "name": "getCanonicalPackages",
                   "target": {
                     "file": "src/products-config.ts"
@@ -21996,7 +22078,7 @@
                   "via": "resolvePackageFilter"
                 },
                 {
-                  "line": 463,
+                  "line": 561,
                   "name": "getCanonicalPackages",
                   "target": {
                     "file": "src/products-config.ts"
@@ -22004,19 +22086,19 @@
                   "via": "resolvePackageFilter"
                 },
                 {
-                  "line": 1202,
+                  "line": 1300,
                   "name": "hasChangesFlagsColumn",
                   "target": {
                     "file": "src/db.ts"
                   }
                 },
                 {
-                  "line": 1221,
+                  "line": 1319,
                   "name": "prepare",
                   "target": null
                 },
                 {
-                  "line": 1237,
+                  "line": 1335,
                   "name": "deriveReleaseIdentity",
                   "target": {
                     "file": "src/products-config.ts"
@@ -22040,7 +22122,7 @@
                   "via": "resolveRowScreening"
                 },
                 {
-                  "line": 555,
+                  "line": 653,
                   "name": "isMultiPackageProduct",
                   "target": {
                     "file": "src/products-config.ts"
@@ -22056,7 +22138,7 @@
             {
               "calls": [
                 {
-                  "line": 547,
+                  "line": 645,
                   "name": "loadProductsConfig",
                   "target": {
                     "file": "src/products-config.ts"
@@ -22064,7 +22146,7 @@
                   "via": "resolveCfg"
                 },
                 {
-                  "line": 483,
+                  "line": 581,
                   "name": "getCanonicalPackages",
                   "target": {
                     "file": "src/products-config.ts"
@@ -22072,7 +22154,7 @@
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 485,
+                  "line": 583,
                   "name": "hasReleasesPackageColumn",
                   "target": {
                     "file": "src/db.ts"
@@ -22080,13 +22162,13 @@
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 487,
+                  "line": 585,
                   "name": "prepare",
                   "target": null,
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 496,
+                  "line": 594,
                   "name": "deriveReleaseIdentity",
                   "target": {
                     "file": "src/products-config.ts"
@@ -22094,7 +22176,7 @@
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 507,
+                  "line": 605,
                   "name": "UNASSIGNED_PACKAGE",
                   "passed": true,
                   "target": {
@@ -22103,7 +22185,7 @@
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 1173,
+                  "line": 1271,
                   "name": "hasReleasesPackageColumn",
                   "target": {
                     "file": "src/db.ts"
@@ -22112,7 +22194,7 @@
                 },
                 {
                   "branch": "product",
-                  "line": 440,
+                  "line": 538,
                   "name": "getCanonicalPackages",
                   "target": {
                     "file": "src/products-config.ts"
@@ -22120,7 +22202,7 @@
                   "via": "resolvePackageFilter"
                 },
                 {
-                  "line": 463,
+                  "line": 561,
                   "name": "getCanonicalPackages",
                   "target": {
                     "file": "src/products-config.ts"
@@ -22128,7 +22210,7 @@
                   "via": "resolvePackageFilter"
                 },
                 {
-                  "line": 1202,
+                  "line": 1300,
                   "name": "hasChangesFlagsColumn",
                   "target": {
                     "file": "src/db.ts"
@@ -22136,13 +22218,13 @@
                   "via": "browseChanges"
                 },
                 {
-                  "line": 1221,
+                  "line": 1319,
                   "name": "prepare",
                   "target": null,
                   "via": "browseChanges"
                 },
                 {
-                  "line": 1237,
+                  "line": 1335,
                   "name": "deriveReleaseIdentity",
                   "target": {
                     "file": "src/products-config.ts"
@@ -22167,7 +22249,7 @@
                   "via": "resolveRowScreening"
                 },
                 {
-                  "line": 555,
+                  "line": 653,
                   "name": "isMultiPackageProduct",
                   "target": {
                     "file": "src/products-config.ts"
@@ -22183,7 +22265,7 @@
             {
               "calls": [
                 {
-                  "line": 547,
+                  "line": 645,
                   "name": "loadProductsConfig",
                   "target": {
                     "file": "src/products-config.ts"
@@ -22191,7 +22273,7 @@
                   "via": "resolveCfg"
                 },
                 {
-                  "line": 1325,
+                  "line": 1423,
                   "name": "hasReleasesPackageColumn",
                   "target": {
                     "file": "src/db.ts"
@@ -22199,7 +22281,7 @@
                 },
                 {
                   "branch": "product",
-                  "line": 440,
+                  "line": 538,
                   "name": "getCanonicalPackages",
                   "target": {
                     "file": "src/products-config.ts"
@@ -22207,7 +22289,7 @@
                   "via": "resolvePackageFilter"
                 },
                 {
-                  "line": 463,
+                  "line": 561,
                   "name": "getCanonicalPackages",
                   "target": {
                     "file": "src/products-config.ts"
@@ -22215,26 +22297,26 @@
                   "via": "resolvePackageFilter"
                 },
                 {
-                  "line": 1348,
+                  "line": 1446,
                   "name": "hasChangesFlagsColumn",
                   "target": {
                     "file": "src/db.ts"
                   }
                 },
                 {
-                  "line": 1366,
+                  "line": 1464,
                   "name": "prepare",
                   "target": null
                 },
                 {
-                  "line": 1384,
+                  "line": 1482,
                   "name": "deriveReleaseIdentity",
                   "target": {
                     "file": "src/products-config.ts"
                   }
                 },
                 {
-                  "line": 555,
+                  "line": 653,
                   "name": "isMultiPackageProduct",
                   "target": {
                     "file": "src/products-config.ts"
@@ -22267,7 +22349,7 @@
             {
               "calls": [
                 {
-                  "line": 547,
+                  "line": 645,
                   "name": "loadProductsConfig",
                   "target": {
                     "file": "src/products-config.ts"
@@ -22275,7 +22357,7 @@
                   "via": "resolveCfg"
                 },
                 {
-                  "line": 483,
+                  "line": 581,
                   "name": "getCanonicalPackages",
                   "target": {
                     "file": "src/products-config.ts"
@@ -22283,7 +22365,7 @@
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 485,
+                  "line": 583,
                   "name": "hasReleasesPackageColumn",
                   "target": {
                     "file": "src/db.ts"
@@ -22291,13 +22373,13 @@
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 487,
+                  "line": 585,
                   "name": "prepare",
                   "target": null,
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 496,
+                  "line": 594,
                   "name": "deriveReleaseIdentity",
                   "target": {
                     "file": "src/products-config.ts"
@@ -22305,7 +22387,7 @@
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 507,
+                  "line": 605,
                   "name": "UNASSIGNED_PACKAGE",
                   "passed": true,
                   "target": {
@@ -22314,7 +22396,7 @@
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 1325,
+                  "line": 1423,
                   "name": "hasReleasesPackageColumn",
                   "target": {
                     "file": "src/db.ts"
@@ -22323,7 +22405,7 @@
                 },
                 {
                   "branch": "product",
-                  "line": 440,
+                  "line": 538,
                   "name": "getCanonicalPackages",
                   "target": {
                     "file": "src/products-config.ts"
@@ -22331,7 +22413,7 @@
                   "via": "resolvePackageFilter"
                 },
                 {
-                  "line": 463,
+                  "line": 561,
                   "name": "getCanonicalPackages",
                   "target": {
                     "file": "src/products-config.ts"
@@ -22339,7 +22421,7 @@
                   "via": "resolvePackageFilter"
                 },
                 {
-                  "line": 1348,
+                  "line": 1446,
                   "name": "hasChangesFlagsColumn",
                   "target": {
                     "file": "src/db.ts"
@@ -22347,13 +22429,13 @@
                   "via": "getChangesSince"
                 },
                 {
-                  "line": 1366,
+                  "line": 1464,
                   "name": "prepare",
                   "target": null,
                   "via": "getChangesSince"
                 },
                 {
-                  "line": 1384,
+                  "line": 1482,
                   "name": "deriveReleaseIdentity",
                   "target": {
                     "file": "src/products-config.ts"
@@ -22361,7 +22443,7 @@
                   "via": "getChangesSince"
                 },
                 {
-                  "line": 555,
+                  "line": 653,
                   "name": "isMultiPackageProduct",
                   "target": {
                     "file": "src/products-config.ts"
@@ -22394,7 +22476,7 @@
             {
               "calls": [
                 {
-                  "line": 547,
+                  "line": 645,
                   "name": "loadProductsConfig",
                   "target": {
                     "file": "src/products-config.ts"
@@ -22403,7 +22485,7 @@
                 },
                 {
                   "branch": "requestedPackage !== undefined",
-                  "line": 440,
+                  "line": 538,
                   "name": "getCanonicalPackages",
                   "target": {
                     "file": "src/products-config.ts"
@@ -22411,7 +22493,7 @@
                   "via": "resolvePackageFilter"
                 },
                 {
-                  "line": 531,
+                  "line": 629,
                   "name": "isMultiPackageProduct",
                   "target": {
                     "file": "src/products-config.ts"
@@ -22419,7 +22501,7 @@
                   "via": "requirePackageIfMultiPackage"
                 },
                 {
-                  "line": 483,
+                  "line": 581,
                   "name": "getCanonicalPackages",
                   "target": {
                     "file": "src/products-config.ts"
@@ -22427,7 +22509,7 @@
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 485,
+                  "line": 583,
                   "name": "hasReleasesPackageColumn",
                   "target": {
                     "file": "src/db.ts"
@@ -22435,13 +22517,13 @@
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 487,
+                  "line": 585,
                   "name": "prepare",
                   "target": null,
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 496,
+                  "line": 594,
                   "name": "deriveReleaseIdentity",
                   "target": {
                     "file": "src/products-config.ts"
@@ -22449,7 +22531,7 @@
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 507,
+                  "line": 605,
                   "name": "UNASSIGNED_PACKAGE",
                   "passed": true,
                   "target": {
@@ -22458,7 +22540,7 @@
                   "via": "listProductPackageOrder"
                 },
                 {
-                  "line": 538,
+                  "line": 636,
                   "name": "getCanonicalPackages",
                   "target": {
                     "file": "src/products-config.ts"
@@ -22466,14 +22548,14 @@
                   "via": "requirePackageIfMultiPackage"
                 },
                 {
-                  "line": 1463,
+                  "line": 1561,
                   "name": "hasReleasesPackageColumn",
                   "target": {
                     "file": "src/db.ts"
                   }
                 },
                 {
-                  "line": 1464,
+                  "line": 1562,
                   "name": "hasChangesFlagsColumn",
                   "target": {
                     "file": "src/db.ts"
@@ -22481,13 +22563,13 @@
                 },
                 {
                   "branch": "hasPkgCol",
-                  "line": 1469,
+                  "line": 1567,
                   "name": "prepare",
                   "target": null
                 },
                 {
                   "branch": "hasPkgCol",
-                  "line": 555,
+                  "line": 653,
                   "name": "isMultiPackageProduct",
                   "target": {
                     "file": "src/products-config.ts"
@@ -22513,24 +22595,24 @@
                   "via": "resolveRowScreening"
                 },
                 {
-                  "line": 1569,
+                  "line": 1667,
                   "name": "prepare",
                   "target": null
                 },
                 {
-                  "line": 1573,
+                  "line": 1671,
                   "name": "deriveReleaseIdentity",
                   "target": {
                     "file": "src/products-config.ts"
                   }
                 },
                 {
-                  "line": 1604,
+                  "line": 1702,
                   "name": "prepare",
                   "target": null
                 },
                 {
-                  "line": 1628,
+                  "line": 1726,
                   "name": "deriveReleaseIdentity",
                   "target": {
                     "file": "src/products-config.ts"
@@ -22545,7 +22627,7 @@
             {
               "calls": [
                 {
-                  "line": 1716,
+                  "line": 1814,
                   "name": "prepare",
                   "target": null
                 }
@@ -22558,7 +22640,7 @@
             {
               "calls": [
                 {
-                  "line": 1749,
+                  "line": 1847,
                   "name": "prepare",
                   "target": null
                 }
@@ -23030,45 +23112,45 @@
             {
               "in": "hasAnyReleases",
               "kind": "catch",
-              "line": 170
+              "line": 172
             },
             {
               "in": "recordEmptySyncAttempt",
               "kind": "catch",
-              "line": 207
+              "line": 209
             },
             {
               "in": "readEmptySyncCooldown",
               "kind": "catch",
-              "line": 228
+              "line": 230
             },
             {
               "in": "runFirstUseSync",
               "kind": "catch",
-              "line": 290
+              "line": 292
             },
             {
               "in": "runFirstUseSync",
               "kind": "throw",
-              "line": 291
+              "line": 293
             },
             {
               "in": "ensureSynced",
               "kind": "catch",
-              "line": 457
+              "line": 459
             },
             {
               "in": "ensureSynced",
               "kind": "catch",
-              "line": 526
+              "line": 528
             },
             {
               "in": "ensureSynced",
               "kind": "throw",
-              "line": 530
+              "line": 532
             }
           ],
-          "hash": "51ea2eff4ae9a1570972e1ce29b6f4c5a6d2b13473fb024b335448019410c426",
+          "hash": "09200068fb3dc2fce9c16f027ce93533a4654f10fed2ea64a0fe71ff2e7a7f4e",
           "importNames": [
             {
               "form": "import",
@@ -23102,7 +23184,7 @@
             {
               "calls": [
                 {
-                  "line": 168,
+                  "line": 170,
                   "name": "prepare",
                   "target": null
                 }
@@ -23115,12 +23197,12 @@
             {
               "calls": [
                 {
-                  "line": 194,
+                  "line": 196,
                   "name": "exec",
                   "target": null
                 },
                 {
-                  "line": 200,
+                  "line": 202,
                   "name": "prepare",
                   "target": null
                 }
@@ -23133,7 +23215,7 @@
             {
               "calls": [
                 {
-                  "line": 217,
+                  "line": 219,
                   "name": "prepare",
                   "target": null
                 }
@@ -23146,13 +23228,13 @@
             {
               "calls": [
                 {
-                  "line": 168,
+                  "line": 170,
                   "name": "prepare",
                   "target": null,
                   "via": "hasAnyReleases"
                 },
                 {
-                  "line": 242,
+                  "line": 244,
                   "name": "readPartialSyncState",
                   "target": {
                     "file": "src/query.ts"
@@ -23167,7 +23249,7 @@
             {
               "calls": [
                 {
-                  "line": 168,
+                  "line": 170,
                   "name": "prepare",
                   "target": null,
                   "via": "hasAnyReleases"
@@ -23181,42 +23263,42 @@
             {
               "calls": [
                 {
-                  "line": 278,
+                  "line": 280,
                   "name": "openDb",
                   "target": {
                     "file": "src/db.ts"
                   }
                 },
                 {
-                  "line": 279,
+                  "line": 281,
                   "name": "initSchema",
                   "target": {
                     "file": "src/db.ts"
                   }
                 },
                 {
-                  "line": 289,
+                  "line": 291,
                   "name": "fetchAll",
                   "target": {
                     "file": "src/fetch.ts"
                   }
                 },
                 {
-                  "line": 324,
+                  "line": 326,
                   "name": "ingestAll",
                   "target": {
                     "file": "src/ingest.ts"
                   }
                 },
                 {
-                  "line": 329,
+                  "line": 331,
                   "name": "writePartialSyncState",
                   "target": {
                     "file": "src/query.ts"
                   }
                 },
                 {
-                  "line": 331,
+                  "line": 333,
                   "name": "clearPartialSyncState",
                   "target": {
                     "file": "src/query.ts"
@@ -23231,14 +23313,14 @@
             {
               "calls": [
                 {
-                  "line": 354,
+                  "line": 356,
                   "name": "getCorpusFreshness",
                   "target": {
                     "file": "src/query.ts"
                   }
                 },
                 {
-                  "line": 355,
+                  "line": 357,
                   "name": "formatFreshnessStamp",
                   "target": {
                     "file": "src/query.ts"
@@ -24947,7 +25029,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "5c972d0bc04191d54176c8f723974740d9d7eaf725c88408911f23abda0580ec",
+          "hash": "1c242497d648150445a3e35f0001c7314817eac40bb88fb5d6b249dd804fb39e",
           "importNames": [
             {
               "form": "import",
@@ -25039,7 +25121,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "dfd86120ec69ea3adf79f1927916b72ea1bcd9714edf5dfb5fb28fd26eb07965",
+          "hash": "11cafe29ac73814baae764b8305b6907b17e0a97938f647773815d7459d33f45",
           "importNames": [
             {
               "form": "import",
@@ -25171,7 +25253,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "77039744c58541044046b083dea0cdcf29854b0294c257a0eb6b291a87f84297",
+          "hash": "6586adaa716c7dd429e66e2afa854379ed3ab21155fb6112c66b34e67d14b611",
           "importNames": [
             {
               "form": "import",
@@ -25589,7 +25671,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "a7553b36b50d47c1379d711ac880a49d011c4c22d499770aa6910548d0bd194f",
+          "hash": "c5f967ff42a3fb18a2913418fc3fe5ffbab8ba0686af3f6208f7fd5aeef86f58",
           "importNames": [
             {
               "form": "import",
@@ -25965,7 +26047,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "080504c7ec22d3aeb22870e77b800e62f2bb81d890309ea1a87c79627a6992a2",
+          "hash": "79d9cffc5ed565f81a0cf7394a51300fb164740f945717dc345ce41efbf874e3",
           "importNames": [
             {
               "form": "import",
@@ -27381,7 +27463,7 @@
       "commands": [
         {
           "dir": "",
-          "job": "test",
+          "job": "test-matrix",
           "programs": [
             "npx"
           ],
@@ -27389,7 +27471,7 @@
         },
         {
           "dir": "",
-          "job": "test",
+          "job": "test-matrix",
           "programs": [
             "pnpm"
           ],
@@ -27397,7 +27479,7 @@
         },
         {
           "dir": "",
-          "job": "test",
+          "job": "test-matrix",
           "programs": [
             "pnpm"
           ],
@@ -27405,7 +27487,15 @@
         },
         {
           "dir": "",
-          "job": "test",
+          "job": "test-matrix",
+          "programs": [
+            "pnpm"
+          ],
+          "step": "Lint"
+        },
+        {
+          "dir": "",
+          "job": "test-matrix",
           "programs": [
             "pnpm"
           ],
@@ -27413,7 +27503,7 @@
         },
         {
           "dir": "",
-          "job": "test",
+          "job": "test-matrix",
           "programs": [
             "pnpm"
           ],
@@ -27421,11 +27511,20 @@
         },
         {
           "dir": "",
-          "job": "test",
+          "job": "test-matrix",
           "programs": [
             "pnpm"
           ],
           "step": "Run tests with coverage"
+        },
+        {
+          "dir": "",
+          "job": "test",
+          "programs": [
+            "2",
+            "echo"
+          ],
+          "step": "Require all Node matrix legs to succeed"
         }
       ],
       "elsewhere": [],
@@ -27433,7 +27532,7 @@
       "jobs": [
         {
           "basis": "declared",
-          "name": "test",
+          "name": "test-matrix",
           "runsOn": [
             {
               "labels": [
@@ -27452,11 +27551,31 @@
                 {
                   "from": "22",
                   "range": ">=22.0.0 <23.0.0-0"
+                },
+                {
+                  "from": "26.14.0",
+                  "range": "26.14.0"
                 }
               ],
               "step": "2",
               "uses": "actions/setup-node",
-              "version": "22"
+              "version": "${{ matrix.node-version }}"
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "test",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
             }
           ]
         },
@@ -27487,6 +27606,11 @@
       "pushes": false,
       "reach": [
         {
+          "boundary": "scripts",
+          "depth": 0,
+          "files": 3
+        },
+        {
           "boundary": "src",
           "depth": 0,
           "files": 34
@@ -27495,22 +27619,18 @@
           "boundary": "test",
           "depth": 0,
           "files": 61
-        },
-        {
-          "boundary": "scripts",
-          "depth": 1,
-          "enters": {
-            "file": "scripts/sync-cache-key.mjs",
-            "from": "test/unit/stale-sync-pr.test.ts"
-          },
-          "files": 2
         }
       ],
       "readers": [],
       "runs": [
         {
+          "job": "test-matrix",
+          "path": "scripts/lint.mjs",
+          "runKind": "executes"
+        },
+        {
           "directory": true,
-          "job": "test",
+          "job": "test-matrix",
           "matched": true,
           "path": "src/",
           "runKind": "checks",
@@ -27518,19 +27638,19 @@
         },
         {
           "built": true,
-          "job": "test",
+          "job": "test-matrix",
           "path": "src/cli.ts",
           "runKind": "executes"
         },
         {
           "built": true,
-          "job": "test",
+          "job": "test-matrix",
           "path": "src/mcp-server.ts",
           "runKind": "executes"
         },
         {
           "directory": true,
-          "job": "test",
+          "job": "test-matrix",
           "matched": true,
           "path": "test/fuzz/",
           "runKind": "executes",
@@ -27538,7 +27658,7 @@
         },
         {
           "directory": true,
-          "job": "test",
+          "job": "test-matrix",
           "matched": true,
           "path": "test/integration/",
           "runKind": "executes",
@@ -27546,7 +27666,7 @@
         },
         {
           "directory": true,
-          "job": "test",
+          "job": "test-matrix",
           "matched": true,
           "path": "test/regression/",
           "runKind": "executes",
@@ -27554,14 +27674,14 @@
         },
         {
           "directory": true,
-          "job": "test",
+          "job": "test-matrix",
           "matched": true,
           "path": "test/unit/",
           "runKind": "executes",
           "via": "vitest vitest.config.ts"
         }
       ],
-      "runsCount": 7,
+      "runsCount": 8,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -27579,7 +27699,7 @@
           "config": "vitest.config.ts",
           "coverage": true,
           "files": 53,
-          "job": "test",
+          "job": "test-matrix",
           "runner": "vitest",
           "step": "Run tests with coverage",
           "through": [
@@ -27779,8 +27899,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "9a2b7db01c3e93c97514f77afb51ab8ba1e5f385",
-    "tracked": 3925
+    "commit": "38fcb0d3f61deecd57889c51675d972923780165",
+    "tracked": 3926
   },
   "landings": [
     {
@@ -28228,6 +28348,11 @@
     {
       "readers": [
         {
+          "by": "scripts/lint.mjs",
+          "call": "readdirSync",
+          "confidence": "ast"
+        },
+        {
           "by": "scripts/sync-cache-key.mjs",
           "call": "literal",
           "confidence": "ast"
@@ -28312,6 +28437,11 @@
     },
     {
       "readers": [
+        {
+          "by": "scripts/lint.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        },
         {
           "by": "test/helpers/mcp-client.ts",
           "call": "literal",

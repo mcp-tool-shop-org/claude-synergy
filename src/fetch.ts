@@ -194,7 +194,7 @@ export type FetchAllResult = FetchStats[] & { summary: FetchAllSummary };
 export async function fetchAll(
   db: Database.Database,
   productsRoot: string,
-  opts: { product?: string; sinceOverride?: string; timeoutMs?: number; onProgress?: OnProgress } = {}
+  opts: { product?: string; sinceOverride?: string; timeoutMs?: number; signal?: AbortSignal; onProgress?: OnProgress } = {}
 ): Promise<FetchAllResult> {
   const targets = opts.product ? TARGETS.filter((t) => t.product === opts.product) : TARGETS;
   if (targets.length === 0) {
@@ -208,7 +208,8 @@ export async function fetchAll(
   // individual fetches so they bail if the parent is cancelled (timeout or SIGINT).
   const globalTimeoutMs = opts.timeoutMs ?? DEFAULT_FETCH_ALL_TIMEOUT_MS;
   const deadlineMs = Date.now() + globalTimeoutMs;
-  const { controller, signal } = createFetchAllController(globalTimeoutMs);
+  const { controller, signal: localSignal, cleanup } = createFetchAllController(globalTimeoutMs);
+  const signal = opts.signal ? AbortSignal.any([localSignal, opts.signal]) : localSignal;
 
   const results: FetchStats[] = [];
   try {
@@ -240,6 +241,7 @@ export async function fetchAll(
     }
   } finally {
     // Clean up the global timeout timer
+    cleanup();
     controller.abort();
   }
 
@@ -366,7 +368,7 @@ async function fetchOne(
         stats = await fetchCatalogStrategy(db, productsRoot, target, since, signal);
         break;
       case 'playwright':
-        stats = await fetchPlaywrightStrategy(db, outDir, target, since);
+        stats = await fetchPlaywrightStrategy(db, outDir, target, since, signal, deadlineMs);
         break;
     }
   } catch (e: any) {
@@ -739,9 +741,17 @@ async function fetchRawChangelog(
 
 // ─── Strategy: html-scrape ──────────────────────────────────────────────────
 
-function collectDiskDates(outDir: string): Set<string> {
+const DISK_SOURCE_URL_RE = /^source_url:\s*"?([^"\r\n]+)"?\s*$/m;
+
+interface DiskReleaseIndex {
+  dates: Set<string>;
+  anchoredSourceUrls: Set<string>;
+}
+
+function collectDiskReleaseIndex(outDir: string): DiskReleaseIndex {
   const dates = new Set<string>();
-  if (!existsSync(outDir)) return dates;
+  const anchoredSourceUrls = new Set<string>();
+  if (!existsSync(outDir)) return { dates, anchoredSourceUrls };
   for (const entry of readdirSync(outDir)) {
     if (!entry.endsWith('.md')) continue;
     const prefix = entry.match(/^(\d{4}-\d{2}-\d{2})(?:-.+)?\.md$/);
@@ -751,9 +761,13 @@ function collectDiskDates(outDir: string): Set<string> {
     if (fm) {
       const m = fm[1].match(DISK_RELEASE_DATE_RE);
       if (m) dates.add(m[1].slice(0, 10));
+      const src = fm[1].match(DISK_SOURCE_URL_RE);
+      if (src && src[1].includes('#')) {
+        anchoredSourceUrls.add(src[1].trim());
+      }
     }
   }
-  return dates;
+  return { dates, anchoredSourceUrls };
 }
 
 async function fetchHtmlScrape(
@@ -766,10 +780,10 @@ async function fetchHtmlScrape(
   if (!target.htmlParser) throw new Error(`${target.product}: html-scrape requires htmlParser`);
 
   const items = await fetchHtmlReleases(target.htmlParser, since, signal);
-  const matchByDate =
+  const isAnthropicReleaseNotes =
     target.htmlParser === 'anthropic-apps-release-notes' ||
     target.htmlParser === 'claude-api-release-notes';
-  const existingDates = matchByDate ? collectDiskDates(outDir) : null;
+  const diskIndex = isAnthropicReleaseNotes ? collectDiskReleaseIndex(outDir) : null;
   let latest: string | null = null;
   let fetched = 0;
   const errors: string[] = [];
@@ -781,7 +795,17 @@ async function fetchHtmlScrape(
       assertSafeFilename(safeSlug, `html-scrape slug for ${JSON.stringify(item.slug)}`);
       const path = join(outDir, `${safeSlug}.md`);
       const pubDay = item.pubDate.split('T')[0];
-      if (existsSync(path) || (existingDates && existingDates.has(pubDay))) {
+      // Only match by calendar date when the scraped slug is a bare YYYY-MM-DD
+      // (single entry on that day matching a hand-seeded <date>-<subproduct>.md).
+      // Multi-release same-day entries carry distinct slugs/anchors and must not
+      // be suppressed by another release from the same calendar day.
+      const matchedByBareDate = Boolean(
+        diskIndex && safeSlug === pubDay && diskIndex.dates.has(pubDay)
+      );
+      const matchedByAnchor = Boolean(
+        diskIndex && item.link.includes('#') && diskIndex.anchoredSourceUrls.has(item.link)
+      );
+      if (existsSync(path) || matchedByBareDate || matchedByAnchor) {
         if (!latest || item.pubDate > latest) latest = item.pubDate;
         continue;
       }
@@ -820,12 +844,32 @@ async function fetchPlaywrightStrategy(
   db: Database.Database,
   outDir: string,
   target: FetchTarget,
-  since: string
+  since: string,
+  signal?: AbortSignal,
+  deadlineMs?: number
 ): Promise<FetchStats> {
+  if (signal?.aborted) {
+    throw new Error(
+      `playwright fetch aborted: ${(signal.reason as any)?.message ?? 'global timeout exceeded'}`
+    );
+  }
+  const remainingMs = deadlineMs !== undefined ? deadlineMs - Date.now() : undefined;
+  if (remainingMs !== undefined && remainingMs <= 0) {
+    throw new Error('playwright fetch timed out: global timeout exceeded');
+  }
+
   // Lazy-load to keep playwright OPTIONAL — the import resolves only when this strategy fires
   const { fetchWindsurfWithPlaywright } = await import('./fetch-playwright.js');
 
-  const items: HtmlItem[] = await fetchWindsurfWithPlaywright(since);
+  const playwrightOpts: { timeoutMs?: number; signal?: AbortSignal } = {};
+  if (remainingMs !== undefined) {
+    playwrightOpts.timeoutMs = Math.max(1, Math.min(30_000, remainingMs));
+  }
+  if (signal) {
+    playwrightOpts.signal = signal;
+  }
+
+  const items: HtmlItem[] = await fetchWindsurfWithPlaywright(since, playwrightOpts);
   let latest: string | null = null;
   let fetched = 0;
   const errors: string[] = [];

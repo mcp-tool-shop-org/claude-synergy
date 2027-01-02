@@ -215,6 +215,7 @@ export const DEFAULT_FETCH_ALL_TIMEOUT_MS = 5 * 60 * 1000;
 export function createFetchAllController(timeoutMs: number = DEFAULT_FETCH_ALL_TIMEOUT_MS): {
   controller: AbortController;
   signal: AbortSignal;
+  cleanup: () => void;
 } {
   const controller = new AbortController();
   // Abort after the global timeout
@@ -225,7 +226,11 @@ export function createFetchAllController(timeoutMs: number = DEFAULT_FETCH_ALL_T
   if (typeof timer === 'object' && 'unref' in timer) {
     (timer as NodeJS.Timeout).unref();
   }
-  return { controller, signal: controller.signal };
+  return {
+    controller,
+    signal: controller.signal,
+    cleanup: () => clearTimeout(timer),
+  };
 }
 
 /**

@@ -35,7 +35,7 @@ export interface EmbeddingProvider {
   /**
    * Embed one or more inputs. Returns a vector per input (length = dimension).
    */
-  embed(inputs: string[]): Promise<Float32Array[]>;
+  embed(inputs: string[], signal?: AbortSignal): Promise<Float32Array[]>;
 }
 
 export interface RerankCandidate {

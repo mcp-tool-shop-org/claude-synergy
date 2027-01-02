@@ -31,9 +31,16 @@ export class OllamaEmbeddingProvider implements EmbeddingProvider {
     this.model = opts.model ?? process.env.OLLAMA_EMBED_MODEL ?? 'nomic-embed-text';
   }
 
-  async embed(inputs: string[]): Promise<Float32Array[]> {
+  async embed(inputs: string[], signal?: AbortSignal): Promise<Float32Array[]> {
     if (inputs.length === 0) return [];
+    if (signal?.aborted) {
+      throw new Error(
+        `Ollama embed request aborted: ${(signal.reason as any)?.message ?? 'cancelled'}`
+      );
+    }
     const timeoutMs = providerTimeoutMs();
+    const timeoutSignal = AbortSignal.timeout(timeoutMs);
+    const combinedSignal = signal ? AbortSignal.any([timeoutSignal, signal]) : timeoutSignal;
     let res: Response;
     try {
       res = await fetch(`${this.host}/api/embed`, {
@@ -43,9 +50,14 @@ export class OllamaEmbeddingProvider implements EmbeddingProvider {
           model: this.model,
           input: inputs,
         }),
-        signal: AbortSignal.timeout(timeoutMs),
+        signal: combinedSignal,
       });
     } catch (e: any) {
+      if (signal?.aborted) {
+        throw new Error(
+          `Ollama embed request aborted: ${(signal.reason as any)?.message ?? 'cancelled'}`
+        );
+      }
       if (e?.name === 'TimeoutError' || e?.name === 'AbortError') {
         throw new Error(`Ollama embed request timed out after ${timeoutMs}ms — is the Ollama server responsive?`);
       }

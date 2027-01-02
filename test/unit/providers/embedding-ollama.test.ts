@@ -91,4 +91,12 @@ describe('OllamaEmbeddingProvider', () => {
     const p = new OllamaEmbeddingProvider({ host: 'http://localhost:11434' });
     await expect(p.embed(['x'])).rejects.toThrow(/500/);
   });
+
+  it('aborts immediately when passed an already-aborted AbortSignal', async () => {
+    const controller = new AbortController();
+    controller.abort(new Error('sync_now budget exhausted'));
+    const p = new OllamaEmbeddingProvider({ host: 'http://localhost:11434' });
+    await expect(p.embed(['x'], controller.signal)).rejects.toThrow(/aborted.*sync_now budget exhausted/i);
+    expect(fm.calls).toHaveLength(0);
+  });
 });

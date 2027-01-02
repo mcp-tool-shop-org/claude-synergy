@@ -43,15 +43,14 @@ import { AppError, formatError } from './errors.js';
 import {
   FIRST_USE_SYNC_TIMEOUT_MS,
   FirstUseSyncCoordinator,
-  clearPartialSyncState,
   formatFirstUseNotice,
   formatPartialNote,
   hasAnyReleases,
   isAutoSyncDisabled,
   needsAutoSync,
   printStoreResolutionOnce,
+  reconcilePartialSyncState,
   resolveStorePaths,
-  writePartialSyncState,
   type ResolvedStore,
 } from './store.js';
 import type Database from 'better-sqlite3';
@@ -754,17 +753,7 @@ program
         sinceOverride: opts.since,
         onProgress: makeFetchProgressWriter(),
       });
-      if (stats.summary.failed === 0 && stats.summary.skipped === 0) {
-        if (!opts.product) clearPartialSyncState(db);
-      } else {
-        writePartialSyncState(db, {
-          succeeded: stats.summary.succeeded,
-          total: stats.summary.total,
-          skipped: stats
-            .filter((r) => r.errors.length > 0)
-            .map((r) => ({ product: r.product, reason: r.errors.join('; ') })),
-        });
-      }
+      reconcilePartialSyncState(db, stats, { scopedProduct: opts.product });
       const dataAsOf = getCorpusFreshness(db, { product: opts.product });
       if (program.opts().json) {
         console.log(JSON.stringify({ stats, summary: stats.summary, data_as_of: dataAsOf }));
@@ -828,17 +817,7 @@ program
             onProgress: makeFetchProgressWriter(),
           });
           fetchSummary = stats.summary;
-          if (stats.summary.failed === 0 && stats.summary.skipped === 0) {
-            clearPartialSyncState(db);
-          } else {
-            writePartialSyncState(db, {
-              succeeded: stats.summary.succeeded,
-              total: stats.summary.total,
-              skipped: stats
-                .filter((r) => r.errors.length > 0)
-                .map((r) => ({ product: r.product, reason: r.errors.join('; ') })),
-            });
-          }
+          reconcilePartialSyncState(db, stats);
           if (!isJson) {
             printFetchSummary(stats.summary);
           }
