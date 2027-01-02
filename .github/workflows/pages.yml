@@ -30,13 +30,14 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions: {}
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     # Building needs no write scope, so a PR-triggered run never
     # carries pages:write or id-token:write. Only deploy asks.
     permissions:
@@ -49,10 +50,12 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
+          cache: 'npm'
+          cache-dependency-path: site/package-lock.json
 
       - name: Install site dependencies
         working-directory: site
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Build site
         working-directory: site
@@ -67,6 +70,7 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     # main is the only source of the published site. A PR proves the
     # build, it never publishes.
     if: github.event_name != 'pull_request'

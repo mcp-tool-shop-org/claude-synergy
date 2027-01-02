@@ -63,22 +63,22 @@
     "fileCounts": {
       "added": 0,
       "assigned": 0,
-      "changed": 1,
+      "changed": 3,
       "moved": 0,
-      "parts": 1,
+      "parts": 2,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2027-01-02; 1 file changed content.",
+        "sentence": "Nothing structural changed since 2027-01-02; 3 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "26e95a5804f8fae21a51f52f6a0e1baca18260c5",
-      "generatedAt": "2027-01-02T12:37:14.248Z"
+      "commit": "0772cfa30522f8c58276fb29339674c1077ac0a2",
+      "generatedAt": "2027-01-02T12:51:18.033Z"
     },
     "unchanged": true
   },
@@ -104,7 +104,7 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "0772cfa30522f8c58276fb29339674c1077ac0a2",
+  "commit": "aaa2ca854c3b53ce3776638e0e9eeb970d1475cb",
   "defaultBranch": "main",
   "derived": "10 parts, mostly Markdown (3466 files); code in TypeScript (102), JavaScript (13), HTML (3), Astro (2), CSS (2), Python (2) and shell (1). Work enters through 8 doors; Tests and Release each reach 3 parts, and Tests is followed because a pull request goes through it. It publishes to npm. It deploys a site to GitHub Pages. People run claude-synergy-mcp and hk.",
   "doors": [
@@ -485,7 +485,7 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-02T12:51:18.033Z",
+  "generatedAt": "2027-01-02T14:01:22.184Z",
   "limits": [
     "1 file uses syntax the parser cannot read (test/unit/db.binding.test.ts), so what it imports is not known.",
     "1 write and 6 reads use paths built at run time and are not named here.",
